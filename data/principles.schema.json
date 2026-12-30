@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omp.dev/hci-design/principles.schema.json",
+  "title": "HCI principles and evidence claims",
+  "type": "array",
+  "items": { "$ref": "#/$defs/principle" },
+  "$defs": {
+    "nonblank": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "principle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "evidence_kind", "strength", "platforms", "applies_when", "recommendation", "exceptions", "verification", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonblank" },
+        "name": { "$ref": "#/$defs/nonblank" },
+        "category": { "$ref": "#/$defs/nonblank" },
+        "evidence_kind": {
+          "enum": ["normative_standard", "platform_guideline", "interaction_pattern", "empirical_model", "heuristic", "design_principle", "hypothesis"]
+        },
+        "strength": { "enum": ["MUST", "SHOULD", "MAY"] },
+        "platforms": { "$ref": "#/$defs/nonempty_strings" },
+        "applies_when": { "$ref": "#/$defs/nonempty_strings" },
+        "recommendation": { "$ref": "#/$defs/nonblank" },
+        "exceptions": { "$ref": "#/$defs/nonempty_strings" },
+        "verification": { "$ref": "#/$defs/nonempty_strings" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "section"],
+            "properties": {
+              "source_id": { "$ref": "#/$defs/nonblank" },
+              "section": { "$ref": "#/$defs/nonblank" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "evidence_kind": { "const": "normative_standard" } }, "required": ["evidence_kind"] },
+          "then": {},
+          "else": { "properties": { "strength": { "enum": ["SHOULD", "MAY"] } } }
+        }
+      ]
+    },
+    "nonempty_strings": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/nonblank" } }
+  }
+}

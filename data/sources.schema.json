@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://omp.dev/hci-design/sources.schema.json",
+  "title": "HCI source registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "description", "sources"],
+  "properties": {
+    "version": { "const": 1 },
+    "description": { "$ref": "#/$defs/nonblank" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "nonblank": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "title", "local_path", "evidence_type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonblank" },
+        "url": { "type": "string", "format": "uri", "pattern": "\\S" },
+        "title": { "$ref": "#/$defs/nonblank" },
+        "local_path": { "$ref": "#/$defs/nonblank" },
+        "evidence_type": { "$ref": "#/$defs/nonblank" }
+      }
+    }
+  }
+}
