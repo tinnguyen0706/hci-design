@@ -1,0 +1,23 @@
+# hci-design
+
+Standalone OMP plugin with an HCI design skill for web, mobile, desktop, and TUI interface work. Backend-only work is out of scope.
+
+## Use
+
+Install this local repository at user scope with `omp plugin install --scope user <path-to-this-repository>`, then invoke `hci-design` for interface design, implementation changes, or review. Local path installs support user scope only; `--scope project` is supported for marketplace installs, not local paths. For temporary use without installing, run `omp --skill <path-to-this-repository>/skills/hci-design`.
+
+OMP discovers the skill from `skills/hci-design/SKILL.md` via the `pi.skills` entry in `package.json`. A local path install links the repository, so its local files remain exposed to OMP. Marketplace package installs instead use the package allowlist, which includes the skill and its local guidance but excludes `sources/`.
+
+The skill is a concise router, not a bundled HCI handbook. Start with the user's goals, tasks, context, and constraints. Open relevant rule or reference files only as needed (progressive disclosure). Optional `ui-ux-pro-max` and `antislop` guidance can be used independently; neither is required.
+
+## Guidance strength
+
+Recommendations are advisory by default. **MUST** marks explicit requirements or clear correctness/accessibility needs; **SHOULD** marks strong recommendations; **MAY** marks optional choices. Do not present a preference as a mandate.
+
+## Sources and provenance
+
+`sources/` is for local source material and is ignored by Git except for its safe `.keep` marker. Source material is not part of the plugin distribution. Do not place source files there if they must be committed or distributed.
+
+When adding future rules or reference pages, keep them focused and record each claim's source and page/section (or stable URL anchor) alongside the claim. Distinguish sourced requirements from recommendations. Do not invent HCI facts, citations, or page provenance; omit unsupported material until a source is available.
+
+`references/` holds focused, sourced material; `rules/` holds actionable guidance. `sources/` is ignored and excluded from distribution.

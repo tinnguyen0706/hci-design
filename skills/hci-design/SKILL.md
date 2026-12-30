@@ -1,0 +1,16 @@
+---
+name: hci-design
+description: Use when designing, changing, or reviewing a web, mobile, desktop, or terminal user interface; not for backend-only work.
+---
+
+# HCI design
+
+Use this skill to structure interface work around user goals, tasks, context, and observable interaction. Cover web, mobile, desktop, and TUI interfaces. Do not apply it to backend-only changes.
+
+## Route
+
+- Before design or implementation: clarify the user goal, primary tasks, platform/context, constraints, and success criteria. Use these to guide interface decisions; do not invent research findings or domain-specific HCI rules.
+- During design or implementation: use relevant project requirements and existing conventions. Consult `../../rules/routing.md` or `../../references/` only when their contents directly apply.
+- After reviewing an interface: optionally use `ui-ux-pro-max` for design-system, layout, visual, or platform-specific guidance, and optionally use `antislop` for UI quality, accessibility, responsive layout, or copy. They are independent tools: use either, both, or neither as relevant; neither replaces this skill's task framing.
+
+Treat recommendations as advisory by default: **MUST** only for explicit requirements or clear correctness/accessibility needs; **SHOULD** for strong recommendations; **MAY** for optional choices. State the reason when overriding a MUST-level requirement.

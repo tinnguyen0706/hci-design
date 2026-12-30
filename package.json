@@ -1,0 +1,14 @@
+{
+  "name": "hci-design",
+  "version": "0.1.0",
+  "description": "Human-computer interaction design guidance for interface work.",
+  "pi": {
+    "skills": ["./skills/hci-design"]
+  },
+  "files": [
+    ".claude-plugin/plugin.json",
+    "skills/hci-design/SKILL.md",
+    "rules/",
+    "references/"
+  ]
+}
