@@ -1,0 +1,428 @@
+[
+  {
+    "id": "apple-hig-purposeful-interfaces",
+    "name": "Keep the interface focused on the user's purpose",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Choosing what content and actions belong in an Apple-native app surface"],
+    "recommendation": "Prioritize the task's essential content and actions; use platform conventions so the interface feels familiar, and spend visual complexity only where it improves comprehension or task completion.",
+    "exceptions": ["Creative, game, and immersive experiences can use a distinct visual language when it serves the experience without obscuring essential controls or system interaction."],
+    "verification": ["For each visible element, identify the user purpose it supports; remove or demote elements that do not support the current task.", "Review the result on each supported Apple platform for expected conventions and clear content hierarchy."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-human-interface-guidelines-md", "section": "Design fundamentals"},
+      {"source_id": "03-platforms-apple-hig-design-principles-md", "section": "Purpose"},
+      {"source_id": "03-platforms-apple-hig-design-principles-md", "section": "Simplicity"},
+      {"source_id": "03-platforms-apple-hig-design-principles-md", "section": "Familiarity"}
+    ]
+  },
+  {
+    "id": "apple-hig-responsive-layout",
+    "name": "Adapt layout to available space and context",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["A view can appear at different window sizes, orientations, display sizes, or presentation contexts"],
+    "recommendation": "Use flexible layout and platform layout guides so content remains readable and controls reachable as the available space changes; preserve hierarchy while reflowing or reorganizing content rather than relying on fixed screen coordinates.",
+    "exceptions": ["A fixed composition can be appropriate for a specific media or game canvas; keep surrounding controls and essential information adaptable."],
+    "verification": ["Resize windows and test supported orientations, size classes, and device families; check clipping, overlap, excessive empty space, and reachable controls.", "Inspect content against safe areas and system-managed regions on each supported platform."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-layout-md", "section": "Adaptability"},
+      {"source_id": "03-platforms-apple-hig-layout-md", "section": "Guides and safe areas"},
+      {"source_id": "03-platforms-apple-hig-design-principles-md", "section": "Flexibility"}
+    ]
+  },
+  {
+    "id": "apple-hig-layout-hierarchy",
+    "name": "Make visual hierarchy expose the next useful action",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Arranging content, navigation, and actions within a view"],
+    "recommendation": "Use placement, grouping, spacing, and emphasis to distinguish primary content from supporting details and actions; keep related items visually related and maintain a clear reading and interaction order.",
+    "exceptions": ["A content-first or immersive task can use a different arrangement when it preserves clear relationships and discoverable controls."],
+    "verification": ["Ask reviewers to identify the primary content and likely next action without explanation; inspect focus and reading order as well as appearance."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-layout-md", "section": "Visual hierarchy"},
+      {"source_id": "03-platforms-apple-hig-lists-and-tables-md", "section": "Content"}
+    ]
+  },
+  {
+  "id": "apple-hig-right-to-left-directionality",
+  "name": "Localize directional layout without mirroring semantic content",
+  "category": "apple-hig",
+  "evidence_kind": "platform_guideline",
+  "strength": "SHOULD",
+  "platforms": [
+    "ios",
+    "ipados",
+    "macos",
+    "watchos",
+    "tvos",
+    "visionos"
+  ],
+  "applies_when": [
+    "Supporting a right-to-left language or a localized interface with directional navigation"
+  ],
+  "recommendation": "Use leading and trailing layout semantics. Align paragraphs of three or more lines according to the paragraph language, not the surrounding interface; one- and two-line text blocks can follow the current reading direction. Mirror controls that indicate progress or ordered navigation, but preserve controls that indicate an actual direction or point to an onscreen location. Mirror only imagery and icons whose meaning is directional; keep numbers, text, and symbols with established non-directional meaning unchanged.",
+  "exceptions": [
+    "Do not mirror product marks, media, or imagery whose subject or meaning would be corrupted by reflection; verify ambiguous icons with localized users."
+  ],
+  "verification": [
+    "Run the interface in an RTL system language; check that paragraphs of three or more lines align according to their language and one- and two-line text blocks follow the current reading direction. Confirm controls that indicate an actual direction or onscreen location remain unchanged; inspect navigation order, icons, and embedded images for correct meaning."
+      ],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-right-to-left-md", "section": "Text alignment"},
+      {"source_id": "03-platforms-apple-hig-right-to-left-md", "section": "Numbers and characters"},
+      {"source_id": "03-platforms-apple-hig-right-to-left-md", "section": "Controls"},
+      {"source_id": "03-platforms-apple-hig-right-to-left-md", "section": "Images"},
+      {"source_id": "03-platforms-apple-hig-right-to-left-md", "section": "Interface icons"}
+    ]
+  },
+  {
+    "id": "apple-hig-dynamic-type",
+    "name": "Support text-size changes without losing content or actions",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Displaying text in an Apple-native interface, especially user-facing content and controls"],
+    "recommendation": "Prefer system text styles and Dynamic Type where available; let important text grow and reflow while preserving hierarchy, complete content, and access to related actions. Choose readable default sizes and avoid thin weights for small text.",
+    "exceptions": ["Some compact labels, fixed-format data, or graphic text may not scale in the same way; keep them legible and do not let them displace the content users need to read."],
+    "verification": ["Test the largest supported accessibility text sizes on each target platform and inspect truncation, clipping, overlap, layout growth, and action reachability.", "Check typography against the platform-specific default and minimum size guidance rather than applying one point-size threshold to every platform."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-typography-md", "section": "Ensuring legibility"},
+      {"source_id": "03-platforms-apple-hig-typography-md", "section": "Conveying hierarchy"},
+      {"source_id": "03-platforms-apple-hig-typography-md", "section": "Supporting Dynamic Type"}
+    ]
+  },
+  {
+    "id": "apple-hig-semantic-color",
+    "name": "Use color as a resilient cue, not the only cue",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Color communicates status, category, hierarchy, or interaction"],
+    "recommendation": "Pair meaningful color differences with text, shape, iconography, or another visible distinction; use system and semantic colors where suitable so appearance can adapt to system conditions.",
+    "exceptions": ["Color can be the primary aesthetic treatment when it does not carry information users must distinguish; custom palettes may be needed for branded or specialized experiences."],
+    "verification": ["Review in light and dark appearances, increased-contrast settings, and color-vision simulations; confirm each status remains distinguishable without relying on hue alone."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-color-md", "section": "Inclusive color"},
+      {"source_id": "03-platforms-apple-hig-color-md", "section": "System colors"}
+    ]
+  },
+  {
+  "id": "apple-hig-accessible-hit-regions",
+  "name": "Give interactive controls comfortable hit regions",
+  "category": "apple-hig",
+  "evidence_kind": "platform_guideline",
+  "strength": "SHOULD",
+  "platforms": [
+    "ios",
+    "ipados",
+    "macos",
+    "watchos",
+    "tvos",
+    "visionos"
+  ],
+  "applies_when": [
+    "An interactive element is operated by touch, pointer, hand, or another indirect input"
+  ],
+  "recommendation": "Assess visible control size and hit region separately. Use the platform-specific default and minimum control sizes as visual sizing guidance, not as hit-region requirements. For buttons, generally provide a hit region of at least 44×44 pt, or 60×60 pt in visionOS, and space targets to prevent accidental activation.",
+  "exceptions": [
+    "Default/minimum visible control sizes are iOS and iPadOS 44×44/28×28 pt; macOS 28×28/20×20 pt; tvOS 66×66/56×56 pt; visionOS 60×60/28×28 pt; watchOS 44×44/28×28 pt. These dimensions do not replace the separate button hit-region guidance."
+  ],
+  "verification": [
+    "Check visible control dimensions against the platform-specific default and minimum sizes, then separately verify button hit regions meet the 44×44 pt general or 60×60 pt visionOS guidance.",
+    "Check spacing between controls for accidental activation; use about 12 pt around controls with a bezel and about 24 pt around controls without a bezel as a general guide."
+      ],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Mobility"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Platform considerations"},
+      {"source_id": "03-platforms-apple-hig-buttons-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-pointing-devices-md", "section": "Best practices"}
+    ]
+  },
+  {
+    "id": "apple-hig-accessibility-multiple-modes",
+    "name": "Keep essential information and actions perceivable and operable",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Designing content, controls, and feedback for people using accessibility features or alternative input"],
+    "recommendation": "Expose meaningful labels and state, preserve logical reading and focus order, and provide alternatives when an action depends on a particular sensory, motor, or speech ability. Do not encode essential meaning only in color, sound, motion, or a custom gesture.",
+    "exceptions": ["Some experiences require specialized interaction, such as games or spatial interfaces; provide supported accessibility alternatives and test the actual task rather than assuming a generic substitute works."],
+    "verification": ["Test key tasks with VoiceOver and relevant platform accessibility settings and input alternatives; confirm names, roles, values, focus order, and state changes are conveyed.", "Review visual, audio, motion, and gesture-dependent information for an equivalent usable path."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Vision"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Hearing"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Mobility"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Speech"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Cognitive"}
+    ]
+  },
+  {
+    "id": "apple-hig-platform-input",
+    "name": "Design for the platform's available input methods",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["An action can be performed through touch, keyboard, pointer, remote, crown, or spatial input"],
+    "recommendation": "Use familiar platform input patterns and make essential actions operable with the input methods appropriate to the device. Preserve clear focus or pointer feedback and avoid making a custom gesture the only way to complete an essential task.",
+    "exceptions": ["Input methods differ by device and task; do not add irrelevant controls or assume every method is available on every platform."],
+    "verification": ["Exercise primary and recovery tasks using the supported platform input methods, including keyboard navigation or pointer interaction where available; inspect focus, hover, selection, and activation feedback."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-keyboards-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-pointing-devices-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-gestures-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-accessibility-md", "section": "Mobility"}
+    ]
+  },
+  {
+    "id": "apple-hig-standard-gestures",
+    "name": "Prefer familiar gestures and keep custom gestures discoverable",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "tvos", "visionos", "watchos"],
+    "applies_when": ["A task uses a gesture or a gesture supplements visible controls"],
+    "recommendation": "Prefer standard gestures for standard actions. Make custom gestures simple, consistent, and discoverable, and provide another way to perform essential actions when users may not know or be able to use the gesture.",
+    "exceptions": ["Games and specialized direct-manipulation experiences may depend on custom gestures; explain them in context and account for platform system gestures and accessibility alternatives."],
+    "verification": ["Check for conflicts with system gestures and test discovery and completion with users unfamiliar with the gesture, including users using relevant accessibility input."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-gestures-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-gestures-md", "section": "Custom gestures"}
+    ]
+  },
+  {
+    "id": "apple-hig-meaningful-control-labels",
+    "name": "Make controls' labels and roles match their effects",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Choosing a control type, title, icon, or action label"],
+    "recommendation": "Choose a control whose behavior matches the action, give it a concise label that describes the result, and use standard symbols only when their meaning is recognizable in context. Keep labels available to assistive technology when the visible control is icon-only.",
+    "exceptions": ["A symbol-only control can be appropriate when its meaning is established by platform convention and context; provide an accessible name regardless."],
+    "verification": ["Review each control without relying on color or surrounding implementation knowledge; confirm its label, role, state, and resulting action are understandable."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-buttons-md", "section": "Content"},
+      {"source_id": "03-platforms-apple-hig-buttons-md", "section": "Role"},
+      {"source_id": "03-platforms-apple-hig-menus-md", "section": "Labels"},
+      {"source_id": "03-platforms-apple-hig-menus-md", "section": "Icons"}
+    ]
+  },
+  {
+  "id": "apple-hig-stateful-controls",
+  "name": "Use stateful controls only for persistent binary choices",
+  "category": "apple-hig",
+  "evidence_kind": "platform_guideline",
+  "strength": "SHOULD",
+  "platforms": [
+    "ios",
+    "ipados",
+    "macos",
+    "watchos",
+    "tvos",
+    "visionos"
+  ],
+  "applies_when": [
+    "Representing an on/off setting or a choice among mutually exclusive options"
+  ],
+  "recommendation": "On iOS and iPadOS, use the switch toggle style only in a list row; outside a list row, use a button that behaves like a toggle, not a switch. On macOS, use switches, checkboxes, and radio buttons in the window body, not the window frame; prefer checkboxes for independently selectable options and radio buttons for mutually exclusive options. Choose a switch for a macOS setting when its greater visual weight is appropriate. Keep current state and the control’s meaning clear.",
+  "exceptions": [
+    "The iOS and iPadOS list-row switch restriction and the macOS checkbox/radio guidance are platform-specific; do not generalize the macOS control guidance to other platforms."
+      ],
+    "verification": ["Inspect whether each control represents a persistent state or an action, whether group exclusivity is clear, and whether state remains understandable without color."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-toggles-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-toggles-md", "section": "Switches"},
+      {"source_id": "03-platforms-apple-hig-toggles-md", "section": "Checkboxes"},
+      {"source_id": "03-platforms-apple-hig-toggles-md", "section": "Radio buttons"}
+    ]
+  },
+  {
+    "id": "apple-hig-input-and-search",
+    "name": "Keep text entry and search focused on the user's query",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "visionos"],
+    "applies_when": ["A task asks users to enter text or find content"],
+    "recommendation": "Use a text field appropriate to the expected input, provide a useful prompt or label, and make search scope and results understandable. Present relevant results promptly and preserve the query while users inspect or refine results.",
+    "exceptions": ["Do not expose search where the content set or task does not benefit from it; input affordances and keyboard behavior differ across platforms."],
+    "verification": ["Test empty, partial, no-result, and successful queries; verify field purpose, keyboard type where relevant, result scope, and recovery or query editing."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-text-fields-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-searching-md", "section": "Best practices"}
+    ]
+  },
+  {
+    "id": "apple-hig-lists-and-tables",
+    "name": "Structure collections for scanning and direct action",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "tvos", "visionos", "watchos"],
+    "applies_when": ["Presenting a collection of related items or records"],
+    "recommendation": "Use a list or table structure that supports the task, keep row content scannable, and make each item's primary action and secondary actions distinguishable. Use headers or grouping when they clarify relationships.",
+    "exceptions": ["Available list and table conventions vary by platform and content density; do not impose a desktop-style table on a compact or remote-driven interface without a task need."],
+    "verification": ["Scan the collection at representative sizes and input methods; confirm item hierarchy, selection state, row actions, and assistive-technology reading order."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-lists-and-tables-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-lists-and-tables-md", "section": "Style"}
+    ]
+  },
+  {
+    "id": "apple-hig-platform-navigation",
+    "name": "Choose navigation according to destination and information hierarchy",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "tvos", "visionos", "watchos"],
+    "applies_when": ["A product has multiple top-level destinations or a navigable hierarchy"],
+    "recommendation": "Use a tab bar for a small set of important peer destinations on platforms where that pattern fits; use a sidebar or other platform-native navigation when broader, hierarchical, or persistent navigation is more suitable. Keep destination identity and selection state clear.",
+    "exceptions": ["The tab bar and sidebar roles and presentation differ by platform; on iPadOS a sidebar can provide a tab-like destination switcher, and tvOS and visionOS use their own navigation treatments. Do not transplant a pattern solely because it is familiar elsewhere."],
+    "verification": ["Check that users can identify the current location, move among peer destinations, and return through hierarchy; test the actual platform presentation and input method."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-tab-bars-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-tab-bars-md", "section": "iOS"},
+      {"source_id": "03-platforms-apple-hig-tab-bars-md", "section": "iPadOS"},
+      {"source_id": "03-platforms-apple-hig-sidebars-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-toolbars-md", "section": "Navigation"}
+    ]
+  },
+  {
+    "id": "apple-hig-contextual-actions",
+    "name": "Place actions near the content or task they affect",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "tvos", "visionos", "watchos"],
+    "applies_when": ["Organizing frequent, contextual, or secondary actions"],
+    "recommendation": "Group related actions in a toolbar or menu and use concise labels or recognizable symbols. Keep frequent primary actions visible when space permits, and put infrequent or secondary actions in an appropriate menu rather than crowding the main surface.",
+    "exceptions": ["Toolbar density and menu invocation differ by platform; avoid hiding a critical or time-sensitive action solely to reduce visual density."],
+    "verification": ["Ask users to locate common and contextual actions; inspect grouping, labels, keyboard or remote access, and behavior when the available width changes."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-toolbars-md", "section": "Actions"},
+      {"source_id": "03-platforms-apple-hig-toolbars-md", "section": "Item groupings"},
+      {"source_id": "03-platforms-apple-hig-menus-md", "section": "Organization"},
+      {"source_id": "03-platforms-apple-hig-menus-md", "section": "Submenus"}
+    ]
+  },
+  {
+  "id": "apple-hig-continuous-value-controls",
+  
+    "name": "Use sliders for adjustable values with a meaningful range",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "visionos", "watchos"],
+    "applies_when": ["Users need to choose or adjust a value within a continuous or ordered range"],
+    
+  "recommendation": "Use a slider when users benefit from direct adjustment across a range; communicate the value or its meaning and provide a suitable way to make precise changes when precision matters. On iOS and iPadOS, do not use a slider to adjust audio volume; use a volume view instead.",
+  "exceptions": [
+    "A discrete choice among a few named options may be clearer as a segmented control, menu, or other platform-appropriate control; slider presentation varies by platform. The audio-volume exception applies only to iOS and iPadOS, not to sliders for other values or platforms."
+  ],
+  "verification": ["Test coarse and precise adjustment using relevant platform input methods; confirm current value, range, and effect are understandable."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-sliders-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-sliders-md", "section": "Platform considerations"}
+    ]
+  },
+  {
+  "id": "apple-hig-modality-for-interruptions",
+  
+    "name": "Reserve modal presentation for a bounded task or decision",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "visionos", "watchos"],
+    "applies_when": ["A flow interrupts the current context or requires a focused task before continuing"],
+    
+  "recommendation": "Use modality only when the user needs to complete or dismiss a focused task before returning. Prefer navigation for moving to another destination. Use alerts for important information or a decision that warrants interruption, not for nonactionable information alone; present nonactionable information in its relevant context. On watchOS, use a sheet only when the modal task requires a custom title or custom content presentation; follow other platforms’ sheet guidance instead.",
+  "exceptions": [
+    "Platform presentation and dismissal affordances differ; an alert is not a general container for lengthy content, and modal tasks should not block unrelated work without a clear reason."
+  ],
+  "verification": [
+    "Confirm alerts interrupt only for essential, actionable information or decisions, and nonactionable information appears in its relevant context. On watchOS, verify a sheet is used only when the modal task requires a custom title or custom content presentation; verify other sheet choices against their platform guidance. Test dismissal and return on each platform."
+      ],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-modality-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-alerts-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-sheets-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-sheets-md", "section": "watchOS"}
+    ]
+  },
+  {
+    "id": "apple-hig-feedback-and-progress",
+    "name": "Acknowledge actions and show meaningful progress",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["An action changes state, takes time, succeeds, fails, or needs confirmation"],
+    "recommendation": "Provide timely feedback that matches the action and its importance. Show progress when duration or completion matters, distinguish determinate from indeterminate work, and avoid interrupting users for routine outcomes that can be communicated in context.",
+    "exceptions": ["Feedback modality and system capabilities differ by platform; reserve sound, haptics, and prominent interruptions for cases where they add useful information."],
+    "verification": ["Exercise success, failure, delayed, and cancellation paths; check that feedback is perceivable, understandable, and does not claim completion before the operation finishes."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-feedback-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-loading-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-loading-md", "section": "Showing progress"}
+    ]
+  },
+  {
+    "id": "apple-hig-purposeful-motion",
+    "name": "Use motion to explain change, not decorate every transition",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Animating a transition, state change, or spatial interaction"],
+    "recommendation": "Use brief, coherent motion to show relationships, provide feedback, or orient users; respect system motion preferences and avoid motion that distracts from content or causes discomfort.",
+    "exceptions": ["Motion may be central to a game or spatial experience; provide a reduced-motion path where appropriate and account for platform-specific motion behavior."],
+    "verification": ["Test transitions with reduced-motion settings and on the target platform; check whether users can track state changes and complete tasks without nonessential animation."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-motion-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-motion-md", "section": "Providing feedback"}
+    ]
+  },
+  {
+    "id": "apple-hig-materials-and-legibility",
+    "name": "Use materials to preserve hierarchy and foreground legibility",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "tvos", "visionos", "watchos"],
+    "applies_when": ["Applying translucency, blur, or system materials behind content or controls"],
+    "recommendation": "Use platform materials to distinguish layers and support content hierarchy; ensure text and controls remain legible over changing backgrounds, and avoid using material effects as a substitute for clear grouping or adequate contrast.",
+    "exceptions": ["Material appearance and availability differ across operating systems; use platform-specific conventions and avoid assuming a single visual treatment transfers unchanged."],
+    "verification": ["Inspect foreground contrast over representative light, dark, and busy backgrounds and across supported appearances; verify hierarchy remains clear when materials adapt."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-materials-md", "section": "Standard materials"},
+      {"source_id": "03-platforms-apple-hig-materials-md", "section": "Platform considerations"}
+    ]
+  },
+  {
+    "id": "apple-hig-onboarding-in-context",
+    "name": "Teach only what users need at the point of need",
+    "category": "apple-hig",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["ios", "ipados", "macos", "watchos", "tvos", "visionos"],
+    "applies_when": ["Introducing an app, feature, permission, or unfamiliar interaction"],
+    "recommendation": "Let users reach useful content quickly; explain unfamiliar features in context and request access only when a feature needs it, with a clear reason and an alternative when possible.",
+    "exceptions": ["A short setup step is appropriate when required to use the product safely or complete the user's stated goal; keep it focused and allow deferral when the task can continue."],
+    "verification": ["Try first use without prior instruction; check whether users can begin the core task, understand any request, and recover from declining or postponing it."],
+    "sources": [
+      {"source_id": "03-platforms-apple-hig-onboarding-md", "section": "Best practices"},
+      {"source_id": "03-platforms-apple-hig-onboarding-md", "section": "Additional requests"}
+    ]
+  }
+]

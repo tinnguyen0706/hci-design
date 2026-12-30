@@ -2,6 +2,16 @@
 
 Select only principles that help with the current task. They are advisory evaluation lenses, not a checklist or evidence that an interface is usable. Each record gives scope, caveats, verification, and a source section; see `../../rules/evidence.md` for evidence limits. Data is in `../../data/principles/`; local source extracts are not part of the corpus.
 
+## Platform guidance lookup
+
+Use the [platform routing guide](../platforms.md) for the compact selection workflow. Choose by rendered surface and known framework, not by device OS. These references are scoped advisory guidance; consult only the matching family and relevant records:
+
+- [Apple HIG](apple-hig.md): Apple-native interfaces.
+- [Material for Android](material-android.md): Android-native interfaces; distinguish Views and Compose where the record does.
+- [Material Web](material-web.md): web projects already using Material Web. Its cited documentation is in maintenance mode and the Android source set is bounded; neither index claims full Material 3 coverage.
+
+For WebViews and hybrid apps, split native host chrome from rendered web content. Generic web still follows project conventions and applicable accessibility requirements without opting into Material. Linux, Windows, and TUI do not imply an Apple or Android family. Principles are advisory within their cited scope and exceptions; they do not override project requirements or scoped WCAG obligations. See `../../rules/routing.md` for routing and conflict handling.
+
 ## Find a family
 
 - **Choices and prioritization:** `../../data/principles/laws-of-ux.json` — `choice-overload`, `hicks-law`, `serial-position-effect`, `pareto-principle`; `cognitive-bias` when reviewing defaults, framing, or ordering; Nielsen `nielsen-8-aesthetic-and-minimalist-design` when deciding what belongs on a view.

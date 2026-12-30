@@ -1,0 +1,199 @@
+[
+  {
+    "id": "material-android-adapt-to-window",
+    "name": "Adapt to the app window, not device labels",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Choosing app-level layouts across phones, tablets, foldables, desktop windows, orientation changes, or multi-window resizing"],
+    "recommendation": "Base high-level layout decisions on the space currently available to the app window. Change layout components and content presentation when useful instead of merely stretching or shrinking the same UI.",
+    "exceptions": ["Window size is only one adaptive input: fold posture, display density, and font size can also affect the experience."],
+    "verification": ["Resize and rotate the app, and test folded and unfolded states; confirm the layout responds to the app window rather than assuming a fixed device-screen size."],
+    "sources": [
+      {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "What are adaptive apps?"},
+      {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "How to get started"}
+    ]
+  },
+  {
+      "id": "material-android-window-size-classes",
+
+    "name": "Use Android window size classes for high-level layout choices",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Selecting app layouts as available window width or height changes"],
+    
+      "recommendation": "Use Android window size classes to make high-level layout decisions, pass the current class as state to nested UI, and update layout when the window changes. These Android width thresholds are expressed in dp, not CSS px; do not transplant them as web breakpoints or device categories.",
+    "exceptions": ["The classes guide app-level choices; they do not prescribe every component's dimensions or guarantee that a particular layout is suitable for every task."],
+    "verification": ["Exercise compact, medium, and expanded widths and relevant height classes, including intermediate resizes; check that class changes are reflected in nested UI."],
+    "sources": [
+      {"source_id": "03-platforms-material3-android-window-size-classes-md", "section": "Manage layouts with window size classes"},
+      {"source_id": "03-platforms-material3-android-window-size-classes-md", "section": "Test window size classes"},
+      {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "Window size classes"}
+    ]
+  },
+  {
+    "id": "material-android-list-detail-continuity",
+    "name": "Preserve list-detail selection across layout changes",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["A task presents a collection and a selected item's details across compact, medium, and expanded windows"],
+    "recommendation": "Show list and detail together when the window has room; on narrower windows, show the list or selected detail in one pane. Hoist the window class and selected-item state so selection and rendering stay coherent when resizing, and provide back navigation from a detail-only view.",
+    "exceptions": ["Use list-detail only when the content and task fit the pattern; the source describes alternative canonical layouts for feeds and supporting content."],
+    "verification": ["Select an item, resize or rotate between one-pane and two-pane layouts, and verify the selected detail remains correct; in one-pane detail, verify Back returns to the list."],
+    "sources": [
+      {"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "List-detail"},
+      {"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "Implementation"},
+      {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "Configuration and continuity"}
+    ]
+  },
+  {
+    "id": "material-android-adaptive-feed",
+    "name": "Adapt feed grids to available display area",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Displaying many equivalent content items in a feed across differently sized app windows"],
+    "recommendation": "Use a scrolling grid whose column count responds to available display area and a chosen minimum item width. Use item spans to give selected content more prominence, while using equal sizing and grouping where items have equivalent relationships.",
+    "exceptions": ["This pattern is for feeds of equivalent content; it is not a default replacement for task-oriented list-detail or supporting-pane layouts."],
+    "verification": ["Resize the window and inspect column count, item minimum widths, scrolling, grouping, and any spanning items."],
+    "sources": [{"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "Feed"}, {"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "Implementation"}]
+  },
+  {
+    "id": "material-android-supporting-pane",
+    "name": "Place supporting content according to available width",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["A task has primary content plus secondary content that supports it"],
+    "recommendation": "On expanded-width windows, consider a primary pane with a supporting pane beside it; on compact windows, place supporting content below the primary content or in a bottom sheet. Keep pane visibility and associated state responsive to current window size.",
+    "exceptions": ["The side-by-side arrangement is described as suitable for expanded width, particularly landscape; secondary content may need another location at medium or compact widths."],
+    "verification": ["Test the supporting content at compact, medium, and expanded widths and confirm it remains discoverable without displacing the primary task."],
+    "sources": [{"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "Supporting pane"}, {"source_id": "03-platforms-material3-android-canonical-layouts-md", "section": "Implementation"}]
+  },
+  {
+    "id": "material-android-input-beyond-touch",
+    "name": "Support external input on adaptive Android layouts",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Apps can run on large-screen or resizable Android windows where keyboards, mice, trackpads, or styluses may be used"],
+    "recommendation": "Test relevant tasks with non-touch input as well as touch. Compose 1.7 and later provide keyboard Tab navigation and mouse or trackpad click, select, and scroll support by default; ensure the app's controls and task flows work with those inputs.",
+    "exceptions": ["The cited default behavior is specific to Jetpack Compose 1.7 and higher; do not assume the same defaults for earlier versions or other UI toolkits."],
+    "verification": ["On a supported Compose version, navigate controls using Tab and operate them with mouse or trackpad; manually review focus order and task completion."],
+    "sources": [{"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "Input beyond touch"}]
+  },
+  {
+    "id": "material-android-touch-target-size",
+    "name": "Keep interactive Android targets at least 48 dp",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Sizing an on-screen element that users can click, touch, or otherwise interact with"],
+    "recommendation": "Provide a minimum interactive target of 48 dp in each dimension. In Compose, Material interactive components set this minimum internally when they can receive actions; ensure custom or nested targets also meet it.",
+    "exceptions": ["The 48 dp value concerns the interaction target, not necessarily the visible graphic. Compose can expand a small clickable target beyond the composable's bounds, which can overlap neighboring targets; use enough actual layout space to prevent overlap. Material 3 minimumInteractiveComponentSize reserves layout space but does not itself expand the touch target."],
+    "verification": ["Inspect target bounds and neighboring targets at runtime; confirm at least 48 dp of usable target space and no ambiguous overlap. If the visible control is smaller, verify both the reserved layout space and expanded hit area."],
+    "sources": [{"source_id": "03-platforms-material3-android-accessibility-defaults-md", "section": "Minimum touch target sizes"}, {"source_id": "03-platforms-material3-android-accessibility-principles-md", "section": "Design for motor skill"}]
+  },
+  {
+    "id": "material-android-accessible-graphics",
+    "name": "Give meaningful graphics localized descriptions",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["An image or icon communicates information or provides an action"],
+    "recommendation": "Provide a localized textual description for meaningful graphic elements in Compose, describing the information or action users need. Mark purely decorative graphics with a null content description so they are not announced as meaningful content.",
+    "exceptions": ["Do not duplicate semantics already supplied by text, buttons, or actionable Compose behavior with a redundant graphic description."],
+    "verification": ["Use TalkBack to inspect meaningful and decorative graphics; confirm useful localized announcements and no announcements for decorative-only images."],
+    "sources": [{"source_id": "03-platforms-material3-android-accessibility-defaults-md", "section": "Graphic elements"}, {"source_id": "03-platforms-material3-android-accessibility-principles-md", "section": "Design for vision"}]
+  },
+  {
+    "id": "material-android-interaction-semantics",
+    "name": "Expose controls as coherent accessible actions",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["A control is composed of multiple visual elements or custom Compose behavior"],
+    "recommendation": "Use appropriate Material or Foundation interactive APIs so role, action, state, and child semantics are exposed as one logical control where appropriate. For custom controls, inspect a comparable library component and reproduce its relevant accessibility behavior rather than assuming visual similarity is sufficient.",
+    "exceptions": ["Do not merge independently actionable child controls into one entity; use merging only when the children form one logical action."],
+    "verification": ["Inspect the Compose semantics tree and operate controls with TalkBack; confirm each logical action, role, and state is announced and independently actionable controls remain separate."],
+    "sources": [{"source_id": "03-platforms-material3-android-accessibility-defaults-md", "section": "Interactive elements"}, {"source_id": "03-platforms-material3-android-accessibility-defaults-md", "section": "Custom components"}, {"source_id": "03-platforms-material3-android-accessibility-md", "section": "Accessibility in Jetpack Compose"}]
+  },
+  {
+    "id": "material-android-vision-accessibility",
+    "name": "Check Android text sizing, contrast, and visual cues",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Color communicates status, selection, errors, or distinctions in Android UI"],
+    "recommendation": "Use scalable pixels (sp) for text so users can adjust font size; keep body text at least 12 sp. Check rendered text for at least 4.5:1 contrast and non-text elements against surfaces for 3:1 contrast. Pair color-coded meaning and actions such as links with another visual cue.",
+    "exceptions": ["Contrast and color checks depend on the actual foreground, background, theme, and user display settings; a palette-level review alone is not enough."],
+    "verification": ["Check text scaling, body text size, and rendered text and non-text contrast ratios; inspect whether links and color-coded states remain distinguishable without color alone."],
+    "sources": [{"source_id": "03-platforms-material3-android-accessibility-principles-md", "section": "Design for vision"}, {"source_id": "03-platforms-material3-android-material3-md", "section": "Color accessibility"}, {"source_id": "03-platforms-material3-android-material3-md", "section": "Typography accessibility"}]
+  },
+  {
+    "id": "material-android-motor-accessibility",
+    "name": "Offer alternatives for motor-dependent interactions",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["A task depends on precise gestures, sustained input, or motor control"],
+    "recommendation": "Do not make gestures the only way to complete an action; provide an accessible action or another affordance so users can complete essential flows without a particular gesture or precise movement. Consider haptic feedback as additional real-time sensory input where it helps communicate an interaction.",
+    "exceptions": ["The appropriate alternative depends on the task and available input methods; this guidance does not specify one universal replacement gesture."],
+    "verification": ["Use Switch Access and alternate input to complete the task without the gesture; confirm haptic feedback is supplementary rather than the only indication."],
+
+    
+    "sources": [{"source_id": "03-platforms-material3-android-accessibility-principles-md", "section": "Design for motor skill"}]
+  },
+  {
+    "id": "material-android-compose-interaction-feedback",
+    "name": "Represent Compose interaction states with appropriate feedback",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Building or customizing interactive Compose components that observe or emit interaction events"],
+    "recommendation": "Use Compose interaction state to provide feedback for relevant events such as press, hover, focus, and drag. Make keyboard focus perceptible when controls support keyboard navigation. Reuse Material or Foundation indication behavior where it fits. For custom effects that only observe interactions, accept an InteractionSource; use a MutableInteractionSource when the component must emit interactions.",
+    "exceptions": ["Not every component needs every state or a ripple; select feedback appropriate to its supported inputs and purpose. Visual effects that only observe interactions do not need to produce events."],
+    "verification": ["Exercise the interaction states supported by the control. Confirm observers receive the corresponding events and that only components responsible for handling input emit interactions; verify resulting feedback starts and ends with each interaction."],
+    "sources": [{"source_id": "03-platforms-material3-android-handling-interactions-md", "section": "Interaction state"}, {"source_id": "03-platforms-material3-android-handling-interactions-md", "section": "Consume and emit Interaction"}, {"source_id": "03-platforms-material3-android-handling-interactions-md", "section": "Consuming modifier example"}, {"source_id": "03-platforms-material3-android-handling-interactions-md", "section": "Producing modifier example"}, {"source_id": "03-platforms-material3-android-handling-interactions-md", "section": "Work with InteractionSource"}, {"source_id": "03-platforms-material3-android-material3-md", "section": "Ripple"}, {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "Input beyond touch"}]
+  },
+  {
+    "id": "material-android-material-theme-accessibility",
+    "name": "Check Material theme choices against accessibility needs",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Using Material 3 theming, typography, or components in Jetpack Compose"],
+    "recommendation": "Treat Material 3 color schemes, typography, shapes, and components as Compose-specific design tools, then verify the resulting UI for color contrast and readable text rather than assuming the defaults satisfy every app need.",
+    "exceptions": ["Material 3 Compose APIs and defaults are not Android-wide requirements and may vary with dependency/API version or customization."],
+    "verification": ["Inspect actual themed screens, including dynamic color where enabled, and test text scaling and contrast in the rendered UI."],
+    "sources": [{"source_id": "03-platforms-material3-android-material3-md", "section": "Material theming"}, {"source_id": "03-platforms-material3-android-material3-md", "section": "Typography accessibility"}, {"source_id": "03-platforms-material3-android-material3-md", "section": "Color accessibility"}]
+  },
+  {
+    "id": "material-android-adaptive-test-configurations",
+    "name": "Test adaptive behavior across configurations",
+    "category": "material-android",
+    "evidence_kind": "platform_guideline",
+    "strength": "SHOULD",
+    "platforms": ["android"],
+    "applies_when": ["Developing or changing layouts intended to support multiple Android window configurations"],
+    "recommendation": "Test multiple window sizes and configurations, including resizing and relevant fold postures, rather than relying on one device-size preview. Exercise the layouts and state transitions with Compose previews, emulators, screenshots, or devices as appropriate.",
+    "exceptions": ["A screenshot or preview can check rendering but cannot establish task usability or correct behavior in every real configuration."],
+    "verification": ["Cover compact, medium, and expanded windows, orientation changes, and supported fold/window states; manually verify state continuity and task behavior in addition to screenshot comparison."],
+    "sources": [{"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "How to test adaptive apps"}, {"source_id": "03-platforms-material3-android-adaptive-layouts-md", "section": "Multiple configurations"}]
+  }
+]
