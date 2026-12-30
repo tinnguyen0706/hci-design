@@ -1,0 +1,33 @@
+[
+  {
+    "id": "prototype-decision-and-fidelity",
+    "name": "Prototype to answer a design question",
+    "category": "prototyping",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A specific interface decision or uncertainty could be informed by an artifact"],
+    "recommendation": "Name the design question and choose the least costly fidelity that makes its relevant evidence observable. Fidelity includes represented features, appearance, and interaction; no single fidelity level fits every question.",
+    "exceptions": ["Do not prototype when no decision or evidence can change"],
+    "verification": ["Check that the artifact exposes the named question and that unrepresented features or behaviors are stated as limits"],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec17-pdf", "section": "PDF pp. 5–8: reasons for prototypes; fidelity, breadth, look, and feel"},
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-11-prototyping-pdf", "section": "PDF pp. 19, 30, 33: decide what to learn, multiple prototypes, narrow options as fidelity increases"}
+    ]
+  },
+  {
+    "id": "prototype-task-and-limitations",
+    "name": "Match prototype to task evidence",
+    "category": "prototyping",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A prototype will be inspected or used to assess an interaction"],
+    "recommendation": "Use realistic tasks that exercise the decision; represent enough sequence and response for the intended evidence. State fidelity limits before interpreting results.",
+    "exceptions": ["Static storyboards can communicate sequence or explore ideas but may confound user testing with hotspot hunting"],
+    "verification": ["Check task coverage and whether the prototype can express the actions, branches, and feedback being assessed"],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec17-pdf", "section": "PDF pp. 10, 21–23, 27, 29: interactive paper prototypes, observed tasks, fidelity limits, storyboard behavior"}
+    ]
+  }
+]

@@ -5,13 +5,26 @@ description: Use when designing, changing, or reviewing a web, mobile, desktop, 
 
 # HCI design
 
-Use this skill to structure interface work around user goals, tasks, context, and observable interaction. Cover web, mobile, desktop, and TUI interfaces. Do not apply it to backend-only changes.
+Use this skill for interface work on web, mobile, desktop, or TUI; backend-only work is out of scope. Follow project requirements first. Choose depth by risk and uncertainty, not file size: a small change with consequential user impact needs more care than a large low-risk refactor. Never invent research, user behavior, or validation.
 
 ## Route
 
-- Before design or implementation: clarify the user goal, primary tasks, platform/context, constraints, and success criteria. Use these to guide interface decisions; do not invent research findings or domain-specific HCI rules. If the user goal is known but task structure is unclear, consult `../../references/task-analysis.md`; research is not a prerequisite.
-- For uncertain user needs, behavior, or context that affects a design decision, consult `../../references/research.md` and only its relevant records. For a known task needing decomposition, preconditions, branches, recovery, or success criteria, consult `../../references/task-analysis.md` independently. Micro-edits and backend-only work need neither guide.
-- During design, implementation, or review: follow project requirements and existing conventions first. Use `../../rules/routing.md` and `../../references/platforms.md` to select guidance that matches the rendered surface, known framework, and task. Use `../../references/principles/index.md` for targeted platform or interaction lookups; each record's scope, force, and exceptions control its use. WCAG records are normative only within their stated web-content conformance scope; APG and platform-principle records are advisory. Neither advisory guidance nor this skill overrides applicable project requirements or WCAG obligations.
-- For targeted retrieval, use `../../scripts/search.py` for a known concept or question; use `../../scripts/recommend.py` when a task needs platform-scoped guidance, and `../../scripts/checklist.py` for a task-specific verification list. Set `--platform` from the rendered surface, with `--task` required for recommendations/checklists; add `--framework` or web-only `--level` only when they fit. Use explicit quoted task text as data, never interpolate untrusted text into shell code. Scripts resolve corpus paths from their own location, not the current working directory. Do not run `validate.py` or `coverage.py` as a routine design gate; use them for explicit corpus verification. Keep manual reference lookup as fallback, and preserve this skill's scope and evidence rules.
-- For interface states, inputs, or recovery, consult `../../references/interaction.md` only when relevant. For web accessibility, use `../../references/accessibility.md` and its task indexes. For uncertain user needs, use `../../references/research.md`; research is not a prerequisite. Optional `ui-ux-pro-max` and `antislop` guidance can help with design-system, visual, accessibility, responsive, or copy questions; use either, both, or neither as relevant.
-- Follow `../../rules/evidence.md` for evidence scope, traceability, and verification. Report unmet applicable project or WCAG requirements explicitly; never reclassify or silently override them.
+- **Micro:** Small, local, low-risk change with known behavior. Check relevant project conventions and the affected interaction/accessibility detail; skip broad analysis.
+- **Standard:** Typical interface change. Identify user goal, task, rendered surface, constraints, and observable success. Load only the relevant specialist and reference guidance below.
+- **Full:** Uncertain needs, high-impact or safety-critical flows, cross-surface behavior, or complex task paths. Resolve material uncertainty, model the task, and plan targeted evaluation. Increase depth only where risk warrants it.
+- **Audit:** Inspect and report only. Do not change artifacts. Tie findings to evidence and scope; separate observed facts, recommendations, and unresolved questions. The evaluation specialist is [available on request](../hci-evaluation/SKILL.md).
+
+A known task does not require research. Use [research](../hci-research/SKILL.md) only when unresolved user needs, behavior, or context could change a decision. Use [task analysis](../hci-task-analysis/SKILL.md) for a known goal needing decomposition, prerequisites, paths, recovery, or measurable success. They are independent choices, not sequential gates.
+
+## Select only what applies
+
+- Uncertain user needs or context → [research](../hci-research/SKILL.md); no user evidence available → label assumptions and limits.
+- Known complex goal, dependencies, branches, or recovery → [task analysis](../hci-task-analysis/SKILL.md).
+- Memory, attention, decision, learning, or workload friction → [cognition](../hci-cognition/SKILL.md).
+- Finding, naming, grouping, navigation, or disclosure problems → [information architecture](../hci-information-architecture/SKILL.md).
+- States, controls, feedback, input, interruption, or recovery → [interaction](../hci-interaction/SKILL.md).
+- Accessibility behavior, conformance scope, or assistive use → [accessibility](../hci-accessibility/SKILL.md).
+- Choosing or planning a prototype → [prototyping](../hci-prototyping/SKILL.md).
+- Heuristic inspection, walkthrough, usability study, or documented findings → [evaluation](../hci-evaluation/SKILL.md), including evaluation-only requests.
+
+Select the actual rendered surface and known framework; a device OS does not make web content native. For targeted lookup, use `../../rules/routing.md`, `../../references/platforms.md`, and `../../references/principles/index.md` only as needed. When invoking bundled scripts, use the actual absolute Skill directory provided by OMP, or the parent directory of this physical `SKILL.md` path from OMP metadata, as the anchor. Resolve `../../scripts/script.py` from that anchor to an absolute path, then invoke `python3` with each input as its own quoted argument. If the anchor is unknown, use manual lookup. Never guess from the current directory, caller script, or shell environment; do not use shell interpolation. Preserve CLI safe pointers, provenance, evidence limits, and existing corpus/script use described there. Web WCAG obligations apply only within stated web-content conformance scope; APG and platform guidance are advisory. Optional `ui-ux-pro-max` and `antislop` guidance can help with design-system, visual, accessibility, responsive, or copy questions; neither is required. Do not load broad references by default.

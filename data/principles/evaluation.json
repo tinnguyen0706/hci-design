@@ -1,0 +1,49 @@
+[
+  {
+    "id": "evaluation-heuristic-inspection",
+    "name": "Ground inspection findings in heuristics",
+    "category": "evaluation",
+    "evidence_kind": "heuristic",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["An evaluator can inspect an interface or prototype against a relevant usability heuristic set"],
+    "recommendation": "Inspect within a defined user, task, surface, and scope; record concrete problems and the heuristic they violate, then consolidate duplicates. Treat inspection as a source of candidate problems, not user-study evidence.",
+    "exceptions": ["Inspection does not establish how representative users will behave; do not imply multiple evaluators unless they actually participated"],
+    "verification": ["Each issue has a reproducible location and task context, a specific heuristic rationale, and an evidence-based impact and severity"],
+    "sources": [
+      {"source_id": "01-principles-nng-how-to-conduct-a-heuristic-evaluation-txt", "section": "Step 1: Prepare; Step 2: Evaluate Independently; Step 3: Consolidate Identified Issues"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec23-pdf", "section": "PDF pp. 10–16: inspection method, grounding problems in heuristics, severity factors"}
+    ]
+  },
+  {
+    "id": "evaluation-cognitive-walkthrough",
+    "name": "Walk through discoverability and feedback",
+    "category": "evaluation",
+    "evidence_kind": "heuristic",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A defined task has an action sequence whose discoverability or feedback is uncertain"],
+    "recommendation": "For each step, ask whether a user with the stated goal will notice the right action, recognize it as the intended action, and understand feedback that the action advanced the goal.",
+    "exceptions": ["A walkthrough is an evaluator's task-focused inspection, not observed user behavior or a substitute for a usability study"],
+    "verification": ["Record task path and the exact step where action discovery, action interpretation, or feedback breaks down"],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec23-pdf", "section": "PDF p. 20: cognitive walkthrough focus, task path, and action-discovery/feedback questions at each step"}
+    ]
+  },
+  {
+    "id": "evaluation-neutral-task-study",
+    "name": "Plan neutral task-based observation",
+    "category": "evaluation",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["The question concerns what people do, understand, or experience while attempting representative tasks"],
+    "recommendation": "Plan realistic, unbiased task prompts and observable outcomes; distinguish a proposed protocol from sessions actually run. Observe behavior and record evidence before interpreting it.",
+    "exceptions": ["A plan, screenshot, or inspection cannot substantiate participant behavior; obtain appropriate permission before recruiting or running a study"],
+    "verification": ["Check task realism and neutrality, defined success evidence, observation method, and clear separation of planned versus collected results"],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec13-pdf", "section": "PDF pp. 4, 12, 14–16: formative evaluation, representative tasks, think-aloud limits, observation"},
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-13-evaluation-pdf", "section": "PDF pp. 31, 37, 39, 49: task selection, think-aloud, recording results, participant instructions"}
+    ]
+  }
+]

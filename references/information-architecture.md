@@ -1,0 +1,8 @@
+# Information architecture: focused evidence
+
+Use for hierarchy, grouping, labels, wayfinding, primary/expert paths, progressive disclosure, or visible task state. These records are scoped advisory lenses, not universal rules; use the stated exceptions and verify with realistic tasks. Data: [`../data/principles/information-architecture.json`](../data/principles/information-architecture.json).
+
+- **Progressive disclosure:** `ia-progressive-disclosure` — keep frequently needed features accessible; make secondary content's destination clear and set expectations for what it reveals. Source: NN/G, [Progressive Disclosure](https://www.nngroup.com/articles/progressive-disclosure/), “Usability Criteria for Progressive Disclosure” (source lines 40–46). As a separate workflow check, confirm users can return to their task with context intact after opening secondary content.
+- **External cognition:** `ia-external-cognition` — consider inspectable representations for memory, computation, annotation, or continuation work. Source: IxDF, [External Cognition in Product Design](https://ixdf.org/literature/article/external-cognition-in-product-design-3-ways-to-make-use-of-external-cognition-in-product-design), “3 Reasons to Make Use of External Cognition in Product Design” (source lines 11–35).
+
+For related existing IDs and cross-cutting tradeoffs, see [`principles/index.md`](principles/index.md), [`task-analysis.md`](task-analysis.md), and [the information architecture skill](../skills/hci-information-architecture/SKILL.md).

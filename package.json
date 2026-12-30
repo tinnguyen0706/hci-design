@@ -3,11 +3,21 @@
   "version": "0.1.0",
   "description": "Human-computer interaction design guidance for interface work.",
   "pi": {
-    "skills": ["./skills/hci-design"]
+    "skills": [
+      "./skills/hci-design",
+      "./skills/hci-research",
+      "./skills/hci-task-analysis",
+      "./skills/hci-cognition",
+      "./skills/hci-information-architecture",
+      "./skills/hci-interaction",
+      "./skills/hci-prototyping",
+      "./skills/hci-accessibility",
+      "./skills/hci-evaluation"
+    ]
   },
   "files": [
     ".claude-plugin/plugin.json",
-    "skills/hci-design/SKILL.md",
+    "skills/*/SKILL.md",
     "rules/",
     "references/",
     "data/",

@@ -1,6 +1,6 @@
 # Routing
 
-Use for interface design, implementation, or review across web, mobile, desktop, and TUI. Backend-only work is out of scope. Frame the task using `../skills/hci-design/SKILL.md`, then route by the actual rendered surface, known framework, and input context—in that order. Preserve project design-system requirements and conventions. Consult only directly relevant guidance; do not launch research or load broad references by default.
+Use for interface design, implementation, or review across web, mobile, desktop, and TUI. Backend-only work is out of scope. Choose Micro, Standard, Full, or Audit depth by material risk and uncertainty—not code size. Preserve project requirements and conventions. Consult only directly relevant guidance; research is conditional, not a prerequisite. See `../skills/hci-design/SKILL.md` for the compact specialist map.
 
 ## Platform selection
 

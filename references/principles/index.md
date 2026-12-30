@@ -33,13 +33,18 @@ For WebViews and hybrid apps, split native host chrome from rendered web content
 - **Web ARIA implementation practice:** [APG practice lookup](apg-practices.md), records in `../../data/principles/apg-practices.json`.
 - **General interaction question:** continue with `../../data/principles/interaction.json` via [interaction reference](../interaction.md). WCAG records are scoped normative requirements; APG pattern and practice records are advisory. Check each record's scope and cited source.
 
+## Focused workflow references
+
+Use [information architecture](../information-architecture.md) for hierarchy, grouping, labeling, navigation, or disclosure decisions.
+
+Use [prototyping](../prototyping.md) when choosing prototype fidelity, scope, tasks, or observable evidence for a concrete decision.
+
+Use [evaluation](../evaluation.md) to choose an inspection or study method, define evidence and severity, or report findings. It also applies to evaluation-only work; an audit does not authorize artifact changes.
+
+
 ## Research and task analysis
 
-Use `../research.md` when design decisions depend on uncertain user needs, behavior, or context. Its records: `research-frame-decision-and-evidence`, `research-select-method-and-sample`, `research-contextual-inquiry`, `research-consent-and-pilot`, `research-validate-and-handoff`.
-
-Use `../task-analysis.md` when task goals, preconditions, dependencies, paths, or success criteria need modeling; use it independently of research when the task is already known. Its records: `task-goal-and-hierarchy`, `task-preconditions-and-information`, `task-paths-and-recovery`, `task-evidence-and-priority`, `task-observable-success-and-validation`.
-
-These records are operational advice grounded in cited material, not product findings. Preserve evidence provenance and limits; see `../../rules/evidence.md`.
+Use [research](../research.md) when unresolved user needs, behavior, or context could change a design decision. Use [task analysis](../task-analysis.md) for a known goal needing decomposition, prerequisites, paths, or observable success; research is not a prerequisite. Load only relevant records from `../../data/principles/research.json` or `../../data/principles/task-analysis.json`. These records are operational advice grounded in cited material, not product findings. Preserve evidence provenance and limits; see `../../rules/evidence.md`.
 
 ## Applying competing guidance
 

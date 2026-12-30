@@ -2,13 +2,37 @@
 
 Standalone OMP plugin with an HCI design skill for web, mobile, desktop, and TUI interface work. Backend-only work is out of scope.
 
-## Use
+## Install and invoke
 
-Install this local repository at user scope with `omp plugin install --scope user <path-to-this-repository>`, then invoke `hci-design` for interface design, implementation changes, or review. Local path installs support user scope only; `--scope project` is supported for marketplace installs, not local paths. For temporary use without installing, run `omp --skill <path-to-this-repository>/skills/hci-design`.
+Install this repository at user scope:
 
-OMP discovers the skill from `skills/hci-design/SKILL.md` via the `pi.skills` entry in `package.json`. A local path install links the repository, so its local files remain exposed to OMP. Marketplace package installs instead use the package allowlist, which includes the skill and its local guidance but excludes `sources/`.
+```sh
+omp plugin install --scope user <path-to-this-repository>
+```
 
-The skill is a concise router, not a bundled HCI handbook. Start with the user's goals, tasks, context, and constraints. For uncertain user/context questions, open `references/research.md`; for a known task needing goal decomposition or path analysis, open `references/task-analysis.md` independently. These guides provide procedures, templates, and explicitly hypothetical examples, not findings about the current product. Open other rules and references only when directly relevant. Optional `ui-ux-pro-max` and `antislop` guidance can be used independently; neither is required.
+The package exposes nine skills: `hci-design` is the model-discoverable router; eight specialists are manually invoked and stay out of initial model discovery. Invoke `hci-design` for general interface work, or a specialist directly when its task matches.
+
+For temporary use without installation, expose all nine skills:
+
+```sh
+omp --skill <path-to-this-repository>/skills/hci-design \
+  --skill <path-to-this-repository>/skills/hci-research \
+  --skill <path-to-this-repository>/skills/hci-task-analysis \
+  --skill <path-to-this-repository>/skills/hci-cognition \
+  --skill <path-to-this-repository>/skills/hci-information-architecture \
+  --skill <path-to-this-repository>/skills/hci-interaction \
+  --skill <path-to-this-repository>/skills/hci-prototyping \
+  --skill <path-to-this-repository>/skills/hci-accessibility \
+  --skill <path-to-this-repository>/skills/hci-evaluation
+```
+
+Manual invocation uses `/skill:hci-design`, `/skill:hci-research`, `/skill:hci-task-analysis`, `/skill:hci-cognition`, `/skill:hci-information-architecture`, `/skill:hci-interaction`, `/skill:hci-prototyping`, `/skill:hci-accessibility`, or `/skill:hci-evaluation` when skill commands are enabled. Specialists are available on request, not auto-loaded by the router: read only the relevant `skills/<name>/SKILL.md` and linked reference. Repo-relative links remain readable in installed files. Exact skill URIs, where supported: `skill://hci-research/SKILL.md`, `skill://hci-task-analysis/SKILL.md`, `skill://hci-cognition/SKILL.md`, `skill://hci-information-architecture/SKILL.md`, `skill://hci-interaction/SKILL.md`, `skill://hci-prototyping/SKILL.md`, `skill://hci-accessibility/SKILL.md`, `skill://hci-evaluation/SKILL.md`. To resolve a relative sibling link physically, start from `skills/hci-design/`: `../hci-.../SKILL.md`; references use `../../references/...`.
+
+The package includes all nine skill files plus `rules/`, `references/`, `data/`, and `scripts/*.py`; raw source material is excluded. Local path installs expose repository files directly. No runtime task depends on `sources/`.
+
+## Scope
+
+Use for web, mobile, desktop, and TUI interfaces. Backend-only changes are out of scope. Choose Micro, Standard, Full, or Audit depth by material risk and uncertainty, not code size. Examples: a small visual correction may need only a targeted check; uncertain onboarding behavior may need research; a known multi-step checkout may need task analysis and interaction guidance; an evaluation-only request requires an audit with no changes. See [routing](rules/routing.md) and the [HCI design router](skills/hci-design/SKILL.md).
 
 ## Guidance strength
 
@@ -20,9 +44,9 @@ Recommendations are advisory by default. **MUST** marks explicit requirements or
 
 When adding future rules or reference pages, keep them focused and record each claim's source and page/section (or stable URL anchor) alongside the claim. Distinguish sourced requirements from recommendations. Do not invent HCI facts, citations, or page provenance; omit unsupported material until a source is available. Follow the [evidence policy](rules/evidence.md) and validate registry and principle data against the schemas in `data/`.
 
-`references/` holds focused, sourced material; `rules/` holds actionable guidance. `data/principles/` contains cited principle records; `references/principles/index.md` is the task lookup hub, including selective links to Apple HIG, Android, and Material Web platform guidance. Choose platform guidance from the rendered surface and known framework, not device OS; preserve the project design system and load only relevant guidance. Hybrid apps split native chrome from web-rendered content; generic web does not default to Material. Platform principles, including the bounded Android source set and Material Web's maintenance-mode docs, are advisory and do not imply full Material 3 coverage.
+`references/` holds focused, sourced material; `rules/` holds actionable guidance. `data/principles/` contains cited principle records; `references/principles/index.md` is the task lookup hub, including selective links to Apple HIG, Android, and Material Web platform guidance. Choose platform guidance from the rendered surface and known framework; preserve the project design system. Hybrid apps split native chrome from web-rendered content; generic web does not default to Material. Platform principles, including the bounded Android source set and Material Web maintenance-mode docs, are advisory and do not imply full Material 3 coverage.
 
-Web accessibility work starts at `references/accessibility.md` and its WCAG criterion, APG pattern, or APG practice task index; WCAG requirements are normative only within their stated web-content conformance scope, while APG guidance is advisory. General interaction lookups remain in `references/interaction.md`. `sources/` is ignored from Git. The packageable `data/sources.json` registry lists distinct source documents without embedding source text; each record carries a stable ID, canonical source URL, title, local path, and evidence type/scope limits. It includes retained PDFs but excludes indexes, metadata, and duplicate Apple JSON payloads. Coverage is bounded by the local indexes: catalog-only book descriptions, historical course lectures, selected platform guidance, WCAG 2.2 as the normative standard, and APG as implementation guidance rather than a standard. The registry does not change source redistribution rights.
+Web accessibility work starts at `references/accessibility.md` and its WCAG criterion, APG pattern, or APG practice task index. WCAG requirements are normative only within their stated web-content conformance scope; APG guidance is advisory. `data/sources.json` registers source metadata without embedding source text. Its coverage is limited to local indexes and does not change source redistribution rights.
 
 ## Local tools
 
