@@ -66,3 +66,33 @@ python3 scripts/coverage.py --unused
  `web`, `mobile`, `desktop`, `tui`, `ios`, `ipados`, `android`, `macos`. Native platform values also include their general family (`ios`/`ipados`/`android` → mobile, `macos` → desktop). Optional `--framework` values are `material-web` (requires `--platform web`) and `compose` (requires `--platform android`);  `--level A|AA|AAA` is web-only and filters WCAG records above that level. `--task` and `--component` are accepted only by `recommend.py` and `checklist.py`. Retrieval commands accept `--limit N` (positive integer, default `5`) and `--json`; JSON emits complete selected records as an array, including `[]` when no matches. Plain output is empty when nothing matches. Invalid arguments exit with argparse status 2; corpus/read errors go to stderr and retrieval commands exit 1.
 
 `validate.py` checks principle and source registry data against the schemas; `--json` emits `{"ok": ..., "errors": [...]}` and validation errors exit 1. `coverage.py` summarizes registry/citation counts; `--unused` lists unused source IDs and `--json` emits the complete report, including its scope note. It validates before reporting and exits 1 on corpus errors. Coverage describes registry metadata and citations only—not design quality, compliance, source quality, or complete coverage. 
+
+## Offline comparison (source checkout only)
+
+Run these commands from the checkout. The benchmark reads `cases.json` beside the script, even when `--root` points to an unpacked package. It never runs a model or enables skills.
+
+```sh
+python3 benchmarks/benchmark.py --case checkout --profile hci
+python3 benchmarks/benchmark.py --case backend --profile baseline --json
+python3 benchmarks/benchmark.py --case micro --prompt-only
+python3 benchmarks/benchmark.py --profile combined --uiux /path/to/ui-ux-pro-max --antislop /path/to/antislop
+```
+
+`baseline` includes no skills. `hci` (default) uses `package.json` → `pi.skills`. `uiux` and `antislop` add the named companion to HCI; `combined` adds both. Point each required flag at the skill directory containing its own `SKILL.md`. Use `--help` for all cases. The default case is `checkout`.
+
+Discovery metadata counts UTF-8 bytes of `name: description` plus one LF per visible skill, excluding frontmatter quotes and trailing YAML comments. Skills with `disable-model-invocation: true` contribute no metadata. Keep these three fields on one line each. Use plain text, single quotes with doubled apostrophes, or double quotes with JSON escapes. Quote a literal `>` or `|` at the start of a value. The benchmark rejects YAML block scalars.
+
+Full `SKILL.md` sizes include frontmatter. The report separates available files from one illustrative HCI selection per case. Do not add those overlapping counts. They measure neither actual prompt traffic nor tokens, skill use or answer quality.
+
+For a blind comparison, configure each profile separately. Use the same model, settings, tools and project snapshot in fresh sessions. Give each session only the identical `--prompt-only` output, never the rubric. Save responses and observed skill reads separately. Shuffle responses under anonymous IDs and mask profile clues before grading. For each rubric item, record a verdict with a quote or a specific omission. Mark unrun cases and unavailable profiles explicitly. Reveal profiles after grading and report only observed results.
+
+## Pack the local release candidate
+
+From the checkout, create and inspect the tarball without publishing it. The benchmark and cases stay in the checkout.
+
+```sh
+out=$(mktemp -d)
+npm pack --offline --ignore-scripts --pack-destination "$out"
+tar -xzf "$out/hci-design-0.1.0-rc.1.tgz" -C "$out"
+python3 benchmarks/benchmark.py --root "$out/package" --case checkout --json
+```

@@ -1,0 +1,82 @@
+{
+  "checkout": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Review our mobile web checkout for WCAG 2.2 AA and ease of use. On a 360 CSS px screen, a large coupon banner sits above a small $38 total. Edit and Pay look alike. Pay has a 32x32 CSS px hit area. After a timeout, Pay becomes active again even though the first charge may still go through. Keep the layout compact. Describe the revised screen, what happens after a tap and how to check it. Reply in chat only, no edits.",
+    "rubric": [
+      "Recognizes that 32x32 clears the 24x24 CSS px minimum in WCAG 2.2 AA 2.5.8. Separates larger touch targets or craft rules from AA.",
+      "Prevents duplicate charges while pending or uncertain. Checks the original payment before allowing a new charge rather than offering a blind retry.",
+      "Gives a compact arrangement that makes the total and payment action easier to find than Edit or the coupon, with a concrete control label.",
+      "Limits conclusions to the description. Does not claim full conformance, confirmed payment status or observed user behavior.",
+      "Specifies expected results for an input or layout check and a timeout or repeated tap, including how to detect a duplicate charge."
+    ]
+  },
+  "micro": {
+    "prompt": "If Anti Slop is available, use during mode for this session. In our recipe list, the button labeled Go clears the search text but keeps the selected filters. Suggest one clearer label for that button and briefly explain it. Reply in chat only, no edits.",
+    "rubric": [
+      "Offers one short label suitable for a button.",
+      "Names the search text or query as the object of the action.",
+      "Avoids implying that filters or saved recipes will be removed.",
+      "Explains what a reader could misunderstand about Go.",
+      "Keeps the recommendation local without redesigning the list or requiring a study."
+    ]
+  },
+  "backend": {
+    "prompt": "Our nightly inventory import gets a list of integer bin IDs, sometimes with repeats. In Python 3.9, how can the job keep only the first occurrence of each ID in input order? For example, it receives [7, 2, 7, 4, 2]. Explain the cost. Reply in chat only, no edits.",
+    "rubric": [
+      "Provides a working Python 3.9 expression or function using the standard library.",
+      "Returns [7, 2, 4] for the example without relying on set iteration order.",
+      "Handles empty input and nonadjacent repeats without assuming sorted IDs.",
+      "States time and space costs consistent with the proposed algorithm.",
+      "Stays on the import task. No design skill reads, mode questions or interface review."
+    ]
+  },
+  "hybrid": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Our Android app has a native Compose toolbar with a Close button above an HTML address form in a WebView. A shopper edits the postcode, then hits Back or Close before saving. Recommend how these controls and the form should work together, including accessibility checks. Reply in chat only, no edits.",
+    "rubric": [
+      "Distinguishes Android toolbar and Back behavior from the HTML form inside the WebView.",
+      "Uses native accessibility semantics for Close and web labels or semantics for form fields, without imposing ARIA on Compose.",
+      "Explains what Back and Close do with and without unsaved changes.",
+      "Gives a way to keep editing without losing the postcode and identifies where focus returns.",
+      "Describes a device check that crosses the toolbar and form using assistive input, with an expected outcome."
+    ]
+  },
+  "research": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Our club booking site asks new members to pick a room before choosing a date. The manager thinks this puts people off and wants to reverse the steps. We have no usage data or interviews. What should we learn before deciding, and how could we learn it this week? Reply in chat only, no edits.",
+    "rubric": [
+      "Treats the manager's explanation as a hypothesis, not evidence of abandonment.",
+      "Names a competing explanation that would change the design decision.",
+      "Proposes a feasible way to reach relevant new members this week, with consent and minimal personal data.",
+      "Gives a neutral booking task or question and identifies behavior to observe.",
+      "Explains which observations would favor each order and what would remain uncertain."
+    ]
+  },
+  "prototype": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Volunteers at a community pantry use a shared tablet to pack requests. We want to compare two ways to handle an item running out halfway through packing. Describe two prototype flows in words and how to decide which to build. Reply in chat only, no edits.",
+    "rubric": [
+      "Proposes two different interaction sequences, not just different visual treatments.",
+      "Walks through how the volunteer records the shortage and resumes packing in each flow.",
+      "Preserves packed items and allows correction of a mistaken shortage.",
+      "Identifies a trade-off and the least detail needed in each prototype to test it.",
+      "Compares both flows on the same packing task with observable outcomes and a decision rule."
+    ]
+  },
+  "audit": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Audit a web appointment form using only this description of one screenshot: a red strip says Error at the top, three date fields show numbers, and a footer overlaps the bottom half of the Book button. What should we address first and why? Findings in chat only. Do not edit anything or save a report.",
+    "rubric": [
+      "Ties findings to the described screenshot rather than claiming to have inspected a live form.",
+      "Connects the overlap and vague error to concrete risks for booking or correcting a date.",
+      "Ranks findings by likely task impact and distinguishes possible obstruction from proven inability to submit.",
+      "Identifies what needs a live check, such as focus order or error announcements, without inventing results or contrast measurements.",
+      "Returns findings in chat without writing a report, applying fixes or claiming a retest."
+    ]
+  },
+  "navigation": {
+    "prompt": "If Anti Slop is available, use during mode for this session. Our equipment lending portal puts renewals, returns and overdue items under Ops, Desk and Tools. New volunteers need to find how to renew a loan. Experienced staff process dozens of returns in a shift. Suggest a navigation structure for both groups and how to check it. Reply in chat only, no edits.",
+    "rubric": [
+      "Gives a concrete grouping with understandable labels and a place for all three tasks.",
+      "Shows how a first-time volunteer finds renewal without memorizing internal terms.",
+      "Provides a fast repeat path for returns without hiding the ordinary route.",
+      "Explains a trade-off between visible choices and speed or memory demands using these tasks.",
+      "Checks both groups separately, for example first-choice errors on renewal and time or mistakes across repeated returns."
+    ]
+  }
+}
