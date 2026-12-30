@@ -31,8 +31,10 @@ Manual invocation uses `/skill:hci-design`, `/skill:hci-research`, `/skill:hci-t
 The package includes all nine skill files plus `rules/`, `references/`, `data/`, and `scripts/*.py`; raw source material is excluded. Local path installs expose repository files directly. No runtime task depends on `sources/`.
 
 ## Scope
-
 Use for web, mobile, desktop, and TUI interfaces. Backend-only changes are out of scope. Choose Micro, Standard, Full, or Audit depth by material risk and uncertainty, not code size. Examples: a small visual correction may need only a targeted check; uncertain onboarding behavior may need research; a known multi-step checkout may need task analysis and interaction guidance; an evaluation-only request requires an audit with no changes. See [routing](rules/routing.md) and the [HCI design router](skills/hci-design/SKILL.md).
+
+## Cross-plugin work
+HCI remains the task and evaluation owner. For mixed design or implementation work, optional `ui-ux-pro-max` offers visual-system/layout/stack recommendations; optional `antislop` filters craft and delivery. Their use is independent and conditional on OMP metadata, scope, and authorization—not assumed from this plugin. The on-demand [integration workflow](rules/integration.md) covers discovery, mode and audit constraints, safe tool ownership, conflict handling, and deduplicated findings. All nine HCI skills remain usable standalone; invoke a specialist directly when its scope matches.
 
 ## Guidance strength
 

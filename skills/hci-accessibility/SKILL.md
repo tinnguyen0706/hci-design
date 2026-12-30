@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Accessibility workflow
 
-Use when designing or reviewing accessibility behavior. First identify the rendered surface and task; preserve project requirements and platform conventions. Do not turn this workflow into a blanket checklist or claim of conformance.
+Use when designing or reviewing accessibility behavior. First identify the rendered surface and task; preserve project requirements and platform conventions. Do not turn this workflow into a blanket checklist or claim of conformance. For mixed visual/stack/craft work, use the [cross-plugin workflow](../../rules/integration.md) conditionally; UIUX recommendations remain advisory, never WCAG criteria.
 
 ## Scope the work
 
