@@ -1,0 +1,24 @@
+# Interaction principles: task lookup
+
+Select only principles that help with the current task. They are advisory evaluation lenses, not a checklist or evidence that an interface is usable. Each record gives scope, caveats, verification, and a source section; see `rules/evidence.md` for evidence limits. Data is in `data/principles/`; local source extracts are not part of the corpus.
+
+## Find a family
+
+- **Choices and prioritization:** `laws-of-ux.json` — `choice-overload`, `hicks-law`, `serial-position-effect`, `pareto-principle`; `cognitive-bias` when reviewing defaults, framing, or ordering; Nielsen `nielsen-8-aesthetic-and-minimalist-design` when deciding what belongs on a view.
+- **Labels, expectations, and consistency:** laws `jakobs-law`, `mental-model`, `law-of-similarity`; `nielsen.json` — `nielsen-2-match-between-system-and-real-world`, `nielsen-4-consistency-and-standards`; `shneiderman.json` — `shneiderman-1-strive-for-consistency`.
+- **Grouping and scanability:** laws `chunking`, `law-of-common-region`, `law-of-proximity`, `law-of-prägnanz`, `law-of-uniform-connectedness`.
+- **Targets and attention:** laws `fitts-law`, `selective-attention`, `von-restorff-effect`.
+- **Feedback, progress, and completion:** laws `doherty-threshold`, `goal-gradient-effect`, `peak-end-rule`, `zeigarnik-effect`; `nielsen.json` — `nielsen-1-visibility-of-system-status`; `shneiderman.json` — `shneiderman-3-offer-informative-feedback`, `shneiderman-4-design-dialogs-to-yield-closure`.
+- **Errors and recovery:** laws `postels-law`; `nielsen.json` — `nielsen-5-error-prevention`, `nielsen-9-help-users-recognize-diagnose-and-recover-from-errors`; `shneiderman.json` — `shneiderman-5-prevent-errors`, `shneiderman-6-permit-easy-reversal-of-actions`.
+- **Memory and learning:** laws `cognitive-load`, `millers-law`, `working-memory`, `paradox-of-the-active-user`; `nielsen.json` — `nielsen-6-recognition-rather-than-recall`, `nielsen-10-help-and-documentation`; `shneiderman.json` — `shneiderman-8-reduce-short-term-memory-load`.
+- **Efficiency, complexity, inclusion, and control:** laws `flow`, `occams-razor`, `parkinsons-law`, `teslers-law`; `nielsen.json` — `nielsen-3-user-control-and-freedom`, `nielsen-7-flexibility-and-efficiency-of-use`; `shneiderman.json` — `shneiderman-2-seek-universal-usability`, `shneiderman-7-keep-users-in-control`.
+- **Visual first impressions vs task success:** `laws-of-ux.json` — `aesthetic-usability-effect`; assess appearance ratings separately from task completion and errors.
+- **Decision outcomes:** `laws-of-ux.json` — `cognitive-bias`; inspect defaults, framing, and ordering, and validate how users interpret consequential options.
+
+## Applying competing guidance
+
+- **Fewer options vs discoverability:** `hicks-law` and `choice-overload` support reducing decision burden; Nielsen `nielsen-6-recognition-rather-than-recall` supports keeping relevant choices available. Prefer meaningful grouping, filters, or progressive disclosure only when users can still find and compare alternatives. Check whether task completion improves without hiding needed options.
+- **Consistency vs error prevention:** Nielsen `nielsen-4-consistency-and-standards` and Shneiderman `shneiderman-1-strive-for-consistency` favor predictable patterns; Nielsen `nielsen-5-error-prevention` may justify a distinct confirmation for consequential deletion. Keep the exception understandable and test whether users distinguish it without slowing routine actions.
+- **Automation vs user control:** laws `teslers-law` and Shneiderman `shneiderman-7-keep-users-in-control` support reducing avoidable effort while retaining user authority. Autofill can save work (`parkinsons-law`), but users should be able to inspect and correct consequential values. Verify both reduced effort and correct recovery.
+
+Use observed task performance and user understanding to resolve these tensions; a principle name alone does not settle a design decision.
