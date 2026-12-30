@@ -1,0 +1,1581 @@
+{
+  "version": 1,
+  "description": "Distinct source documents represented in ignored sources/; provenance follows local indexes.",
+  "sources": [
+    {
+      "id": "01-principles-goldenrules-txt",
+      "url": "https://www.cs.umd.edu/users/ben/goldenrules.html",
+      "title": "Ben Shneiderman",
+      "local_path": "01-principles/goldenrules.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-aesthetic-usability-effect-txt",
+      "url": "https://lawsofux.com/aesthetic-usability-effect/",
+      "title": "Aesthetic-Usability Effect | Laws of UX",
+      "local_path": "01-principles/laws-aesthetic-usability-effect.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-choice-overload-txt",
+      "url": "https://lawsofux.com/choice-overload/",
+      "title": "Choice Overload | Laws of UX",
+      "local_path": "01-principles/laws-choice-overload.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-chunking-txt",
+      "url": "https://lawsofux.com/chunking/",
+      "title": "Chunking | Laws of UX",
+      "local_path": "01-principles/laws-chunking.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-cognitive-bias-txt",
+      "url": "https://lawsofux.com/cognitive-bias/",
+      "title": "Cognitive Bias | Laws of UX",
+      "local_path": "01-principles/laws-cognitive-bias.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-cognitive-load-txt",
+      "url": "https://lawsofux.com/cognitive-load/",
+      "title": "Cognitive Load | Laws of UX",
+      "local_path": "01-principles/laws-cognitive-load.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-doherty-threshold-txt",
+      "url": "https://lawsofux.com/doherty-threshold/",
+      "title": "Doherty Threshold | Laws of UX",
+      "local_path": "01-principles/laws-doherty-threshold.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-fittss-law-txt",
+      "url": "https://lawsofux.com/fittss-law/",
+      "title": "Fitts’s Law | Laws of UX",
+      "local_path": "01-principles/laws-fittss-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-flow-txt",
+      "url": "https://lawsofux.com/flow/",
+      "title": "Flow | Laws of UX",
+      "local_path": "01-principles/laws-flow.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-goal-gradient-effect-txt",
+      "url": "https://lawsofux.com/goal-gradient-effect/",
+      "title": "Goal-Gradient Effect | Laws of UX",
+      "local_path": "01-principles/laws-goal-gradient-effect.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-hicks-law-txt",
+      "url": "https://lawsofux.com/hicks-law/",
+      "title": "Hick’s Law | Laws of UX",
+      "local_path": "01-principles/laws-hicks-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-jakobs-law-txt",
+      "url": "https://lawsofux.com/jakobs-law/",
+      "title": "Jakob’s Law | Laws of UX",
+      "local_path": "01-principles/laws-jakobs-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-law-of-common-region-txt",
+      "url": "https://lawsofux.com/law-of-common-region/",
+      "title": "Law of Common Region | Laws of UX",
+      "local_path": "01-principles/laws-law-of-common-region.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-law-of-proximity-txt",
+      "url": "https://lawsofux.com/law-of-proximity/",
+      "title": "Law of Proximity | Laws of UX",
+      "local_path": "01-principles/laws-law-of-proximity.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-law-of-pragnanz-txt",
+      "url": "https://lawsofux.com/law-of-pr%C3%A4gnanz/",
+      "title": "Law of Prägnanz | Laws of UX",
+      "local_path": "01-principles/laws-law-of-prägnanz.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-law-of-similarity-txt",
+      "url": "https://lawsofux.com/law-of-similarity/",
+      "title": "Law of Similarity | Laws of UX",
+      "local_path": "01-principles/laws-law-of-similarity.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-law-of-uniform-connectedness-txt",
+      "url": "https://lawsofux.com/law-of-uniform-connectedness/",
+      "title": "Law of Uniform Connectedness | Laws of UX",
+      "local_path": "01-principles/laws-law-of-uniform-connectedness.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-mental-model-txt",
+      "url": "https://lawsofux.com/mental-model/",
+      "title": "Mental Model | Laws of UX",
+      "local_path": "01-principles/laws-mental-model.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-millers-law-txt",
+      "url": "https://lawsofux.com/millers-law/",
+      "title": "Miller’s Law | Laws of UX",
+      "local_path": "01-principles/laws-millers-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-occams-razor-txt",
+      "url": "https://lawsofux.com/occams-razor/",
+      "title": "Occam’s Razor | Laws of UX",
+      "local_path": "01-principles/laws-occams-razor.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-overview-txt",
+      "url": "https://lawsofux.com/",
+      "title": "Home | Laws of UX",
+      "local_path": "01-principles/laws-overview.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-paradox-of-the-active-user-txt",
+      "url": "https://lawsofux.com/paradox-of-the-active-user/",
+      "title": "Paradox of the Active User | Laws of UX",
+      "local_path": "01-principles/laws-paradox-of-the-active-user.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-pareto-principle-txt",
+      "url": "https://lawsofux.com/pareto-principle/",
+      "title": "Pareto Principle | Laws of UX",
+      "local_path": "01-principles/laws-pareto-principle.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-parkinsons-law-txt",
+      "url": "https://lawsofux.com/parkinsons-law/",
+      "title": "Parkinson’s Law | Laws of UX",
+      "local_path": "01-principles/laws-parkinsons-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-peak-end-rule-txt",
+      "url": "https://lawsofux.com/peak-end-rule/",
+      "title": "Peak-End Rule | Laws of UX",
+      "local_path": "01-principles/laws-peak-end-rule.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-postels-law-txt",
+      "url": "https://lawsofux.com/postels-law/",
+      "title": "Postel’s Law | Laws of UX",
+      "local_path": "01-principles/laws-postels-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-selective-attention-txt",
+      "url": "https://lawsofux.com/selective-attention/",
+      "title": "Selective Attention | Laws of UX",
+      "local_path": "01-principles/laws-selective-attention.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-serial-position-effect-txt",
+      "url": "https://lawsofux.com/serial-position-effect/",
+      "title": "Serial Position Effect | Laws of UX",
+      "local_path": "01-principles/laws-serial-position-effect.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-teslers-law-txt",
+      "url": "https://lawsofux.com/teslers-law/",
+      "title": "Tesler’s Law | Laws of UX",
+      "local_path": "01-principles/laws-teslers-law.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-von-restorff-effect-txt",
+      "url": "https://lawsofux.com/von-restorff-effect/",
+      "title": "Von Restorff Effect | Laws of UX",
+      "local_path": "01-principles/laws-von-restorff-effect.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-working-memory-txt",
+      "url": "https://lawsofux.com/working-memory/",
+      "title": "Working Memory | Laws of UX",
+      "local_path": "01-principles/laws-working-memory.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-laws-zeigarnik-effect-txt",
+      "url": "https://lawsofux.com/zeigarnik-effect/",
+      "title": "Zeigarnik Effect | Laws of UX",
+      "local_path": "01-principles/laws-zeigarnik-effect.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-nng-how-to-conduct-a-heuristic-evaluation-txt",
+      "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+      "title": "Heuristic Evaluations: How to Conduct - NN/G",
+      "local_path": "01-principles/nng-how-to-conduct-a-heuristic-evaluation.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-nng-progressive-disclosure-txt",
+      "url": "https://www.nngroup.com/articles/progressive-disclosure/",
+      "title": "Progressive Disclosure - NN/G",
+      "local_path": "01-principles/nng-progressive-disclosure.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "01-principles-nng-ten-usability-heuristics-txt",
+      "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+      "title": "10 Usability Heuristics for User Interface Design - NN/G",
+      "local_path": "01-principles/nng-ten-usability-heuristics.txt",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "02-books-cooper-about-face-md",
+      "url": "https://www.wiley-vch.de/en/areas-interest/computing-computer-sciences/about-face-978-1-118-76657-6",
+      "title": "About Face",
+      "local_path": "02-books/cooper-about-face.md",
+      "evidence_type": "catalog-description"
+    },
+    {
+      "id": "02-books-krug-dont-make-me-think-md",
+      "url": "https://sensible.com/dont-make-me-think/",
+      "title": "Don’t Make Me Think, rev 4",
+      "local_path": "02-books/krug-dont-make-me-think.md",
+      "evidence_type": "catalog-description"
+    },
+    {
+      "id": "02-books-norman-design-of-everyday-things-md",
+      "url": "https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/",
+      "title": "The Design of Everyday Things — Revised and Expanded Edition",
+      "local_path": "02-books/norman-design-of-everyday-things.md",
+      "evidence_type": "catalog-description"
+    },
+    {
+      "id": "02-books-tidwell-designing-interfaces-md",
+      "url": "https://www.oreilly.com/library/view/designing-interfaces-3rd/9781492051954/",
+      "title": "Designing Interfaces, 3rd Edition",
+      "local_path": "02-books/tidwell-designing-interfaces.md",
+      "evidence_type": "catalog-description"
+    },
+    {
+      "id": "03-platforms-apple-hig-accessibility-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+      "title": "Accessibility",
+      "local_path": "03-platforms/apple-hig/accessibility.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-alerts-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/alerts",
+      "title": "Alerts",
+      "local_path": "03-platforms/apple-hig/alerts.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-buttons-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+      "title": "Buttons",
+      "local_path": "03-platforms/apple-hig/buttons.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-color-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+      "title": "Color",
+      "local_path": "03-platforms/apple-hig/color.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-design-principles-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/design-principles",
+      "title": "Design principles",
+      "local_path": "03-platforms/apple-hig/design-principles.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-feedback-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/feedback",
+      "title": "Feedback",
+      "local_path": "03-platforms/apple-hig/feedback.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-gestures-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/gestures",
+      "title": "Gestures",
+      "local_path": "03-platforms/apple-hig/gestures.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-human-interface-guidelines-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines",
+      "title": "Human Interface Guidelines",
+      "local_path": "03-platforms/apple-hig/human-interface-guidelines.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-keyboards-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards",
+      "title": "Keyboards",
+      "local_path": "03-platforms/apple-hig/keyboards.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-layout-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/layout",
+      "title": "Layout",
+      "local_path": "03-platforms/apple-hig/layout.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-lists-and-tables-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+      "title": "Lists and tables",
+      "local_path": "03-platforms/apple-hig/lists-and-tables.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-loading-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/loading",
+      "title": "Loading",
+      "local_path": "03-platforms/apple-hig/loading.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-materials-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+      "title": "Materials",
+      "local_path": "03-platforms/apple-hig/materials.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-menus-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/menus",
+      "title": "Menus",
+      "local_path": "03-platforms/apple-hig/menus.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-modality-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/modality",
+      "title": "Modality",
+      "local_path": "03-platforms/apple-hig/modality.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-motion-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "title": "Motion",
+      "local_path": "03-platforms/apple-hig/motion.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-onboarding-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+      "title": "Onboarding",
+      "local_path": "03-platforms/apple-hig/onboarding.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-pointing-devices-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices",
+      "title": "Pointing devices",
+      "local_path": "03-platforms/apple-hig/pointing-devices.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-right-to-left-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+      "title": "Right to left",
+      "local_path": "03-platforms/apple-hig/right-to-left.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-searching-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/searching",
+      "title": "Searching",
+      "local_path": "03-platforms/apple-hig/searching.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-sheets-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+      "title": "Sheets",
+      "local_path": "03-platforms/apple-hig/sheets.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-sidebars-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars",
+      "title": "Sidebars",
+      "local_path": "03-platforms/apple-hig/sidebars.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-sliders-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/sliders",
+      "title": "Sliders",
+      "local_path": "03-platforms/apple-hig/sliders.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-tab-bars-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+      "title": "Tab bars",
+      "local_path": "03-platforms/apple-hig/tab-bars.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-text-fields-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/text-fields",
+      "title": "Text fields",
+      "local_path": "03-platforms/apple-hig/text-fields.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-toggles-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toggles",
+      "title": "Toggles",
+      "local_path": "03-platforms/apple-hig/toggles.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-toolbars-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars",
+      "title": "Toolbars",
+      "local_path": "03-platforms/apple-hig/toolbars.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-apple-hig-typography-md",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "title": "Typography",
+      "local_path": "03-platforms/apple-hig/typography.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-accessibility-defaults-md",
+      "url": "https://developer.android.com/develop/ui/compose/accessibility/api-defaults?hl=en",
+      "title": "API defaults",
+      "local_path": "03-platforms/material3-android/accessibility-defaults.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-accessibility-principles-md",
+      "url": "https://developer.android.com/design/ui/mobile/guides/foundations/accessibility?hl=en",
+      "title": "Accessibility",
+      "local_path": "03-platforms/material3-android/accessibility-principles.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-accessibility-md",
+      "url": "https://developer.android.com/develop/ui/compose/accessibility?hl=en",
+      "title": "Accessibility in Jetpack Compose",
+      "local_path": "03-platforms/material3-android/accessibility.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-adaptive-layouts-md",
+      "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive?hl=en",
+      "title": "Get started with adaptive apps",
+      "local_path": "03-platforms/material3-android/adaptive-layouts.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-canonical-layouts-md",
+      "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts?hl=en",
+      "title": "Canonical layouts",
+      "local_path": "03-platforms/material3-android/canonical-layouts.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-handling-interactions-md",
+      "url": "https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions?hl=en",
+      "title": "Handling user interactions",
+      "local_path": "03-platforms/material3-android/handling-interactions.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-material3-md",
+      "url": "https://developer.android.com/develop/ui/compose/designsystems/material3?hl=en",
+      "title": "Material Design 3 in Compose",
+      "local_path": "03-platforms/material3-android/material3.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-android-window-size-classes-md",
+      "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes?hl=en",
+      "title": "Use window size classes",
+      "local_path": "03-platforms/material3-android/window-size-classes.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-button-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/button.md",
+      "title": "Buttons",
+      "local_path": "03-platforms/material3-web/components-button.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-checkbox-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/checkbox.md",
+      "title": "Checkbox",
+      "local_path": "03-platforms/material3-web/components-checkbox.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-chip-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/chip.md",
+      "title": "Chips",
+      "local_path": "03-platforms/material3-web/components-chip.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-dialog-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/dialog.md",
+      "title": "Dialogs",
+      "local_path": "03-platforms/material3-web/components-dialog.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-divider-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/divider.md",
+      "title": "Divider",
+      "local_path": "03-platforms/material3-web/components-divider.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-elevation-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/elevation.md",
+      "title": "Elevation",
+      "local_path": "03-platforms/material3-web/components-elevation.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-fab-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/fab.md",
+      "title": "Floating action buttons (FAB)",
+      "local_path": "03-platforms/material3-web/components-fab.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-focus-ring-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/focus-ring.md",
+      "title": "Focus ring",
+      "local_path": "03-platforms/material3-web/components-focus-ring.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-icon-button-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/icon-button.md",
+      "title": "Icon Buttons",
+      "local_path": "03-platforms/material3-web/components-icon-button.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-icon-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/icon.md",
+      "title": "Icon",
+      "local_path": "03-platforms/material3-web/components-icon.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-list-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/list.md",
+      "title": "Lists",
+      "local_path": "03-platforms/material3-web/components-list.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-menu-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/menu.md",
+      "title": "Menus",
+      "local_path": "03-platforms/material3-web/components-menu.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-progress-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/progress.md",
+      "title": "Progress indicators",
+      "local_path": "03-platforms/material3-web/components-progress.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-radio-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/radio.md",
+      "title": "Radio button",
+      "local_path": "03-platforms/material3-web/components-radio.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-ripple-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/ripple.md",
+      "title": "Ripple",
+      "local_path": "03-platforms/material3-web/components-ripple.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-select-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/select.md",
+      "title": "Select",
+      "local_path": "03-platforms/material3-web/components-select.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-slider-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/slider.md",
+      "title": "Sliders",
+      "local_path": "03-platforms/material3-web/components-slider.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-switch-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/switch.md",
+      "title": "Switch",
+      "local_path": "03-platforms/material3-web/components-switch.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-tabs-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/tabs.md",
+      "title": "Tabs",
+      "local_path": "03-platforms/material3-web/components-tabs.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-components-text-field-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/components/text-field.md",
+      "title": "Text field",
+      "local_path": "03-platforms/material3-web/components-text-field.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-intro-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/intro.md",
+      "title": "Intro to Material Web Components",
+      "local_path": "03-platforms/material3-web/intro.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-theming-readme-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/theming/README.md",
+      "title": "Theming",
+      "local_path": "03-platforms/material3-web/theming-README.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-theming-color-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/theming/color.md",
+      "title": "Color",
+      "local_path": "03-platforms/material3-web/theming-color.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-theming-shape-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/theming/shape.md",
+      "title": "Shape",
+      "local_path": "03-platforms/material3-web/theming-shape.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-platforms-material3-web-theming-typography-md",
+      "url": "https://github.com/material-components/material-web/blob/86a9ab8b346eb38c333f1fa81d870ef52587fc12/docs/theming/typography.md",
+      "title": "Typography",
+      "local_path": "03-platforms/material3-web/theming-typography.md",
+      "evidence_type": "platform-guidance"
+    },
+    {
+      "id": "03-w3c-apg-about-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/about/",
+      "title": "About | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-about.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-accordion-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/accordion/accordion-pattern.html",
+      "title": "Accordion Pattern",
+      "local_path": "03-w3c/apg-patterns-accordion.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-alert-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/",
+      "title": "Alert Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-alert.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-alertdialog-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/alertdialog/alertdialog-pattern.html",
+      "title": "Alert and Message Dialogs Pattern",
+      "local_path": "03-w3c/apg-patterns-alertdialog.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-breadcrumb-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/breadcrumb/breadcrumb-pattern.html",
+      "title": "Breadcrumb Pattern",
+      "local_path": "03-w3c/apg-patterns-breadcrumb.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-button-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/button/button-pattern.html",
+      "title": "Button Pattern",
+      "local_path": "03-w3c/apg-patterns-button.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-carousel-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/carousel/carousel-pattern.html",
+      "title": "Carousel (Slide Show or Image Rotator) Pattern",
+      "local_path": "03-w3c/apg-patterns-carousel.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-checkbox-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/checkbox/checkbox-pattern.html",
+      "title": "Checkbox Pattern",
+      "local_path": "03-w3c/apg-patterns-checkbox.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-combobox-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/combobox/combobox-pattern.html",
+      "title": "Combobox Pattern",
+      "local_path": "03-w3c/apg-patterns-combobox.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-dialog-modal-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/dialog-modal/dialog-modal-pattern.html",
+      "title": "Dialog (Modal) Pattern",
+      "local_path": "03-w3c/apg-patterns-dialog-modal.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-disclosure-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+      "title": "Disclosure (Show/Hide) Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-disclosure.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-feed-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/feed/feed-pattern.html",
+      "title": "Feed Pattern",
+      "local_path": "03-w3c/apg-patterns-feed.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-grid-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+      "title": "Grid (Interactive Tabular Data and Layout Containers) Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-grid.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-landmarks-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/landmarks/landmarks-pattern.html",
+      "title": "Landmarks Pattern",
+      "local_path": "03-w3c/apg-patterns-landmarks.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-link-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/link/",
+      "title": "Link Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-link.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-listbox-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/listbox/listbox-pattern.html",
+      "title": "Listbox Pattern",
+      "local_path": "03-w3c/apg-patterns-listbox.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-menu-button-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/menu-button/menu-button-pattern.html",
+      "title": "Menu Button Pattern",
+      "local_path": "03-w3c/apg-patterns-menu-button.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-menubar-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/menubar/menu-and-menubar-pattern.html",
+      "title": "Menu and Menubar Pattern",
+      "local_path": "03-w3c/apg-patterns-menubar.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-meter-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/meter/",
+      "title": "Meter Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-meter.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-radio-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/radio/radio-group-pattern.html",
+      "title": "Radio Group Pattern",
+      "local_path": "03-w3c/apg-patterns-radio.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-slider-multithumb-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/slider-multithumb/slider-multithumb-pattern.html",
+      "title": "Slider (Multi-Thumb) Pattern",
+      "local_path": "03-w3c/apg-patterns-slider-multithumb.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-slider-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/slider/slider-pattern.html",
+      "title": "Slider Pattern",
+      "local_path": "03-w3c/apg-patterns-slider.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-spinbutton-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/",
+      "title": "Spinbutton Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-spinbutton.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-switch-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/switch/switch-pattern.html",
+      "title": "Switch Pattern",
+      "local_path": "03-w3c/apg-patterns-switch.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-table-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/table/",
+      "title": "Table Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-table.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-tabs-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/tabs/tabs-pattern.html",
+      "title": "Tabs Pattern",
+      "local_path": "03-w3c/apg-patterns-tabs.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-toolbar-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/toolbar/toolbar-pattern.html",
+      "title": "Toolbar Pattern",
+      "local_path": "03-w3c/apg-patterns-toolbar.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-tooltip-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/tooltip/tooltip-pattern.html",
+      "title": "Tooltip Pattern",
+      "local_path": "03-w3c/apg-patterns-tooltip.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-treegrid-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/",
+      "title": "Treegrid Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-treegrid.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-treeview-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/treeview/",
+      "title": "Tree View Pattern | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns-treeview.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-windowsplitter-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/patterns/windowsplitter/windowsplitter-pattern.html",
+      "title": "Window Splitter Pattern",
+      "local_path": "03-w3c/apg-patterns-windowsplitter.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-patterns-txt",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+      "title": "Patterns | APG | WAI | W3C",
+      "local_path": "03-w3c/apg-patterns.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-grid-and-table-properties-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/grid-and-table-properties/grid-and-table-properties-practice.html",
+      "title": "Grid and Table Properties",
+      "local_path": "03-w3c/apg-practices-grid-and-table-properties.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-hiding-semantics-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/hiding-semantics/hiding-semantics-practice.html",
+      "title": "Hiding Semantics with the Presentation Role",
+      "local_path": "03-w3c/apg-practices-hiding-semantics.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-keyboard-interface-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/keyboard-interface/keyboard-interface-practice.html",
+      "title": "Developing a Keyboard Interface",
+      "local_path": "03-w3c/apg-practices-keyboard-interface.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-landmark-regions-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/landmark-regions/landmark-regions-practice.html",
+      "title": "Landmark Regions",
+      "local_path": "03-w3c/apg-practices-landmark-regions.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-names-and-descriptions-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/names-and-descriptions/names-and-descriptions-practice.html",
+      "title": "Providing Accessible Names and Descriptions",
+      "local_path": "03-w3c/apg-practices-names-and-descriptions.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-range-related-properties-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/range-related-properties/range-related-properties-practice.html",
+      "title": "Communicating Value and Limits for Range Widgets",
+      "local_path": "03-w3c/apg-practices-range-related-properties.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-read-me-first-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/read-me-first/read-me-first-practice.html",
+      "title": "Read Me First",
+      "local_path": "03-w3c/apg-practices-read-me-first.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-structural-roles-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/structural-roles/structural-roles-practice.html",
+      "title": "Structural Roles",
+      "local_path": "03-w3c/apg-practices-structural-roles.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-practices-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/practices/practices.html",
+      "title": "Practices",
+      "local_path": "03-w3c/apg-practices.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-apg-txt",
+      "url": "https://raw.githubusercontent.com/w3c/aria-practices/main/content/apg-home.html",
+      "title": "ARIA Authoring Practices Guide",
+      "local_path": "03-w3c/apg.txt",
+      "evidence_type": "implementation-guidance"
+    },
+    {
+      "id": "03-w3c-wcag-2-2-txt",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "local_path": "03-w3c/wcag-2.2.txt",
+      "evidence_type": "standard"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec01-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec01/",
+      "title": "Usability",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec01.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec02-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec02/",
+      "title": "Learnability",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec02.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec03-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec03/",
+      "title": "Visibility",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec03.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec04-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec04/",
+      "title": "Efficiency",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec04.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec05/",
+      "title": "Errors and user control",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec05.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec06-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec06/",
+      "title": "User-centered design",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec06.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec07/",
+      "title": "Task analysis",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec07.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec08-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec08/",
+      "title": "Generating designs",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec08.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec09-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec09/",
+      "title": "UI software architecture",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec09.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec10-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec10/",
+      "title": "Layout",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec10.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec11-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec11/",
+      "title": "Output",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec11.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec12-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec12/",
+      "title": "Input",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec12.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec13-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec13/",
+      "title": "User testing",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec13.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec14-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec14/",
+      "title": "Controlled experiments",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec14.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec15-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec15/",
+      "title": "Experiment analysis",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec15.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec16-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec16/",
+      "title": "Web-scale research methods",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec16.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec17-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec17/",
+      "title": "Prototyping",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec17.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec18-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec18/",
+      "title": "Graphic design",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec18.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec19-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec19/",
+      "title": "Information visualization",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec19.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec20-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec20/",
+      "title": "Color design and typography",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec20.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec21-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec21/",
+      "title": "Accessibility",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec21.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec22-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec22/",
+      "title": "Internationalization",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec22.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec23-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec23/",
+      "title": "Heuristic evaluation",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec23.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec24-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec24/",
+      "title": "Animation",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec24.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec25-pdf",
+      "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/resources/mit6_831s11_lec25/",
+      "title": "Input/output technology",
+      "local_path": "04-courses/mit-6.831-spring-2011/MIT6_831S11_lec25.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-25-intro-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/09-25-Intro/CS147-2007-09-25-Intro.pdf",
+      "title": "Intro",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-09-25-Intro.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/09-27-Discovery/CS147-2007-09-27-Discovery.pdf",
+      "title": "Discovery",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-09-27-Discovery.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-02-design-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-02-Design/CS147-2007-10-02-Design.pdf",
+      "title": "Design",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-02-Design.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-04-mobile-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-04-Mobile/CS147-2007-10-04-Mobile.pdf",
+      "title": "Mobile",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-04-Mobile.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-09-input-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-09-Input/CS147-2007-10-09-Input.pdf",
+      "title": "Input",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-09-Input.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-11-prototyping-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-11-Prototyping/CS147-2007-10-11-Prototyping.pdf",
+      "title": "Prototyping",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-11-Prototyping.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-16-directmanipulation-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-16-DirectManipulation/CS147-2007-10-16-DirectManipulation.pdf",
+      "title": "DirectManipulation",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-16-DirectManipulation.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-18-representations-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-18-Representations/CS147-2007-10-18-Representations.pdf",
+      "title": "Representations",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-18-Representations.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-23-visualdesign-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-23-VisualDesign/CS147-2007-10-23-VisualDesign.pdf",
+      "title": "VisualDesign",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-23-VisualDesign.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-25-designreviews-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-25-DesignReviews/CS147-2007-10-25-DesignReviews.pdf",
+      "title": "DesignReviews",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-25-DesignReviews.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-10-30-visualization-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/10-30-Visualization/CS147-2007-10-30-Visualization.pdf",
+      "title": "Visualization",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-10-30-Visualization.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-01-implicit-wendyju-pdf",
+"url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-01-Implicit/CS147-2007-11-01-Implicit-WendyJu.pdf",
+      "title": "Implicit WendyJu",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-01-Implicit-WendyJu.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-08-cscw-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-08-CSCW/CS147-2007-11-08-CSCW.pdf",
+      "title": "CSCW",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-08-CSCW.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-13-evaluation-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-13-Evaluation/CS147-2007-11-13-Evaluation.pdf",
+      "title": "Evaluation",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-13-Evaluation.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-15-closingtheloop-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-15-ClosingTheLoop/CS147-2007-11-15-ClosingTheLoop.pdf",
+      "title": "ClosingTheLoop",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-15-ClosingTheLoop.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-27-ubicomp-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-27-Ubicomp/CS147-2007-11-27-Ubicomp.pdf",
+      "title": "Ubicomp",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-27-Ubicomp.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-29-endusertools-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-29-EndUserTools/CS147-2007-11-29-EndUserTools.pdf",
+      "title": "EndUserTools",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-11-29-EndUserTools.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-111-06-hii-pdf",
+"url": "https://hci.stanford.edu/courses/cs147/2007/lectures/11-06-HIIandSearch/CS147-2007-111-06-HII.pdf",
+      "title": "HII",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-111-06-HII.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-12-04-tools-pdf",
+      "url": "https://hci.stanford.edu/courses/cs147/2007/lectures/12-04-Tools/CS147-2007-12-04-Tools.pdf",
+      "title": "Tools",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-12-04-Tools.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-12-06-wrappingup-pdf",
+"url": "https://hci.stanford.edu/courses/cs147/2007/lectures/12-06-WrapUp/CS147-2007-12-06-WrappingUp.pdf",
+      "title": "WrappingUp",
+      "local_path": "04-courses/stanford-cs147-autumn-2007/CS147-2007-12-06-WrappingUp.pdf",
+      "evidence_type": "lecture-slides"
+    },
+    {
+      "id": "04-learning-id-book-ch01-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/what-is-interaction-design%3F",
+      "title": "Chapter 1: What is Interaction Design? — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch01-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch01-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/what-is-interaction-design%3F",
+      "title": "Chapter 1: What is Interaction Design? — Web Resources",
+      "local_path": "04-learning/id-book-ch01-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch02-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/the-process-of-interaction-design",
+      "title": "Chapter 2: The Process of Interaction Design — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch02-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch02-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/the-process-of-interaction-design",
+      "title": "Chapter 2: The Process of Interaction Design — Web Resources",
+      "local_path": "04-learning/id-book-ch02-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch03-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/conceptualizing-interaction",
+      "title": "Chapter 3: Conceptualizing Interaction — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch03-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch03-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/conceptualizing-interaction",
+      "title": "Chapter 3: Conceptualizing Interaction — Web Resources",
+      "local_path": "04-learning/id-book-ch03-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch04-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/cognitive-aspects",
+      "title": "Chapter 4: Cognitive Aspects — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch04-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch04-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/cognitive-aspects",
+      "title": "Chapter 4: Cognitive Aspects — Web Resources",
+      "local_path": "04-learning/id-book-ch04-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch08-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/data-gathering",
+      "title": "Chapter 8: Data Gathering — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch08-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch08-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/data-gathering",
+      "title": "Chapter 8: Data Gathering — Web Resources",
+      "local_path": "04-learning/id-book-ch08-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch12-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/design%2C-prototyping%2C-and-construction",
+      "title": "Chapter 12: Design, Prototyping, and Construction — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch12-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch12-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/design%2C-prototyping%2C-and-construction",
+      "title": "Chapter 12: Design, Prototyping, and Construction — Web Resources",
+      "local_path": "04-learning/id-book-ch12-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch14-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/introducing-evaluation",
+      "title": "Chapter 14: Introducing Evaluation — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch14-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch14-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/introducing-evaluation",
+      "title": "Chapter 14: Introducing Evaluation — Web Resources",
+      "local_path": "04-learning/id-book-ch14-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch15-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/evaluation-studies%3A-from-controlled-to-natural-settings",
+      "title": "Chapter 15: Evaluation Studies: From Controlled to Natural Settings — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch15-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch15-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/evaluation-studies%3A-from-controlled-to-natural-settings",
+      "title": "Chapter 15: Evaluation Studies: From Controlled to Natural Settings — Web Resources",
+      "local_path": "04-learning/id-book-ch15-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch16-in-depth-activity-comments-md",
+      "url": "https://www.id-book.com/in-depth-activity-comments/evaluation%3A-inspections%2C-analytics%2C-and-models",
+      "title": "Chapter 16: Evaluation: Inspections, Analytics, and Models — In-Depth Activity Comments",
+      "local_path": "04-learning/id-book-ch16-in-depth-activity-comments.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-ch16-web-resources-md",
+      "url": "https://www.id-book.com/web-resources/evaluation%3A-inspections%2C-analytics%2C-and-models",
+      "title": "Chapter 16: Evaluation: Inspections, Analytics, and Models — Web Resources",
+      "local_path": "04-learning/id-book-ch16-web-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-resources-md",
+      "url": "https://www.id-book.com/resources-page",
+      "title": "Resources",
+      "local_path": "04-learning/id-book-resources.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-id-book-sound-bites-md",
+      "url": "https://www.id-book.com/sound-bites",
+      "title": "Sound Bites",
+      "local_path": "04-learning/id-book-sound-bites.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-article-external-cognition-md",
+      "url": "https://ixdf.org/literature/article/external-cognition-in-product-design-3-ways-to-make-use-of-external-cognition-in-product-design",
+      "title": "External Cognition in Product Design: 3 Ways to Make Use of External Cognition in Product Design",
+      "local_path": "04-learning/ixdf-article-external-cognition.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-article-interaction-design-md",
+      "url": "https://ixdf.org/literature/article/what-is-interaction-design",
+      "title": "What is Interaction Design?",
+      "local_path": "04-learning/ixdf-article-interaction-design.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-article-usability-evaluation-md",
+      "url": "https://ixdf.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed/usability-evaluation",
+      "title": "15. Usability Evaluation",
+      "local_path": "04-learning/ixdf-article-usability-evaluation.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-affordances-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/affordances",
+      "title": "5. Affordances",
+      "local_path": "04-learning/ixdf-glossary-affordances.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-chunking-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/chunking",
+      "title": "43. Chunking",
+      "local_path": "04-learning/ixdf-glossary-chunking.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-cognitive-ergonomics-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/cognitive-ergonomics",
+      "title": "1. Cognitive ergonomics",
+      "local_path": "04-learning/ixdf-glossary-cognitive-ergonomics.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-fitts-s-law-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/fitts-s-law",
+      "title": "37. Fitts's Law",
+      "local_path": "04-learning/ixdf-glossary-fitts-s-law.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-gestalt-principles-of-form-perception-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/gestalt-principles-of-form-perception",
+      "title": "22. Gestalt principles of form perception",
+      "local_path": "04-learning/ixdf-glossary-gestalt-principles-of-form-perception.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-interaction-styles-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/interaction-styles",
+      "title": "26. Interaction Styles",
+      "local_path": "04-learning/ixdf-glossary-interaction-styles.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-progressive-disclosure-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction/progressive-disclosure",
+      "title": "44. Progressive Disclosure",
+      "local_path": "04-learning/ixdf-glossary-progressive-disclosure.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-glossary-md",
+      "url": "https://ixdf.org/literature/book/the-glossary-of-human-computer-interaction",
+      "title": "The Glossary of Human Computer Interaction — Contents",
+      "local_path": "04-learning/ixdf-glossary.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-cognitive-load-md",
+      "url": "https://ixdf.org/literature/topics/cognitive-load",
+      "title": "Cognitive Load",
+      "local_path": "04-learning/ixdf-topic-cognitive-load.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-heuristic-evaluation-md",
+      "url": "https://ixdf.org/literature/topics/heuristic-evaluation",
+      "title": "Heuristic Evaluation (HE)",
+      "local_path": "04-learning/ixdf-topic-heuristic-evaluation.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-human-computer-interaction-md",
+      "url": "https://ixdf.org/literature/topics/human-computer-interaction",
+      "title": "Human-Computer Interaction",
+      "local_path": "04-learning/ixdf-topic-human-computer-interaction.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-usability-testing-md",
+      "url": "https://ixdf.org/literature/topics/usability-testing",
+      "title": "Usability Testing",
+      "local_path": "04-learning/ixdf-topic-usability-testing.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-usability-md",
+      "url": "https://ixdf.org/literature/topics/usability",
+      "title": "Usability",
+      "local_path": "04-learning/ixdf-topic-usability.md",
+      "evidence_type": "article-or-principle"
+    },
+    {
+      "id": "04-learning-ixdf-topic-user-research-md",
+      "url": "https://ixdf.org/literature/topics/user-research",
+      "title": "User Research",
+      "local_path": "04-learning/ixdf-topic-user-research.md",
+      "evidence_type": "article-or-principle"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
     ".claude-plugin/plugin.json",
     "skills/hci-design/SKILL.md",
     "rules/",
-    "references/"
+    "references/",
+    "data/"
   ]
 }
