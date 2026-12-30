@@ -15,6 +15,14 @@ Select only principles that help with the current task. They are advisory evalua
 - **Visual first impressions vs task success:** `laws-of-ux.json` — `aesthetic-usability-effect`; assess appearance ratings separately from task completion and errors.
 - **Decision outcomes:** `laws-of-ux.json` — `cognitive-bias`; inspect defaults, framing, and ordering, and validate how users interpret consequential options.
 
+## Research and task analysis
+
+Use `../research.md` when design decisions depend on uncertain user needs, behavior, or context. Its records: `research-frame-decision-and-evidence`, `research-select-method-and-sample`, `research-contextual-inquiry`, `research-consent-and-pilot`, `research-validate-and-handoff`.
+
+Use `../task-analysis.md` when task goals, preconditions, dependencies, paths, or success criteria need modeling; use it independently of research when the task is already known. Its records: `task-goal-and-hierarchy`, `task-preconditions-and-information`, `task-paths-and-recovery`, `task-evidence-and-priority`, `task-observable-success-and-validation`.
+
+These records are operational advice grounded in cited material, not product findings. Preserve evidence provenance and limits; see `rules/evidence.md`.
+
 ## Applying competing guidance
 
 - **Fewer options vs discoverability:** `hicks-law` and `choice-overload` support reducing decision burden; Nielsen `nielsen-6-recognition-rather-than-recall` supports keeping relevant choices available. Prefer meaningful grouping, filters, or progressive disclosure only when users can still find and compare alternatives. Check whether task completion improves without hiding needed options.

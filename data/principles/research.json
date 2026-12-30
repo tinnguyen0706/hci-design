@@ -1,0 +1,83 @@
+[
+  {
+    "id": "research-frame-decision-and-evidence",
+    "name": "Frame research around a decision and traceable evidence",
+    "category": "research-planning",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A design decision depends on uncertain user needs, behavior, or context"],
+    "recommendation": "Name the decision first, then document relevant user roles and context, needs and pain points, and evidence as separate observation or quote, inference, assumption, and unknown entries with provenance. Preserve contradictory signals and avoid turning an example into a population claim.",
+    "exceptions": ["For a small interface change with no material user or task uncertainty, use the known requirements and avoid commissioning research."],
+    "verification": ["A reviewer can trace each observation and quotation to a source and distinguish it from interpretation; competing signals, assumptions, and unresolved unknowns remain visible."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF pp. 4–7 (user and domain analysis; user classes and context)"},
+      {"source_id": "04-learning-ixdf-topic-user-research-md", "section": "Paragraph beginning ‘To call user research a crucial part of an interaction design process might seem overly obvious.’"}
+    ]
+  },
+  {
+    "id": "research-select-method-and-sample",
+    "name": "Select methods and participants for the question",
+    "category": "research-method",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Choosing how to investigate a user or task uncertainty"],
+    "recommendation": "Use qualitative methods such as interviews, contextual inquiry, or observation to explore motivations and context; use quantitative methods such as structured surveys to assess measurable patterns. Distinguish attitudinal accounts from observed behavior, combine them when the decision needs both, and recruit participants representing relevant roles and contexts rather than claiming a convenient sample is representative.",
+    "exceptions": ["When users cannot be reached, state the evidence gap and use available operational evidence only as a proxy, not as user testimony."],
+    "verification": ["For each method, state which uncertainty it addresses, whose evidence it needs, and what it cannot establish; check participant coverage against relevant roles and contexts."],
+    "sources": [
+      {"source_id": "04-learning-ixdf-topic-user-research-md", "section": "Headings ‘Qualitative Research’, ‘Quantitative Research’, and ‘Attitudinal vs Behavioral Research’"},
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf", "section": "PDF pp. 43–44 (interview protocol and open, unbiased questions)"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF pp. 9–10 (representative users; observation in context)"}
+    ]
+  },
+  {
+    "id": "research-contextual-inquiry",
+    "name": "Use contextual inquiry to learn work in context",
+    "category": "research-method",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["The decision depends on situated practice, work products, interruptions, or coordination"],
+    "recommendation": "Observe actual work in its setting, ask the participant to explain the work as it unfolds, and validate interpretations with them during the session. Record the task goal, actions, artifacts, people, and contextual constraints without treating the observed current procedure as the only viable future design.",
+    "exceptions": ["If field access is unsafe, impractical, or inappropriate, use a clearly labeled alternative such as a participant-led walkthrough and record the lost contextual evidence."],
+    "verification": ["Notes distinguish directly observed actions and participant explanations; a participant has had an opportunity to correct the observer’s interpretation."],
+    "sources": [
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf", "section": "PDF p. 14 (contextual inquiry: partnership, teaching, observation, validation)"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF p. 25 (contextual inquiry in the user’s actual work environment)"}
+    ]
+  },
+  {
+    "id": "research-consent-and-pilot",
+    "name": "Protect participants and pilot the research procedure",
+    "category": "research-operations",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Collecting participant data or running an interview, observation, or evaluation session"],
+    "recommendation": "Explain purpose, collection, and recording before collecting data; obtain appropriate consent and minimize sensitive data. Treat access, retention, and withdrawal terms as project protocol safeguards, not recommendations established by the cited passages. Pilot prompts, task description, setup, and recording equipment before the main sessions; record procedure limits and unexpected deviations.",
+    "exceptions": ["Applicable legal, institutional, or organizational review and consent requirements take precedence; a pilot does not replace them."],
+    "verification": ["The protocol records consent and data handling; pilot notes identify changes made to prompts or setup, and the final report names sample, setting, and procedure limitations."],
+    "sources": [
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf", "section": "PDF pp. 46–49 (recording permission and security; setting; trial run)"},
+      {"source_id": "04-learning-id-book-ch15-in-depth-activity-comments-md", "section": "Paragraph beginning ‘A preliminary step in doing this is to work on developing a typical task’ and paragraph beginning ‘In larger evaluation studies you would be wise to carry out a pilot test’"}
+    ]
+  },
+  {
+    "id": "research-validate-and-handoff",
+    "name": "Validate interpretations and hand off bounded findings",
+    "category": "research-synthesis",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Turning collected evidence into design inputs or task models"],
+    "recommendation": "Check interpretations against participants or additional evidence where feasible. Handoff the decision, evidence provenance, disagreements, assumptions, unknowns, method and sample limits, and validation still needed; do not report invented users, frequencies, or consensus.",
+    "exceptions": ["If validation cannot be performed, label the interpretation provisional and identify the next evidence needed rather than presenting it as a finding."],
+    "verification": ["A recipient can distinguish what was observed or said from synthesis and can identify which decision remains unresolved and why."],
+    "sources": [
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf", "section": "PDF pp. 14, 50 (validate observations with participants; retain concrete details for design discussion)"},
+      {"source_id": "04-learning-ixdf-topic-user-research-md", "section": "Paragraph beginning ‘To call user research a crucial part of an interaction design process might seem overly obvious.’"}
+    ]
+  }
+]

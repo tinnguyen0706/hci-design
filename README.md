@@ -8,7 +8,7 @@ Install this local repository at user scope with `omp plugin install --scope use
 
 OMP discovers the skill from `skills/hci-design/SKILL.md` via the `pi.skills` entry in `package.json`. A local path install links the repository, so its local files remain exposed to OMP. Marketplace package installs instead use the package allowlist, which includes the skill and its local guidance but excludes `sources/`.
 
-The skill is a concise router, not a bundled HCI handbook. Start with the user's goals, tasks, context, and constraints. Open relevant rule or reference files only as needed (progressive disclosure). Optional `ui-ux-pro-max` and `antislop` guidance can be used independently; neither is required.
+The skill is a concise router, not a bundled HCI handbook. Start with the user's goals, tasks, context, and constraints. For uncertain user/context questions, open `references/research.md`; for a known task needing goal decomposition or path analysis, open `references/task-analysis.md` independently. These guides provide procedures, templates, and explicitly hypothetical examples, not findings about the current product. Open other rules and references only when directly relevant. Optional `ui-ux-pro-max` and `antislop` guidance can be used independently; neither is required.
 
 ## Guidance strength
 

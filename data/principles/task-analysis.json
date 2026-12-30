@@ -1,0 +1,80 @@
+[
+  {
+    "id": "task-goal-and-hierarchy",
+    "name": "Model user goals as a task hierarchy",
+    "category": "task-analysis",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Framing or decomposing a user task for design or evaluation"],
+    "recommendation": "Name each task as a user goal—what must be accomplished, not interface actions or system outputs—and decompose the goal into meaningful subgoals. Keep essential goals distinct from current-system steps so redesign can change the means without losing the purpose.",
+    "exceptions": ["Record concrete steps when documenting an observed procedure or a required operational sequence, but label them as observed or constrained steps rather than the goal model."],
+    "verification": ["Each top-level task states a user outcome; a reviewer can explain how each subtask contributes to that outcome without relying on a particular screen or control."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF pp. 10–11 (goal-based task and hierarchical decomposition); pp. 23–24 (essential versus concrete tasks)"}
+    ]
+  },
+  {
+    "id": "task-preconditions-and-information",
+    "name": "Make task preconditions and information needs explicit",
+    "category": "task-analysis",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A task depends on prior work, eligibility, data, or knowledge"],
+    "recommendation": "For each task, record conditions that must hold, prerequisite goals, required information and its source, and dependencies between subtasks. Use these dependencies to identify where the design can expose needed information or prevent a predictable failed attempt.",
+    "exceptions": ["When a precondition is not known, label it unknown and validate it; do not invent policy or eligibility rules."],
+    "verification": ["Walk through each task and check that every required input or prerequisite has an identified source, dependency, or explicit unknown."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF p. 11 (preconditions, prerequisite tasks, and information needs)"}
+    ]
+  },
+  {
+    "id": "task-paths-and-recovery",
+    "name": "Represent alternative paths, interruptions, and recovery",
+    "category": "task-analysis",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["A task can branch, fail, be interrupted, or require recovery"],
+    "recommendation": "Map the primary path and supported alternatives, then identify exceptional states, interruption points, resume information, and recovery paths. Include consequential errors and the state users must be able to inspect or restore.",
+    "exceptions": ["Do not add hypothetical branches without a plausible domain or evidence basis; mark unverified but consequential cases as questions for validation."],
+    "verification": ["For each identified interruption or exception, specify the observable state on return and a viable route to continue, correct, or abandon the task."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf", "section": "PDF pp. 4–11 (error prevention and interruptions); physical p. 33 (backward and forward error recovery)"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF pp. 11–13 (task details and recursive subtasks)"}
+    ]
+  },
+  {
+    "id": "task-evidence-and-priority",
+    "name": "Separate task evidence from priority estimates",
+    "category": "task-analysis",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Prioritizing tasks or deciding which paths a design or evaluation must support"],
+    "recommendation": "As workflow outputs, record frequency, complexity, and criticality with their evidence and scope, or mark each unknown; this triad is a project prioritization framework, not a framework established by the cited sources. Do not infer population frequency from anecdotes; use user and domain evidence to explain why a task matters and distinguish observed current practice from desired goal.",
+    "exceptions": ["A project may prioritize a low-frequency task because consequences are severe or it is explicitly required; state that rationale separately from frequency."],
+    "verification": ["Every priority rating has a traceable observation, measurement, domain requirement, or explicit unknown; frequency claims name the population and evidence source."],
+    "sources": [
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-09-27-discovery-pdf", "section": "PDF p. 41 (limits of asking people how often they do things)"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec07-pdf", "section": "PDF pp. 23–24 (current concrete procedure versus essential task)"}
+    ]
+  },
+  {
+    "id": "task-observable-success-and-validation",
+    "name": "Validate tasks with realistic scenarios and observable outcomes",
+    "category": "task-validation",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI"],
+    "applies_when": ["Reviewing a task model or evaluating whether an interface supports a task"],
+    "recommendation": "Define success as an observable user outcome and validate the model using a realistic goal with only the context and data a user would have. Keep scenarios neutral: do not name controls, prescribe a path, or train participants toward the design; capture completion, errors, path, and recovery separately.",
+    "exceptions": ["Provide necessary background when it is genuinely available in deployment, and mark it as scenario context rather than a prompted interface instruction."],
+    "verification": ["A participant can attempt the task without being told which interface action to take; the evaluator can determine success from the outcome and record deviations or unresolved criteria."],
+    "sources": [
+      {"source_id": "04-courses-stanford-cs147-autumn-2007-cs147-2007-11-13-evaluation-pdf", "section": "PDF pp. 28, 31 (goal-based scenario, realistic tasks, avoid training and design-leading tasks)"},
+      {"source_id": "04-learning-id-book-ch15-in-depth-activity-comments-md", "section": "Paragraph beginning ‘A preliminary step in doing this is to work on developing a typical task’"}
+    ]
+  }
+]
