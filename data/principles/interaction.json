@@ -1,0 +1,83 @@
+[
+  {
+    "id": "interaction-affordances-and-signifiers",
+    "name": "Make available actions discoverable",
+    "category": "interaction-design",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI", "physical"],
+    "applies_when": ["A person must discover or distinguish available actions, including actions that vary by object, context, or input mode"],
+    "recommendation": "Provide perceivable cues for important action possibilities and distinguish actionable controls from content. Check that the cue is accurate: an apparent action should work in the current state, and an available action should not be hidden behind an unexplained convention.",
+    "exceptions": ["An action may rely on an established convention when the intended audience can reasonably recognize it; verify that assumption with the intended users. This guidance does not prescribe a visual style or require visible controls for every low-risk, familiar action."],
+    "verification": ["Ask representative users to identify what can be done and how, without coaching; inspect discoverability and whether each cue matches actual behavior across relevant states and input modes."],
+    "sources": [
+      {"source_id": "04-learning-ixdf-glossary-affordances-md", "section": "5.0.1 Norman's use of the term"},
+      {"source_id": "04-learning-ixdf-article-interaction-design-md", "section": "2D: Visual representations; 3D: Physical objects or space; 5D: Behaviour"}
+    ]
+  },
+  {
+    "id": "interaction-mapping-and-constraints",
+    "name": "Make control-to-effect mappings and limits understandable",
+    "category": "interaction-design",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI", "physical"],
+    "applies_when": ["A control changes an object or system state, or an action is unavailable under some conditions"],
+    "recommendation": "Keep the relationship between a control, its target, and its effect predictable. Use meaningful grouping or spatial/semantic correspondence where it helps; make state-dependent limits apparent before commitment, and explain unavailable actions when their absence would otherwise be confusing.",
+    "exceptions": ["Do not add explanations for obvious, stable, low-risk constraints; avoid disabling or restricting an action merely to prevent a recoverable mistake when a clear warning or correction is better."],
+    "verification": ["Have users predict the target and result of representative controls, including unavailable states; compare predictions with actual results and inspect whether restrictions are discoverable before commitment."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf", "section": "PDF pp. 12–13 (preventing errors; disabling commands that are illegal in the current state)"},
+      {"source_id": "01-principles-goldenrules-txt", "section": "1. Strive for consistency; 5. Prevent errors."}
+    ]
+  },
+  {
+    "id": "interaction-mode-awareness",
+    "name": "Keep mode-dependent actions legible across inputs",
+    "category": "interaction-design",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI", "physical"],
+    "applies_when": ["The same input can produce different outcomes depending on a selected mode, focus, modifier, gesture phase, or input device"],
+    "recommendation": "Prefer reducing hidden modes. When a mode is necessary, expose its current state near the affected interaction, make entry and exit predictable, and ensure equivalent input paths do not silently diverge in consequential ways.",
+    "exceptions": ["Modes may be useful when they materially simplify a complex action set; this guidance does not require every platform or device to offer identical controls, only that mode and outcome differences be learnable and visible where they matter."],
+    "verification": ["Repeat representative tasks with each supported input method and relevant mode; verify users can identify the active mode, predict the result, and return to the ordinary state."],
+    "sources": [
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf", "section": "PDF pp. 7, 10 (mode errors; making necessary modes visible)"},
+      {"source_id": "04-learning-ixdf-article-interaction-design-md", "section": "3D: Physical objects or space; 5D: Behaviour"}
+    ]
+  },
+  {
+    "id": "interaction-interruption-and-resumption",
+    "name": "Support interruption and safe resumption",
+    "category": "interaction-design",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI", "physical"],
+    "applies_when": ["A task can span time, lose focus, be suspended, or be resumed after context may have changed"],
+    "recommendation": "For consequential or multi-step work, preserve enough state to resume without reconstructing remembered steps, and show what remains, what has already taken effect, and any changed preconditions before continuation. Make abandonment or deliberate restart possible when safe.",
+    "exceptions": ["Do not retain sensitive or transient data beyond its justified lifetime; short, disposable actions need no resume mechanism when interruption cannot leave consequential partial state."],
+    "verification": ["Interrupt and resume representative tasks after short and long gaps, including changed context; inspect preserved data, current status, remaining work, privacy behavior, and whether continuation can duplicate an effect."],
+    "sources": [
+      {"source_id": "04-learning-ixdf-article-interaction-design-md", "section": "4D: Time"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf", "section": "PDF p. 6 (lapses and interruption)"}
+    ]
+  },
+  {
+    "id": "interaction-uncertain-outcome-and-safe-retry",
+    "name": "Resolve uncertain outcomes before retrying consequential actions",
+    "category": "interaction-design",
+    "evidence_kind": "design_principle",
+    "strength": "SHOULD",
+    "platforms": ["web", "mobile", "desktop", "TUI", "physical"],
+    "applies_when": ["A consequential action may have reached the system even though acknowledgment or confirmation was interrupted, delayed, or lost"],
+    "recommendation": "Represent pending, confirmed, failed, and unknown outcomes distinctly. When outcome is unknown, help the person check the authoritative status before retrying; allow retry only after confirmed non-completion or when the operation is demonstrably safe to repeat. Never imply that a timeout or missing response means the action failed.",
+    "exceptions": ["For a reversible, low-impact action whose repeated effect is known to be harmless, a direct retry may be acceptable; do not treat that exception as safe for payments, refunds, submissions, deletion, or other consequential operations without evidence."],
+    "verification": ["Simulate completion with a lost response, delayed response, and confirmed failure. Check that status remains truthful, available recovery avoids duplicate effects, and a retry is blocked or clearly conditioned until its safety is known."],
+    "sources": [
+      {"source_id": "01-principles-goldenrules-txt", "section": "3. Offer informative feedback; 4. Design dialogs to yield closure; 5. Prevent errors."},
+      {"source_id": "04-learning-ixdf-article-interaction-design-md", "section": "4D: Time; Important questions interaction designers ask"},
+      {"source_id": "04-courses-mit-6-831-spring-2011-mit6-831s11-lec05-pdf", "section": "PDF pp. 14, 26–33 (error messages; user control and undo)"}
+    ]
+  }
+]

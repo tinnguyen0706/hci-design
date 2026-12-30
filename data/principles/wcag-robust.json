@@ -1,0 +1,28 @@
+[
+  {
+    "id": "wcag-4.1.2",
+    "name": "Name, Role, Value",
+    "category": "wcag-2.2-A",
+    "evidence_kind": "normative_standard",
+    "strength": "MUST",
+    "platforms": ["web"],
+    "applies_when": ["For WCAG 2.2 Level A conformance, every user-interface component, including form elements, links, and script-generated components, must expose a programmatically determinable name and role; user-settable states, properties, and values must be programmatically settable; changes to these items must be available to user agents, including assistive technologies."],
+    "recommendation": "Expose each component's name and role programmatically; support programmatic setting of user-settable states, properties, and values; and make their changes available to user agents and assistive technologies.",
+    "exceptions": ["No component-type exception is stated. Standard HTML controls used according to their specifications already meet this criterion; the note clarifies that authors who develop or script their own components are the primary audience."],
+    "verification": ["Automated: inspect the accessibility tree and test programmatic name, role, state/property/value exposure, updates, and notifications for representative component states.", "Manual: test custom and scripted components with assistive technologies; verify controls remain operable and changes are communicated. A static accessibility-tree snapshot alone does not verify update behavior."],
+    "sources": [{"source_id": "03-w3c-wcag-2-2-txt", "section": "Success Criterion 4.1.2 Name, Role, Value"}]
+  },
+  {
+    "id": "wcag-4.1.3",
+    "name": "Status Messages",
+    "category": "wcag-2.2-AA",
+    "evidence_kind": "normative_standard",
+    "strength": "MUST",
+    "platforms": ["web"],
+    "applies_when": ["For WCAG 2.2 Level AA conformance, status messages in content implemented using markup languages must be programmatically determinable through role or properties so assistive technologies can present them without moving focus to the message."],
+    "recommendation": "Expose status messages through programmatically determinable roles or properties so assistive technologies can present updates without the message receiving focus.",
+    "exceptions": ["This criterion applies to status messages in content implemented using markup languages; it does not require moving focus to a status message."],
+    "verification": ["Trigger status updates and inspect whether role or properties make each message programmatically determinable.", "Manually test with assistive technologies that updates are presented without moving focus; automated checks cannot establish that the announcement is timely and understandable."],
+    "sources": [{"source_id": "03-w3c-wcag-2-2-txt", "section": "Success Criterion 4.1.3 Status Messages"}]
+  }
+]

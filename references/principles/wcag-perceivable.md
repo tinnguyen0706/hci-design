@@ -1,0 +1,7 @@
+# Perceiving web content
+
+Open only the criteria relevant to the task. IDs link to their registry file; use the exact ID to find its record.
+
+- **Alternatives and media:** [wcag-perceivable.json](../../data/principles/wcag-perceivable.json) — `wcag-1.1.1` non-text content; `wcag-1.2.1` audio/video-only alternatives; `wcag-1.2.2` captions prerecorded; `wcag-1.2.3` prerecorded audio description/media alternative; `wcag-1.2.4` live captions; `wcag-1.2.5` prerecorded audio description; `wcag-1.2.6` sign language; `wcag-1.2.7` extended audio description; `wcag-1.2.8` prerecorded media alternative; `wcag-1.2.9` live audio-only alternative.
+- **Structure, sequence, and instructions:** [wcag-perceivable.json](../../data/principles/wcag-perceivable.json) — `wcag-1.3.1` info and relationships; `wcag-1.3.2` meaningful sequence; `wcag-1.3.3` sensory characteristics; `wcag-1.3.4` orientation; `wcag-1.3.5` input purpose; `wcag-1.3.6` purpose.
+- **Visual distinctions and presentation:** [wcag-perceivable.json](../../data/principles/wcag-perceivable.json) — `wcag-1.4.1` use of color; `wcag-1.4.2` audio control; `wcag-1.4.3` contrast minimum; `wcag-1.4.4` resize text; `wcag-1.4.5` images of text; `wcag-1.4.6` enhanced contrast; `wcag-1.4.7` background audio; `wcag-1.4.8` visual presentation; `wcag-1.4.9` images of text (no exception); `wcag-1.4.10` reflow; `wcag-1.4.11` non-text contrast; `wcag-1.4.12` text spacing; `wcag-1.4.13` hover/focus content.

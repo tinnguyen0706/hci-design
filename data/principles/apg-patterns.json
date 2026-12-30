@@ -1,0 +1,419 @@
+[
+  {
+    "id": "apg-accordion",
+    "name": "Accordion",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use when a set of headings controls disclosure panels, especially when space is limited; native disclosure is preferable when its behavior fits."],
+    "recommendation": "Expose each control as a button within a heading, with an accessible name, aria-expanded, and aria-controls. Enter and Space toggle its panel; optionally allow multiple panels open or enforce one open at a time. In a single-open accordion, optionally make the open panel non-collapsible. Keep focus on the activated heading button; do not move focus into the panel automatically.",
+    "exceptions": ["The pattern does not require a single-open policy, a non-collapsible panel, or optional arrow-key navigation; use native disclosure where suitable."],
+    "verification": ["Keyboard-test Enter/Space, optional arrow navigation, expanded state, and focus retention. Inspect heading/button relationships and panel exposure with browser accessibility tools and a screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-accordion-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-alert",
+    "name": "Alert",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for brief, important information that appears without interrupting the user's task and needs prompt assistive-technology announcement."],
+    "recommendation": "Use role=alert for dynamically displayed text; it is implicitly assertive and atomic. Do not move focus to the alert or require user action. Prefer native semantic mechanisms where they provide the needed announcement.",
+    "exceptions": ["Do not use alert for routine updates, lengthy content, or a message requiring a response; use a suitable status or dialog pattern instead."],
+    "verification": ["Trigger the update while focus remains elsewhere; confirm a screen reader announces the message without focus movement. Check that static or repeated content is not unnecessarily announced."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-alert-txt", "section": "About This Pattern; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-alertdialog",
+    "name": "Alert and Message Dialogs",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for an urgent message that interrupts the task and requires a response; use a non-modal dialog when interruption or modality is unnecessary."],
+    "recommendation": "Give the dialog role=alertdialog, an accessible name, and aria-describedby for its message. Move focus inside on open, contain Tab/Shift+Tab while modal, provide an explicit response control, and return focus to the invoking control or a logical successor on close.",
+    "exceptions": ["A message that does not require immediate action should not use alertdialog; a non-modal or non-interruptive alert may be more appropriate."],
+    "verification": ["Test opening, announcement of name and message, Tab containment, Escape policy, response activation, and focus return using keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-alertdialog-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-breadcrumb",
+    "name": "Breadcrumb",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for a navigational trail representing the current page's position in a hierarchy."],
+    "recommendation": "Place links in a navigation landmark with an accessible label. Mark the current page with aria-current=page; it may be a link or plain text. Use native links and ordinary Tab navigation; no arrow-key model is needed.",
+    "exceptions": ["A single-level site or interface without meaningful hierarchy may not need breadcrumbs."],
+    "verification": ["Tab through links, confirm destinations and current-page indication, and check landmark name and reading order with a screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-breadcrumb-txt", "section": "About This Pattern; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-button",
+    "name": "Button",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for an action control; prefer a native button when its behavior fits."],
+    "recommendation": "Use native button activation with Enter and Space. A toggle button exposes its on/off state with aria-pressed, keeps its label stable, and retains focus on the button. A menu button exposes aria-haspopup and aria-expanded; Enter and Space open the menu and move focus to its first item. Optionally, Down Arrow opens it at the first item and Up Arrow at the last.",
+"exceptions": [
+"Do not use button semantics for navigation; use a link. aria-pressed applies only to toggle buttons, and aria-haspopup only when a popup is provided."
+],
+"verification": [
+"Keyboard-test activation, toggle focus retention, menu opening/focus placement with Enter, Space, and optional arrow keys, plus accessible name, role, pressed/expanded state, and menu relationship."
+],
+"sources": [
+{
+"source_id": "03-w3c-apg-patterns-button-txt",
+"section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"
+},
+{
+"source_id": "03-w3c-apg-patterns-menu-button-txt",
+"section": "Keyboard Interaction"
+}
+]
+  },
+  {
+    "id": "apg-carousel",
+    "name": "Carousel (Slide Show or Image Rotator)",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use when users navigate a set of slides or items in a rotating presentation."],
+    "recommendation": "Provide a labelled carousel region and native previous/next buttons. If auto-rotation exists, provide a start/stop control, stop rotation when focus enters or the pointer hovers, and do not restart without user action. Use tabs only for tab-style slide selection; otherwise provide slide picker buttons. Keep focus on controls after navigation.",
+    "exceptions": ["Auto-rotation is optional and should be avoided when it cannot be reliably paused; picker controls and tab semantics are not required for every carousel."],
+    "verification": ["Keyboard-test all controls, focus stability, rotation stop/restart, and slide announcements. Check current slide and control labels with a screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-carousel-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-checkbox",
+    "name": "Checkbox",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for binary choices or independent choices in a group; prefer native checkbox inputs."],
+    "recommendation": "Use Space to toggle the focused checkbox. Represent a partially checked group parent with the mixed state; its activation updates descendants according to the product's group policy. Keep focus on the checkbox after state changes.",
+    "exceptions": ["Checkboxes in a group are independently selectable; use radio buttons for mutually exclusive choices. Do not require arrow-key navigation between ordinary checkboxes."],
+    "verification": ["Test Space, checked/unchecked/mixed announcements, group labels, and descendant updates. Verify keyboard focus remains visible and stable."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-checkbox-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-combobox",
+    "name": "Combobox",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for an input or select-only control that presents a popup of suggested or selectable values; prefer native select/autocomplete when sufficient."],
+    "recommendation": "Expose the input as a combobox with an accessible name, aria-expanded, and aria-controls. Support the chosen listbox, grid, tree, or dialog popup model without conflating their keys. In listbox/grid/tree variants, keep DOM focus on the combobox and indicate the active popup item with aria-activedescendant; in dialog variants, move DOM focus into the dialog. Escape closes without committing; Enter commits an active choice when applicable.",
+    "exceptions": ["Popup type and filtering/selection behavior depend on the variant; dialog popups use dialog focus behavior rather than aria-activedescendant navigation. Do not intercept platform text-editing keys."],
+    "verification": ["Test typing, popup type-specific keys, Escape, commit/cancel, expanded state, and focus location. Verify active option and value announcements across screen readers and input methods."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-combobox-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-dialog-modal",
+    "name": "Dialog (Modal)",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for a modal task or content surface that makes the rest of the page unavailable; prefer native dialog when it supplies the required behavior."],
+    "recommendation": "Give the dialog role=dialog, aria-modal=true, and an accessible name. On open, move focus to an appropriate element inside; contain Tab and Shift+Tab. Escape closes the dialog. On close, return focus to the invoker or a logical workflow successor. Make background content unavailable to interaction and assistive technology while modal.",
+    "exceptions": ["Do not set aria-modal=true unless the interface is actually modal. Initial focus target depends on content and task; large structured content may warrant focusing a static element."],
+    "verification": ["Test initial focus, Tab containment, Escape behavior, background inertness, close controls, and focus return; inspect dialog naming and modality with assistive technology."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-dialog-modal-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-disclosure",
+    "name": "Disclosure (Show/Hide)",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use when a control reveals or hides associated content; prefer native details/summary when suitable."],
+    "recommendation": "Use a button with aria-expanded and aria-controls. Enter or Space toggles content visibility; focus stays on the trigger. Expose the changed expanded state and keep hidden content out of sequential focus and accessibility navigation.",
+    "exceptions": ["Disclosure does not create a menu or dialog and does not require arrow-key navigation."],
+    "verification": ["Keyboard-test toggling, state announcement, focus retention, and whether hidden descendants are unavailable; inspect the trigger/content association."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-disclosure-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-feed",
+    "name": "Feed",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for a stream of article-like content where assistive technology users need efficient navigation and dynamically loaded items."],
+    "recommendation": "Expose the container as a feed and each item as an article with an accessible name. Page Up/Page Down navigate between articles and focus an article only for article navigation. Control+Home moves focus to the first focusable element before the feed; Control+End moves focus to the first focusable element after it. Load more content without unexpectedly moving focus.",
+"exceptions": [
+"Use feed only when the article navigation and loading interaction is implemented; ordinary static lists or tables are not feeds."
+],
+"verification": [
+"Test Page Up/Page Down article navigation, Control+Home/End focus destinations before and after the feed, dynamic loading while reading, article names, and focus position with keyboard and screen reader."
+],
+    "sources": [{"source_id": "03-w3c-apg-patterns-feed-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-grid",
+    "name": "Grid",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for interactive tabular data or a composite layout needing two-dimensional keyboard navigation; prefer native table for static tabular content."],
+    "recommendation": "Provide one Tab stop into the grid, then manage directional focus among cells; every data cell must itself be focusable or contain a focusable descendant, whether or not it is editable or interactive. Tab moves out or among embedded controls according to the grid design. Keep row selection separate from cell navigation; expose row/column headers and selection states, and support Home/End and page navigation as appropriate.",
+"exceptions": [
+"A grid is interactive and not a substitute for a static table. Row selection does not replace cell navigation; do not use a treegrid-style row-only navigation model for a grid."
+],
+    "verification": ["Test 2D navigation, embedded controls, selection versus focus, boundary behavior, and row/column context with keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-grid-txt", "section": "About This Pattern; Keyboard Interaction For Data Grids; Keyboard Interaction For Layout Grids; Keyboard Interaction - Setting Focus and Navigating Inside Cells; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-landmarks",
+    "name": "Landmarks",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use landmark regions to help users navigate a page's major content areas."],
+    "recommendation": "Prefer native main, nav, header, footer, and aside elements where their semantics fit. Give multiple landmarks of the same type distinct accessible names; provide one main landmark for the page's primary content. Avoid redundant or overly granular landmarks.",
+    "exceptions": ["Some native elements create landmarks only in particular contexts; do not add ARIA roles that duplicate native semantics."],
+    "verification": ["Inspect the accessibility landmark list for clear names, sensible hierarchy, one primary main region, and no duplicate or empty regions."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-landmarks-txt", "section": "About This Pattern; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-link",
+    "name": "Link",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for navigation to a resource or location; prefer native anchor links."],
+    "recommendation": "Use an anchor with href so browser link behaviors remain available. Tab focuses the link and Enter activates it; preserve expected open-in-new-tab and context-menu behavior. Provide a meaningful accessible name and indicate current-page state where relevant.",
+    "exceptions": ["Do not use link semantics for an in-place action; use a button. Space does not activate a conventional link."],
+    "verification": ["Test Tab, Enter, destination, browser-native link actions, visible focus, and accessible name with keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-link-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-listbox",
+    "name": "Listbox",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for choosing one or more options from a composite list; prefer native select when it meets the need."],
+    "recommendation": "Expose listbox and option semantics, accessible name, and selected state. Tab enters/exits the composite; arrow keys move active focus/option. Support type-ahead; in multi-select variants use Space to toggle selection and keep focus distinct from selection. Choose selection-follows-focus or explicit activation consistently.",
+    "exceptions": ["Single- and multi-select variants differ; do not use listbox for options containing interactive controls or rich structured content—use a grid or another suitable pattern."],
+    "verification": ["Test arrow navigation, type-ahead, selection model, multiselect operations where applicable, and announced option/name/state using keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-listbox-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-menu-button",
+    "name": "Menu Button",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use when a button opens a menu of actions; prefer ordinary buttons/links when a menu interaction model is unnecessary."],
+    "recommendation": "Expose a button with an accessible name, aria-haspopup=menu, and aria-expanded. Enter or Space opens the menu and moves focus to an item; Down Arrow may open at the first item and Up Arrow at the last. Escape closes and returns focus to the button; menu items use menu keyboard behavior.",
+    "exceptions": ["Opening-arrow shortcuts are optional; do not apply menu roles to a list of ordinary navigation links unless the full menu interaction model is provided."],
+    "verification": ["Test open shortcuts, item navigation, activation, Escape and focus return, expanded state, and screen-reader menu announcement."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-menu-button-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-menubar",
+    "name": "Menu and Menubar",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for desktop-style application menus with command items and nested submenus; use navigation links or disclosure controls for ordinary site navigation."],
+    "recommendation": "Use menu/menubar and menuitem semantics with managed focus. Arrow keys navigate items; Enter/Space activate or open submenus, Right/Left navigate between menubar menus or submenu levels, and Escape closes a submenu and restores focus to its parent item. Expose check/radio item state when used.",
+    "exceptions": ["Horizontal and vertical menubars differ in arrow direction; menu roles impose a composite keyboard model and should not be used for ordinary navigation lists."],
+    "verification": ["Test orientation-specific arrows, submenu entry/exit and focus return, type-ahead, item activation and state, and screen-reader role/name announcements."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-menubar-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-meter",
+    "name": "Meter",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use to display a scalar measurement within a known range, such as storage usage; prefer native meter."],
+    "recommendation": "Expose a labelled meter with current value and correct minimum/maximum; provide a text equivalent when useful. A meter is read-only and does not receive keyboard focus as a control.",
+    "exceptions": ["Do not use meter for task completion progress (use progress semantics) or an adjustable value (use an input)."],
+    "verification": ["Check accessible name, value and range, visual/text correspondence, and screen-reader announcement; confirm it is not an unnecessary Tab stop."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-meter-txt", "section": "About This Pattern; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-radio",
+    "name": "Radio Group",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for one-of-many mutually exclusive choices; prefer native radio inputs."],
+    "recommendation": "Group radios under a labelled radiogroup. In an ordinary radio group, Tab enters at the checked item, or first item if none is checked; arrow keys move focus and select the adjacent radio, wrapping at ends. In a toolbar, Tab follows the toolbar's sequence; radio arrow keys move focus without changing the checked value and can move focus out of the radio group. Space, and optionally Enter, selects the focused radio.",
+"exceptions": [
+"Use checkboxes when multiple choices can be selected. Toolbar radio behavior differs from ordinary radio-group behavior: arrows do not select; Down/Up Arrow may optionally provide vertical navigation."
+],
+"verification": [
+"Test ordinary group entry, arrow selection and wrapping; test toolbar Tab sequence, arrow navigation without changing checked value (including leaving the group), Space and optional Enter selection, checked state, group label, and focus indication."
+],
+    "sources": [{"source_id": "03-w3c-apg-patterns-radio-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-slider-multithumb",
+    "name": "Slider (Multi-Thumb)",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for adjusting two or more related values on one scale when a native range control cannot represent the task."],
+    "recommendation": "Expose each thumb as a labelled slider with its own value and range. Arrow keys adjust the focused thumb; Home/End move to bounds and optional Page Up/Down make larger steps. Keep focus on the adjusted thumb and constrain related values; thumbs maintain their logical identities even if they cross.",
+    "exceptions": ["Use native controls where they meet the task; optional larger-step keys and thumb-crossing policy depend on the design."],
+    "verification": ["Test each thumb's name, value, bounds, keyboard increments, constraint behavior, focus stability, and screen-reader announcements."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-slider-multithumb-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-slider",
+    "name": "Slider",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for selecting a value within a bounded range; prefer native input type=range when suitable."],
+    "recommendation": "Expose a labelled slider with current value and min/max. Arrow keys adjust by a meaningful step; Home/End set bounds and Page Up/Down may make larger steps. Keep focus on the slider and announce changes; do not intercept platform keys needed by other controls.",
+    "exceptions": ["Increment size and optional Page Up/Down behavior depend on the scale; sliders may be difficult with some touch assistive technologies, so provide an accessible alternative when needed."],
+    "verification": ["Test keyboard range and increments, visible thumb/focus, value announcement, pointer and touch adjustment, and an alternative input where the slider is not operable."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-slider-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-spinbutton",
+    "name": "Spinbutton",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for an editable numeric value with increment/decrement behavior; prefer native input type=number when suitable."],
+    "recommendation": "Expose a labelled spinbutton with current value and applicable min/max. Up/Down adjust the value; Home sets the minimum when one exists, and End sets the maximum when one exists. Page Up/Down may optionally adjust by larger steps. Preserve text editing and caret behavior; optional increment/decrement buttons must be separately operable and named.",
+"exceptions": [
+"Home and End apply only when the respective bound exists; Page Up/Down are optional and their larger-step behavior depends on the value model. Do not commandeer editing keys or treat a nonnumeric text field as a spinbutton."
+],
+"verification": [
+"Test typing, arrow adjustment, Home/End when respective bounds exist, optional Page Up/Down behavior, optional buttons, value announcements, and keyboard/screen-reader behavior."
+],
+    "sources": [{"source_id": "03-w3c-apg-patterns-spinbutton-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-switch",
+    "name": "Switch",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for a binary setting that immediately changes between on and off; prefer native checkbox when the switch appearance is not essential."],
+    "recommendation": "Expose a stable accessible name and switch role with aria-checked. Space toggles; Enter may toggle. Keep focus on the switch and communicate on/off state; do not change its label to convey state.",
+    "exceptions": ["Use a checkbox for a choice that is submitted with a form or where switch semantics would mislead; Enter activation is optional."],
+    "verification": ["Test Space and any Enter behavior, state announcement, stable name, visible focus, and immediate effect with keyboard and assistive technology."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-switch-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-table",
+    "name": "Table",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for static tabular data without composite, cell-by-cell keyboard interaction; prefer native table markup."],
+    "recommendation": "Use table, row, and cell/header semantics with programmatically associated headers. Preserve normal document and Tab navigation; embedded interactive controls remain individually focusable. Give the table an accessible name when needed.",
+    "exceptions": ["Do not add grid semantics or arrow-key navigation to a static table; use grid for an interactive composite."],
+    "verification": ["Inspect header associations and table dimensions; navigate cells with screen-reader table commands and verify embedded controls remain reachable by Tab."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-table-txt", "section": "About This Pattern; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-tabs",
+    "name": "Tabs",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for layered panels where one panel is shown at a time; use disclosures or ordinary navigation if tabs' relationship and switching model do not fit."],
+    "recommendation": "Associate tablist, tabs, and tabpanels; expose selected state and controls/labelledby relationships. Tab enters the selected tab; Left/Right (or Up/Down for vertical tabs) moves among tabs. Use automatic activation only when panel display is immediate; otherwise use manual activation with Enter/Space. Focus in the tab sequence stays on one tab.",
+    "exceptions": ["Automatic versus manual activation depends on panel response time; orientation controls arrow direction."],
+    "verification": ["Test orientation, activation model, selected state, panel association and visibility, Tab sequence, and announcements with keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-tabs-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-toolbar",
+    "name": "Toolbar",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use to group a set of related controls into a compact composite with one Tab stop."],
+    "recommendation": "Give the toolbar an accessible name and orientation. Tab enters/exits; arrow keys move among controls without activating them. Home/End may move to first/last control. Preserve each child control's own activation keys and semantics.",
+    "exceptions": ["A toolbar is unnecessary for a small number of unrelated controls; orientation and optional Home/End behavior determine navigation."],
+    "verification": ["Test one-stop entry/exit, orientation-specific arrows, optional Home/End, child activation, and toolbar name with keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-toolbar-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-tooltip",
+    "name": "Tooltip",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "MAY",
+    "platforms": ["web"],
+    "applies_when": ["Use only for brief, non-interactive descriptive text supplementing a trigger; the APG tooltip pattern is provisional."],
+    "recommendation": "Show the tooltip on pointer hover and keyboard focus, associate it with the trigger using aria-describedby, and dismiss it with Escape. Keep focus on the trigger; tooltip content itself is not focusable. Keep it available while the pointer is over the tooltip.",
+    "exceptions": ["Tooltip pattern remains limited/provisional; content requiring interaction or focus belongs in a dialog/popover or another interactive pattern, not a tooltip."],
+    "verification": ["Test hover and keyboard-focus reveal, Escape dismissal, pointer travel, accessible description, and no focusable descendants; confirm screen-reader announcement."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-tooltip-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-treegrid",
+    "name": "Treegrid",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for hierarchical tabular data requiring both tree expansion and grid-style cell interaction; use native table for static data."],
+    "recommendation": "Expose treegrid rows/cells and hierarchy/expanded state. Use managed focus with arrow keys for cell/row navigation; Left/Right also collapse/expand hierarchy as appropriate. Distinguish focused cell from selected row and expose row/column headers and hierarchy.",
+    "exceptions": ["Row-focus and cell-focus models differ; support only the chosen model consistently. Do not use treegrid for a plain tree or static table."],
+    "verification": ["Test hierarchy expansion, grid navigation, row/cell focus model, selection distinction, header context, and announced level/expanded state."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-treegrid-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-treeview",
+    "name": "Tree View",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "SHOULD",
+    "platforms": ["web"],
+    "applies_when": ["Use for a hierarchical list with expandable/collapsible parent items; use nested lists/disclosures if a composite tree keyboard model is unnecessary."],
+    "recommendation": "Expose tree/treeitem hierarchy, expanded and selected states, and accessible names. Tab enters/exits; Up/Down move among visible nodes, Right expands or enters children, Left collapses or moves to parent. Home/End move to first/last visible node. In multiselect trees keep selection independent of focus; selection-follows-focus is a single-select option.",
+    "exceptions": ["Single- and multi-select trees have different selection behavior; horizontal orientation and optional type-ahead alter keys."],
+    "verification": ["Test initial focus, visible-node navigation, expand/collapse, parent/child movement, selection model, and announced hierarchy/state."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-treeview-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  },
+  {
+    "id": "apg-windowsplitter",
+    "name": "Window Splitter",
+    "category": "aria-apg",
+    "evidence_kind": "interaction_pattern",
+    "strength": "MAY",
+    "platforms": ["web"],
+    "applies_when": ["Use only for a focusable separator that resizes adjacent primary and secondary panes; APG marks this pattern as under development."],
+    "recommendation": "Expose a focusable separator named for the primary pane, with current/min/max values. Arrow keys resize along the splitter axis; Enter collapses/restores the primary pane. End and F6 are optional. A fixed-size splitter omits arrow resizing; update pane size and collapsed state accessibly.",
+    "exceptions": ["Pattern/example development is tracked by APG and remains limited; fixed splitters do not implement arrow resizing, and End/F6 are optional."],
+    "verification": ["Test axis-specific resizing, bounds, collapse/restore, optional End/F6, pane changes, and accessible name/value/state using keyboard and screen reader."],
+    "sources": [{"source_id": "03-w3c-apg-patterns-windowsplitter-txt", "section": "About This Pattern; Keyboard Interaction; WAI-ARIA Roles, States, and Properties"}]
+  }
+]

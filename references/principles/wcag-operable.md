@@ -1,0 +1,7 @@
+# Operating web content
+
+Open only the criteria relevant to the task. IDs link to their registry file; use the exact ID to find its record.
+
+- **Keyboard and time:** [wcag-operable.json](../../data/principles/wcag-operable.json) — `wcag-2.1.1` keyboard; `wcag-2.1.2` no keyboard trap; `wcag-2.1.3` keyboard (no exception); `wcag-2.1.4` character-key shortcuts; `wcag-2.2.1` timing adjustable; `wcag-2.2.2` pause/stop/hide; `wcag-2.2.3` no timing; `wcag-2.2.4` interruptions; `wcag-2.2.5` re-authentication; `wcag-2.2.6` timeouts.
+- **Motion and navigation:** [wcag-operable.json](../../data/principles/wcag-operable.json) — `wcag-2.3.1` flashing threshold; `wcag-2.3.2` three flashes; `wcag-2.3.3` animation from interactions; `wcag-2.4.1` bypass blocks; `wcag-2.4.2` page titled; `wcag-2.4.3` focus order; `wcag-2.4.4` link purpose in context; `wcag-2.4.5` multiple ways; `wcag-2.4.6` headings and labels; `wcag-2.4.7` focus visible; `wcag-2.4.8` location; `wcag-2.4.9` link purpose (link only); `wcag-2.4.10` section headings; `wcag-2.4.11` focus not obscured minimum; `wcag-2.4.12` focus not obscured enhanced; `wcag-2.4.13` focus appearance.
+- **Pointer and touch:** [wcag-operable.json](../../data/principles/wcag-operable.json) — `wcag-2.5.1` pointer gestures; `wcag-2.5.2` pointer cancellation; `wcag-2.5.3` label in name; `wcag-2.5.4` motion actuation; `wcag-2.5.5` target size enhanced; `wcag-2.5.6` concurrent input mechanisms; `wcag-2.5.7` dragging movements; `wcag-2.5.8` target size minimum.
