@@ -1,2 +1,4 @@
 /sources/*
 !/sources/.keep
+__pycache__/
+*.py[cod]
