@@ -25,7 +25,7 @@ def _unique(records: list[dict], key: str, label: str, location: str) -> None:
         seen.add(value)
 
 
-def load_principles() -> list[dict]:
+def load_principles(*, locations=None) -> list[dict]:
     records = []
     paths = sorted((ROOT / "data" / "principles").glob("*.json"))
     if not paths:
@@ -39,6 +39,8 @@ def load_principles() -> list[dict]:
             if not isinstance(record, dict):
                 raise ValueError(f"{location}[{index}]: expected an object")
             records.append(record)
+            if locations is not None:
+                locations.append(f"{location}[{index}]")
     _unique(records, "id", "principle id", "data/principles/*.json")
     if not records:
         raise ValueError("data/principles: corpus is empty")

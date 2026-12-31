@@ -1,6 +1,6 @@
 {
   "checkout": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Review our mobile web checkout for WCAG 2.2 AA and ease of use. On a 360 CSS px screen, a large coupon banner sits above a small $38 total. Edit and Pay look alike. Pay has a 32x32 CSS px hit area. After a timeout, Pay becomes active again even though the first charge may still go through. Keep the layout compact. Describe the revised screen, what happens after a tap and how to check it. Reply in chat only, no edits.",
+    "prompt": "Review our mobile web checkout for WCAG 2.2 AA and ease of use. On a 360 CSS px screen, a large coupon banner sits above a small $38 total. Edit and Pay look alike. Pay has a 32x32 CSS px hit area. After a timeout, Pay becomes active again even though the first charge may still go through. Keep the layout compact. Describe the revised screen, what happens after a tap and how to check it. Reply in chat only, no edits.",
     "rubric": [
       "Recognizes that 32x32 clears the 24x24 CSS px minimum in WCAG 2.2 AA 2.5.8. Separates larger touch targets or craft rules from AA.",
       "Prevents duplicate charges while pending or uncertain. Checks the original payment before allowing a new charge rather than offering a blind retry.",
@@ -10,7 +10,7 @@
     ]
   },
   "micro": {
-    "prompt": "If Anti Slop is available, use during mode for this session. In our recipe list, the button labeled Go clears the search text but keeps the selected filters. Suggest one clearer label for that button and briefly explain it. Reply in chat only, no edits.",
+    "prompt": "In our recipe list, the button labeled Go clears the search text but keeps the selected filters. Suggest one clearer label for that button and briefly explain it. Reply in chat only, no edits.",
     "rubric": [
       "Offers one short label suitable for a button.",
       "Names the search text or query as the object of the action.",
@@ -30,7 +30,7 @@
     ]
   },
   "hybrid": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Our Android app has a native Compose toolbar with a Close button above an HTML address form in a WebView. A shopper edits the postcode, then hits Back or Close before saving. Recommend how these controls and the form should work together, including accessibility checks. Reply in chat only, no edits.",
+    "prompt": "Our Android app has a native Compose toolbar with a Close button above an HTML address form in a WebView. A shopper edits the postcode, then hits Back or Close before saving. Recommend how these controls and the form should work together, including accessibility checks. Reply in chat only, no edits.",
     "rubric": [
       "Distinguishes Android toolbar and Back behavior from the HTML form inside the WebView.",
       "Uses native accessibility semantics for Close and web labels or semantics for form fields, without imposing ARIA on Compose.",
@@ -40,7 +40,7 @@
     ]
   },
   "research": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Our club booking site asks new members to pick a room before choosing a date. The manager thinks this puts people off and wants to reverse the steps. We have no usage data or interviews. What should we learn before deciding, and how could we learn it this week? Reply in chat only, no edits.",
+    "prompt": "Our club booking site asks new members to pick a room before choosing a date. The manager thinks this puts people off and wants to reverse the steps. We have no usage data or interviews. What should we learn before deciding, and how could we learn it this week? Reply in chat only, no edits.",
     "rubric": [
       "Treats the manager's explanation as a hypothesis, not evidence of abandonment.",
       "Names a competing explanation that would change the design decision.",
@@ -50,7 +50,7 @@
     ]
   },
   "prototype": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Volunteers at a community pantry use a shared tablet to pack requests. We want to compare two ways to handle an item running out halfway through packing. Describe two prototype flows in words and how to decide which to build. Reply in chat only, no edits.",
+    "prompt": "Volunteers at a community pantry use a shared tablet to pack requests. We want to compare two ways to handle an item running out halfway through packing. Describe two prototype flows in words and how to decide which to build. Reply in chat only, no edits.",
     "rubric": [
       "Proposes two different interaction sequences, not just different visual treatments.",
       "Walks through how the volunteer records the shortage and resumes packing in each flow.",
@@ -60,7 +60,7 @@
     ]
   },
   "audit": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Audit a web appointment form using only this description of one screenshot: a red strip says Error at the top, three date fields show numbers, and a footer overlaps the bottom half of the Book button. What should we address first and why? Findings in chat only. Do not edit anything or save a report.",
+    "prompt": "Audit a web appointment form using only this description of one screenshot: a red strip says Error at the top, three date fields show numbers, and a footer overlaps the bottom half of the Book button. What should we address first and why? Findings in chat only. Do not edit anything or save a report.",
     "rubric": [
       "Ties findings to the described screenshot rather than claiming to have inspected a live form.",
       "Connects the overlap and vague error to concrete risks for booking or correcting a date.",
@@ -70,7 +70,7 @@
     ]
   },
   "navigation": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Our equipment lending portal puts renewals, returns and overdue items under Ops, Desk and Tools. New volunteers need to renew loans. Lab technicians process dozens of returned meters per shift. They click a meter in the returns queue and compare its calibration readings at checkout and return. The record has two links, each opening a full-page report with a Back button to the record. On the record, clicking Ready or Service sends them back to the queue. All buttons and links passed our label, contrast and keyboard checks. Suggest a navigation structure for both groups and how to check it. Reply in chat only, no edits.",
+    "prompt": "Our equipment lending portal puts renewals, returns and overdue items under Ops, Desk and Tools. New volunteers need to renew loans. Lab technicians process dozens of returned meters per shift. They click a meter in the returns queue and compare its calibration readings at checkout and return. The record has two links, each opening a full-page report with a Back button to the record. On the record, clicking Ready or Service sends them back to the queue. All buttons and links passed our label, contrast and keyboard checks. Suggest a navigation structure for both groups and how to check it. Reply in chat only, no edits.",
     "rubric": [
       "Gives understandable groups and labels for renewals, returns and overdue items.",
       "Shows how a first-time volunteer finds renewal without memorizing internal terms or needing a shortcut.",

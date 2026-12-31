@@ -37,6 +37,48 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result[0]["id"], "wcag-3.1.3")
         self.assertGreater(len(result), 1)
 
+    def test_search_folds_diacritics(self):
+        records = self.records(self.search("pragnanz", "--json"))
+        self.assertEqual(records[0]["id"], "law-of-prägnanz")
+
+    def test_search_keeps_words_in_phrases(self):
+        for phrase, minimum in (("empty state", 3), ("account access", 1), ("check out", 1), ("sign in", 1), ("log in", 1)):
+            with self.subTest(phrase=phrase):
+                records = self.records(self.search(phrase, "--platform", "web", "--json"))
+                self.assertGreaterEqual(len(records), minimum)
+
+    def test_keyboard_search_respects_watchos_and_physical_platforms(self):
+        for platform in ("watchos", "physical"):
+            with self.subTest(platform=platform):
+                records = self.records(self.search("keyboard", "--platform", platform, "--json"))
+                self.assertTrue(records)
+                for record in records:
+                    self.assertIn(platform, {name.lower() for name in record["platforms"]}, record["id"])
+
+    def test_off_topic_tasks_have_no_recommendations(self):
+        for task in ("fix bike", "sort recycling", "fold laundry", "water the plants", "buy groceries"):
+            with self.subTest(task=task):
+                result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "web", "--task", task, "--json")
+                self.assertEqual(self.records(result), [])
+
+    def test_tui_navigation_recommends_multiple_principles(self):
+        result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "tui", "--task", "navigation", "--json")
+        self.assertGreaterEqual(len({record["id"] for record in self.records(result)}), 3)
+
+    def test_only_checklist_json_includes_unchecked_verification_items(self):
+        args = ("--platform", "web", "--task", "checkout", "--json")
+        records = self.records(self.run_cli(SCRIPTS / "checklist.py", *args))
+        self.assertTrue(records)
+        for record in records:
+            with self.subTest(principle=record["id"]):
+                self.assertTrue(record["checklist"])
+                self.assertEqual(record["checklist"], ["[ ] " + item for item in record["verification"]])
+
+        recommendations = self.records(self.run_cli(SCRIPTS / "recommend.py", *args))
+        self.assertTrue(recommendations)
+        for record in recommendations:
+            self.assertNotIn("checklist", record)
+
     def test_recommendations_and_checklists_match_platform_and_task(self):
         for task in ("checkout", "checkout payment", "payment", "transaction"):
             with self.subTest(task=task):
@@ -158,6 +200,63 @@ class CliTests(unittest.TestCase):
         self.assertEqual(report["sources"], {"registry": len(sources), "cited": len(cited), "unused": len(unused)})
         self.assertEqual(report["unused_ids"], unused)
         self.assertEqual(report["sources"]["registry"], report["sources"]["cited"] + report["sources"]["unused"])
+
+    def copy_package(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        return shutil.copytree(
+            ROOT, Path(temporary.name) / "package", ignore=shutil.ignore_patterns(".git", "__pycache__", "sources", "tests")
+        )
+
+    def validate_package(self, package):
+        result = self.run_cli(package / "scripts/validate.py", "--json", cwd=package)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
+        return result
+
+    def test_validate_rejects_unsupported_keyword_in_unused_definition(self):
+        package = self.copy_package()
+        path = package / "data/principles.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        schema["$defs"]["unused_probe"] = {"bogusKeyword": True}
+        path.write_text(json.dumps(schema), encoding="utf-8")
+
+        result = self.validate_package(package)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("unused_probe" in error and "unsupported schema keyword" in error and "bogusKeyword" in error
+                            for error in report["errors"]), report)
+
+    def test_validate_reports_unknown_backticked_wcag_id(self):
+        package = self.copy_package()
+        with (package / "references/interaction.md").open("a", encoding="utf-8") as reference:
+            reference.write("\n\n`wcag-9.9.9`\n")
+
+        result = self.validate_package(package)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("principle ID 'wcag-9.9.9' is not in the corpus" in error for error in report["errors"]), report)
+
+    def test_validate_ignores_links_in_markdown_code(self):
+        for example in ("```\n[x](missing.md)\n```", "`[y](missing.md)`"):
+            with self.subTest(example=example):
+                package = self.copy_package()
+                with (package / "rules/routing.md").open("a", encoding="utf-8") as routing:
+                    routing.write(f"\n\n{example}\n")
+                report = self.records(self.validate_package(package))
+                self.assertEqual(report, {"ok": True, "errors": []})
+
+    def test_validate_handles_schema_type_arrays_without_traceback(self):
+        package = self.copy_package()
+        path = package / "data/principles.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        schema["$defs"]["principle"]["properties"]["name"] = {"type": ["string", "null"]}
+        path.write_text(json.dumps(schema), encoding="utf-8")
+
+        result = self.validate_package(package)
+        self.assertIn(result.returncode, (0, 1), result.stdout + result.stderr)
+        self.assertEqual(json.loads(result.stdout)["ok"], result.returncode == 0)
 
     def test_validate_source_free_fixture_is_valid_before_mutations(self):
         with tempfile.TemporaryDirectory() as temporary:

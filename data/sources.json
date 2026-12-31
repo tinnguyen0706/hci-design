@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Distinct source documents represented in ignored sources/; provenance follows local indexes.",
+  "description": "Each local_path is a repository-relative study path under sources/; that tree is excluded from Git and from the published package.",
   "sources": [
     {
       "id": "01-principles-goldenrules-txt",

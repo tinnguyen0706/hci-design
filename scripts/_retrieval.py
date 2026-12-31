@@ -4,6 +4,9 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
+from collections import Counter
+from functools import cache
 
 from corpus import load_principles
 
@@ -24,8 +27,50 @@ ALIASES = {
     "error": {"failure", "recovery", "invalid", "retry"},
     "recovery": {"error", "restore", "retry", "resume"},
     "form": {"input", "fields", "validation", "error"},
+    "onboarding": {"introduc", "introduce", "introduction", "unfamiliar", "permission", "teach", "help"},
+    "settings": {"setting", "option", "control", "choice", "switch"},
+    "preferences": {"setting", "option", "control", "choice", "switch"},
+    "configuration": {"setting", "option", "control", "choice", "switch"},
+    "dashboard": {"status", "summary", "collection", "progress"},
+    "search": {"find", "query", "input", "filter"},
+    "filter": {"narrow", "refine", "search", "choice", "option"},
+    "pagination": {"page", "collection", "list", "scroll"},
+    "table": {"grid", "column", "row", "record", "data"},
+    "dialog": {"modal", "alertdialog", "focus", "interrupt"},
+    "notification": {"alert", "status", "announce", "announcement", "message", "feedback"},
+    "toast": {"alert", "status", "announce", "announcement", "message", "feedback"},
+    "tooltip": {"hint", "description", "popup", "text-alternative"},
+    "menu": {"menuitem", "dropdown", "command", "navigation"},
+    "navigation": {"menu", "tab", "breadcrumb", "link", "sidebar", "hierarchy", "structure", "list", "orientation"},
+    "empty-state": {"empty", "placeholder", "collection"},
+    "upload": {"file", "input", "attachment"},
+    "wizard": {"step", "progress", "sequence"},
+    "theme": {"color", "contrast", "typography"},
+    "responsive": {"layout", "window", "size", "orientation"},
+    "localization": {"language", "translation", "direction", "rtl"},
+    "help": {"documentation", "support", "guidance", "instruction"},
+    "toolbar": {"action", "control", "button"},
+    "shortcut": {"keyboard", "key", "focus"},
 }
-PLATFORMS = {"web", "mobile", "desktop", "tui", "ios", "ipados", "android", "macos"}
+# These alias targets appear so widely across the corpus that expanding onto them signals
+# nothing about a specific task.
+GENERIC_ALIAS_TARGETS = frozenset({
+    "find", "input", "help", "support", "key", "keys", "control", "action",
+    "description", "review", "confirm", "page", "data", "file", "record",
+    "model", "task", "information", "design", "web", "interface", "user",
+    "element", "button", "guidance", "instruction", "feedback",
+})
+# A token present in more than 12% of the corpus is too diffuse to expand on.
+DIFFUSE_LIMIT = 0.12
+# A generic target only expands while it is still rare, so it needs a stricter bar than the
+# general one: `payment`, `status`, and `recovery` carry a checkout, dashboard, or sign-in task
+# to the records that describe it, while `find`, `choice`, and `input` would drag whole
+# neighbourhoods of the corpus into an unrelated query.
+GENERIC_LIMIT = 0.04
+PLATFORMS = {
+    "web", "mobile", "desktop", "tui", "ios", "ipados", "android", "macos",
+    "watchos", "visionos", "tvos", "physical",
+}
 LEVELS = {"A": 1, "AA": 2, "AAA": 3}
 WORD = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
 
@@ -34,8 +79,8 @@ def parser(command, description, *, query=False, task_options=False):
     result = argparse.ArgumentParser(description=description)
     if query:
         result.add_argument("query", help="words describing the task or design question")
-    result.add_argument("--platform", type=str.lower, choices=sorted(PLATFORMS))
-    result.add_argument("--framework", type=str.lower, choices=("material-web", "compose"))
+    result.add_argument("--platform", type=normalize, choices=sorted(PLATFORMS))
+    result.add_argument("--framework", type=normalize, choices=("material-web", "compose"))
     result.add_argument("--level", choices=("A", "AA", "AAA"))
     if task_options:
         result.add_argument("--task", help="user task")
@@ -61,8 +106,6 @@ def fail(parser_obj, message):
 
 
 def validate(args, parser_obj, *, recommendation=False):
-    if args.platform:
-        args.platform = args.platform.lower()
     task = getattr(args, "task", None)
     component = getattr(args, "component", None)
     if task is not None and not task.strip():
@@ -94,14 +137,13 @@ def applicable(record, args, *, unscoped_search=False):
     if unscoped_search:
         return True
     platforms = platform_scope(args.platform)
-    if platforms and not platforms.intersection(p.lower() for p in record["platforms"]):
+    if platforms and platforms.isdisjoint(map(normalize, record["platforms"])):
         return False
-    category = record["category"].lower()
+    category = normalize(record["category"])
     if category == "material-web" and args.framework != "material-web":
         return False
     if args.platform == "android" and args.framework != "compose":
-        condition = " ".join(record["applies_when"]).lower()
-        if "compose" in condition or "jetpack compose" in condition:
+        if "compose" in normalize(" ".join(record["applies_when"])):
             return False
     if args.level:
         match = re.fullmatch(r"wcag-\d+(?:\.\d+)?-(a{1,3})", category)
@@ -110,90 +152,169 @@ def applicable(record, args, *, unscoped_search=False):
     return True
 
 
+def normalize(text):
+    """Fold case and diacritics so `prägnanz` and `pragnanz` compare equal."""
+    if text.isascii():
+        return text.lower()
+    decomposed = unicodedata.normalize("NFKD", text.lower())
+    return "".join(character for character in decomposed if not unicodedata.combining(character))
+
+
+def stem(token):
+    """Strip a light inflectional suffix, repeating until the token stops changing."""
+    for _ in range(3):
+        if token.endswith("ies") and len(token) > 4:
+            token = token[:-3] + "y"
+        elif token.endswith(("ches", "shes", "xes", "ses")):
+            token = token[:-2]
+        elif token.endswith("s") and len(token) > 3 and not token.endswith(("ss", "us", "is")):
+            token = token[:-1]
+        elif token.endswith("ing") and len(token) > 5:
+            token = token[:-3]
+        elif token.endswith("ed") and len(token) > 4:
+            token = token[:-2]
+        else:
+            break
+    return token
+
+
 def terms(text):
-    text = text.lower()
-    for phrase, canonical in (("sign in", "sign-in"), ("log in", "login"), ("check out", "checkout")):
-        text = re.sub(rf"\b{phrase}\b", canonical, text)
-    return set(WORD.findall(text))
+    """Keep both the words in a phrase and its compound form."""
+    text = normalize(text)
+    raw = set(WORD.findall(text))
+    raw.update(PHRASES[match[0]] for match in PHRASE.finditer(text))
+    return raw | {stem(token) for token in raw}
 
 
-def expand(text):
-    found = terms(text)
-    expanded = set(found)
-    for term in found:
-        expanded.update(terms(" ".join(ALIASES.get(term, ()))))
-    # Multiword synonyms are also matched as phrases in the raw text.
-    return found, expanded
+PHRASES = {"sign in": "sign-in", "log in": "login", "check out": "checkout"}
+for _key, _values in ALIASES.items():
+    for _alias in (_key, *_values):
+        _phrase = normalize(_alias).replace("-", " ")
+        if " " in _phrase:
+            PHRASES[_phrase] = _phrase.replace(" ", "-")
+PHRASE = re.compile(r"\b(?:" + "|".join(map(re.escape, PHRASES)) + r")\b")
+
+_ALIAS_INDEX = None
+_DOCUMENT_FREQUENCY = None
+
+
+def _alias_index():
+    """Map each alias form to the synonyms any of its groups share."""
+    global _ALIAS_INDEX
+    if _ALIAS_INDEX is None:
+        index = {}
+        for key, values in ALIASES.items():
+            synonyms = set().union(*(terms(value) for value in values))
+            for form in (key, *values):
+                for token in terms(form):
+                    index.setdefault(token, set()).update(synonyms)
+        _ALIAS_INDEX = index
+    return _ALIAS_INDEX
+
+
+def _document_frequency():
+    """Count, once, how many records each token occurs in."""
+    global _DOCUMENT_FREQUENCY
+    if _DOCUMENT_FREQUENCY is None:
+        records = load_principles()
+        counts = Counter()
+        for record in records:
+            text = " ".join((
+                record["id"],
+                record["name"],
+                record["category"],
+                *record["applies_when"],
+                record["recommendation"],
+                *record["exceptions"],
+                *record["verification"],
+            ))
+            counts.update(terms(text))
+        _DOCUMENT_FREQUENCY = (counts, len(records))
+    return _DOCUMENT_FREQUENCY
+
+
+@cache
+def _stopwords():
+    counts, total = _document_frequency()
+    return frozenset(token for token, count in counts.items() if count * 2 > total)
+
+
+def alias_terms(found):
+    """Expand query terms by one alias hop, dropping targets too common to discriminate."""
+    counts, total = _document_frequency()
+    index = _alias_index()
+    expanded = set()
+    for token in found:
+        for candidate in index.get(token, ()):
+            limit = GENERIC_LIMIT if candidate in GENERIC_ALIAS_TARGETS else DIFFUSE_LIMIT
+            if counts.get(candidate, 0) > limit * total:
+                continue
+            expanded.add(candidate)
+    return expanded - found
+
+
+def _contains(haystack, phrase):
+    """Word-boundary phrase test; a plain substring test lets `search` match `research`."""
+    return re.search(r"(?<![a-z0-9])" + re.escape(phrase) + r"(?![a-z0-9])", haystack) is not None
 
 
 def score(record, query):
-    raw = query.lower().strip()
-    phrase = " ".join(WORD.findall(raw))
-    query_terms, expanded = expand(query)
+    stopwords = _stopwords()
+    query_terms = terms(query) - stopwords
+    if not query_terms:
+        return 0
+    alias = alias_terms(query_terms) - stopwords
+    qtext = normalize(query).strip()
+    phrase = " ".join(WORD.findall(PHRASE.sub(lambda match: PHRASES[match[0]], qtext)))
     fields = {
-        "id": record["id"].lower(),
-        "name": record["name"].lower(),
-        "category": record["category"].lower().replace("-", " "),
-        "scope": " ".join(record["applies_when"]).lower(),
-        "body": " ".join((record["recommendation"], *record["exceptions"], *record["verification"])).lower(),
+        "id": normalize(record["id"]),
+        "name": normalize(record["name"]),
+        "category": normalize(record["category"]).replace("-", " "),
+        "scope": normalize(" ".join(record["applies_when"])),
+        "body": normalize(" ".join((record["recommendation"], *record["exceptions"], *record["verification"]))),
     }
-    id_words = terms(fields["id"])
-    name_words = terms(fields["name"])
-    scope_words = terms(fields["scope"])
-    category_words = terms(fields["category"])
-    body_words = terms(fields["body"])
+    id_words = terms(fields["id"]) - stopwords
+    name_words = terms(fields["name"]) - stopwords
+    category_words = terms(fields["category"]) - stopwords
+    scope_words = terms(fields["scope"]) - stopwords
+    body_words = terms(fields["body"]) - stopwords
+    title_words = id_words | name_words
     score_value = 0
-    if raw == fields["id"] or raw == fields["name"]:
+    if qtext == fields["id"] or qtext == fields["name"]:
         score_value += 120
-    if phrase and (phrase in fields["id"] or phrase in fields["name"]):
+    if phrase and (_contains(fields["id"], phrase) or _contains(fields["name"], phrase)):
         score_value += 45
-    if phrase and phrase in fields["scope"]:
+    if phrase and _contains(fields["scope"], phrase):
         score_value += 26
-    if phrase and phrase in fields["category"]:
+    if phrase and _contains(fields["category"], phrase):
         score_value += 12
-    score_value += 9 * len(expanded & (id_words | name_words))
-    score_value += 7 * len(expanded & category_words)
-    score_value += 5 * len(expanded & scope_words)
-    score_value += 2 * len(expanded & body_words)
-    score_value += 5 * len(query_terms & (id_words | name_words))
-    # A synonym match must be supported by the record's task applicability, not a lone body mention.
-    if expanded - query_terms and (expanded - query_terms) & scope_words:
-        score_value += 3
-    return score_value
+    score_value += (
+        9 * len(query_terms & title_words)
+        + 7 * len(query_terms & category_words)
+        + 5 * len(query_terms & scope_words)
+        + 2 * len(query_terms & body_words)
+    )
+    # An alias found only in body prose doesn't signal relevance because
+    # common synonyms occur across unrelated records.
+    return score_value + (
+        6 * len(alias & title_words)
+        + 5 * len(alias & category_words)
+        + 3 * len(alias & scope_words)
+    )
 
 
 def select(query, args, *, mode="search"):
     unscoped_search = mode == "search" and not args.platform and not args.framework
-    records = [
-        record for record in load_principles()
-        if applicable(record, args, unscoped_search=unscoped_search)
-    ]
-    ranked = [(score(record, query), record) for record in records]
-    if mode == "search":
-        ranked = [(value, record) for value, record in ranked if value > 0]
-    else:
-        # User tasks commonly lack exact principle vocabulary; prefer task/recovery guidance.
-        ranked = [(value + generic_relevance(record, query), record) for value, record in ranked]
-        ranked = [(value, record) for value, record in ranked if value >= 5]
+    minimum = 3 if mode == "recommend" else 1
+    ranked = []
+    for record in load_principles():
+        if not applicable(record, args, unscoped_search=unscoped_search):
+            continue
+        value = score(record, query)
+        if value >= minimum:
+            ranked.append((value, record))
     ranked.sort(key=lambda item: (-item[0], item[1]["id"]))
     return [record for _, record in ranked[:args.limit]]
-
-
-def generic_relevance(record, query):
-    """Lift cross-task guidance only when its stated scope fits the user's task."""
-    query_terms = terms(query)
-    context = " ".join(record["applies_when"]).lower()
-    anchors = {
-        "authentication": {"task", "error", "recovery", "information", "action"},
-        "login": {"task", "error", "recovery", "information", "action"},
-        "sign-in": {"task", "error", "recovery", "information", "action"},
-        "checkout": {"transaction", "financial", "action", "error", "task"},
-        "payment": {"transaction", "financial", "action", "error", "task"},
-        "destructive": {"delete", "action", "error", "change", "task"},
-        "delete": {"delete", "action", "error", "change", "task"},
-    }
-    task_tokens = set().union(*(anchors.get(term, set()) for term in query_terms))
-    return 8 if task_tokens & terms(context) else 0
 
 
 def add_citations(record):
@@ -202,6 +323,11 @@ def add_citations(record):
 
 def render(records, *, json_output=False, checklist=False):
     if json_output:
+        if checklist:
+            records = [
+                dict(record, checklist=[f"[ ] {item}" for item in record["verification"]])
+                for record in records
+            ]
         print(json.dumps(records, ensure_ascii=False, indent=2))
         return
     for record in records:

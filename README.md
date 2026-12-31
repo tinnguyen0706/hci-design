@@ -4,11 +4,14 @@ Standalone OMP plugin with an HCI design skill for web, mobile, desktop, and TUI
 
 ## Install and invoke
 
-Install this repository at user scope:
+Install this repository at user scope, from Git or from a local checkout:
 
 ```sh
+omp plugin install --scope user github:tinnguyen0706/hci-design
 omp plugin install --scope user <path-to-this-repository>
 ```
+
+Claude Code loads the same skill files through the bundled `.claude-plugin/plugin.json`, which points at `./skills/`.
 
 The package exposes nine skills: `hci-design` is the model-discoverable router; eight specialists are manually invoked and stay out of initial model discovery. Invoke `hci-design` for general interface work, or a specialist directly when its task matches.
 
@@ -42,7 +45,7 @@ Recommendations are advisory by default. **MUST** marks explicit requirements or
 
 ## Sources and provenance
 
-`sources/` is for local source material and is ignored by Git except for its safe `.keep` marker. Source material is not part of the plugin distribution. Do not place source files there if they must be committed or distributed.
+`sources/` is for local source material and is ignored by Git except for its safe `.keep` marker. Source material is not part of the plugin distribution. Do not place source files there if they must be committed or distributed. Every `local_path` in `data/sources.json` is a repository-relative study path under that excluded `sources/` tree, so it is provenance rather than a file the package ships.
 
 When adding future rules or reference pages, keep them focused and record each claim's source and page/section (or stable URL anchor) alongside the claim. Distinguish sourced requirements from recommendations. Do not invent HCI facts, citations, or page provenance; omit unsupported material until a source is available. Follow the [evidence policy](rules/evidence.md) and validate registry and principle data against the schemas in `data/`.
 
@@ -63,7 +66,7 @@ python3 scripts/coverage.py --unused
 ```
 
 `search.py` accepts a required free-text query; without `--platform` or `--framework`, it searches across all frameworks and preserves exact-ID lookup across the full corpus. Supplying a platform scopes search results: Material Web records require `--platform web --framework material-web`, and Android records explicitly limited to Jetpack Compose (including the Material 3 theme record) require `--platform android --framework compose`. `recommend.py` and `checklist.py` require `--platform` and `--task`; `--component` optionally narrows the task. Platform values:
- `web`, `mobile`, `desktop`, `tui`, `ios`, `ipados`, `android`, `macos`. Native platform values also include their general family (`ios`/`ipados`/`android` → mobile, `macos` → desktop). Optional `--framework` values are `material-web` (requires `--platform web`) and `compose` (requires `--platform android`);  `--level A|AA|AAA` is web-only and filters WCAG records above that level. `--task` and `--component` are accepted only by `recommend.py` and `checklist.py`. Retrieval commands accept `--limit N` (positive integer, default `5`) and `--json`; JSON emits complete selected records as an array, including `[]` when no matches. Plain output is empty when nothing matches. Invalid arguments exit with argparse status 2; corpus/read errors go to stderr and retrieval commands exit 1.
+ `web`, `mobile`, `desktop`, `tui`, `ios`, `ipados`, `android`, `macos`, `watchos`, `visionos`, `tvos`, `physical`. Native platform values also include their general family (`ios`/`ipados`/`android` → mobile, `macos` → desktop); `watchos`, `visionos`, `tvos`, and `physical` match only themselves. Optional `--framework` values are `material-web` (requires `--platform web`) and `compose` (requires `--platform android`);  `--level A|AA|AAA` is web-only and filters WCAG records above that level. `--task` and `--component` are accepted only by `recommend.py` and `checklist.py`. Retrieval commands accept `--limit N` (positive integer, default `5`) and `--json`; JSON emits complete selected records as an array, including `[]` when no matches. `checklist.py --json` adds a `"checklist"` array to each record: its `verification` items in record order, each prefixed `[ ] `, with every other field unchanged. Plain output is empty when nothing matches. Invalid arguments exit with argparse status 2; corpus/read errors go to stderr and retrieval commands exit 1.
 
 `validate.py` checks principle and source registry data against the schemas; `--json` emits `{"ok": ..., "errors": [...]}` and validation errors exit 1. `coverage.py` summarizes registry/citation counts; `--unused` lists unused source IDs and `--json` emits the complete report, including its scope note. It validates before reporting and exits 1 on corpus errors. Coverage describes registry metadata and citations only—not design quality, compliance, source quality, or complete coverage. 
 

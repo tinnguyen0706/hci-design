@@ -9,7 +9,7 @@ Use this skill for interface work on web, mobile, desktop, or TUI; backend-only 
 
 ## Route
 
-Resolve applicable Antislop mode before any HCI planning, analysis, handoff, or UIUX query; if unresolved, ask its prescribed question and stop, including for Audit. For mixed HCI and visual/stack/craft work, read [cross-plugin workflow](../../rules/integration.md) before planning. HCI owns the user, task, constraints, interaction, and final task-based evaluation; companions contribute only their defined guidance.
+Resolve Antislop mode only when `antislop` appears in the available skill metadata and the work is UI, copy, or code-comment work; follow its installed resolution order and notice rules, and if unresolved ask its prescribed question and stop, including for Audit. Otherwise proceed without it and never ask about an uninstalled companion. For mixed HCI and visual/stack/craft work, read [cross-plugin workflow](../../rules/integration.md) before planning. HCI owns the user, task, constraints, interaction, and final task-based evaluation; companions contribute only their defined guidance.
 
 - **Micro:** Small, local, low-risk change with known behavior. Check relevant project conventions and the affected interaction/accessibility detail; skip broad analysis.
 - **Standard:** Typical interface change. Identify user goal, task, rendered surface, constraints, and observable success. Load only the relevant specialist and reference guidance below.

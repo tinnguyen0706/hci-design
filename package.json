@@ -2,6 +2,25 @@
   "name": "hci-design",
   "version": "0.1.0-rc.2",
   "description": "Human-computer interaction design guidance for interface work.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tinnguyen0706/hci-design.git"
+  },
+  "homepage": "https://github.com/tinnguyen0706/hci-design#readme",
+  "bugs": {
+    "url": "https://github.com/tinnguyen0706/hci-design/issues"
+  },
+  "keywords": [
+    "hci",
+    "interaction-design",
+    "accessibility",
+    "wcag",
+    "user-research",
+    "usability",
+    "skills",
+    "omp"
+  ],
   "pi": {
     "skills": [
       "./skills/hci-design",

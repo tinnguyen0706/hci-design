@@ -1,6 +1,6 @@
 # Routing
 
-Use for interface design, implementation, or review across web, mobile, desktop, and TUI. Backend-only work is out of scope. Before HCI depth selection or analysis, resolve applicable Anti Slop mode exactly as its installed skill directs; if unresolved, ask its prescribed question and stop, including for read-only work. Preserve project requirements and conventions. Consult only directly relevant guidance; research is conditional, not a prerequisite. For mixed HCI and visual, stack, or craft work, read [cross-plugin workflow](integration.md) before planning. See `../skills/hci-design/SKILL.md` for the compact specialist map.
+Use for interface design, implementation, or review across web, mobile, desktop, and TUI. Backend-only work is out of scope. Before HCI depth selection or analysis, resolve Anti Slop mode only when `antislop` appears in the available skill metadata and the work is UI, copy, or code-comment work: follow its installed resolution order exactly, and if unresolved ask its prescribed question and stop, including for read-only work. Otherwise proceed without it and never ask about an uninstalled companion. Preserve project requirements and conventions. Consult only directly relevant guidance; research is conditional, not a prerequisite. For mixed HCI and visual, stack, or craft work, read [cross-plugin workflow](integration.md) before planning. See `../skills/hci-design/SKILL.md` for the compact specialist map.
 
 ## Platform selection
 
