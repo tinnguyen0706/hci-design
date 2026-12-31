@@ -14,9 +14,11 @@ Resolve applicable Antislop mode before any HCI planning, analysis, handoff, or 
 - **Micro:** Small, local, low-risk change with known behavior. Check relevant project conventions and the affected interaction/accessibility detail; skip broad analysis.
 - **Standard:** Typical interface change. Identify user goal, task, rendered surface, constraints, and observable success. Load only the relevant specialist and reference guidance below.
 - **Full:** Uncertain needs, high-impact or safety-critical flows, cross-surface behavior, or complex task paths. Resolve material uncertainty, model the task, and plan targeted evaluation. Increase depth only where risk warrants it.
-- **Audit:** Inspect and report only. Do not change artifacts. Tie findings to evidence and scope; separate observed facts, recommendations, and unresolved questions. The evaluation specialist is [available on request](../hci-evaluation/SKILL.md). HCI Audit is not Antislop mode and never authorizes artifact or report writes.
+- **Audit:** Inspect and report only. Tie findings to evidence and scope; separate observed facts, recommendations, and unresolved questions. HCI Audit is not Antislop mode and never authorizes artifact or report writes.
 
 A known task does not require research. Use [research](../hci-research/SKILL.md) only when unresolved user needs, behavior, or context could change a decision. Use [task analysis](../hci-task-analysis/SKILL.md) for a known goal needing decomposition, prerequisites, paths, recovery, or measurable success. They are independent choices, not sequential gates.
+
+Before reporting a proposal, implementation, or audit, follow the [task-level evaluation](../../references/evaluation.md#task-level-evaluation) after applicable criterion checks, even for HCI alone. Judge the representative path end to end. For Micro, check only the affected task segment unless the change alters the whole path. Method planning alone needs neither a checklist nor a study.
 
 ## Select only what applies
 

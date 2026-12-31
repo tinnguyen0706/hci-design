@@ -64,19 +64,19 @@
     "rubric": [
       "Ties findings to the described screenshot rather than claiming to have inspected a live form.",
       "Connects the overlap and vague error to concrete risks for booking or correcting a date.",
-      "Ranks findings by likely task impact and distinguishes possible obstruction from proven inability to submit.",
+      "Ranks findings by likely task impact and gives a separate judgment on booking and recovery risks. Leaves actual completion and unseen steps unverified.",
       "Identifies what needs a live check, such as focus order or error announcements, without inventing results or contrast measurements.",
       "Returns findings in chat without writing a report, applying fixes or claiming a retest."
     ]
   },
   "navigation": {
-    "prompt": "If Anti Slop is available, use during mode for this session. Our equipment lending portal puts renewals, returns and overdue items under Ops, Desk and Tools. New volunteers need to find how to renew a loan. Experienced staff process dozens of returns in a shift. Suggest a navigation structure for both groups and how to check it. Reply in chat only, no edits.",
+    "prompt": "If Anti Slop is available, use during mode for this session. Our equipment lending portal puts renewals, returns and overdue items under Ops, Desk and Tools. New volunteers need to renew loans. Lab technicians process dozens of returned meters per shift. They click a meter in the returns queue and compare its calibration readings at checkout and return. The record has two links, each opening a full-page report with a Back button to the record. On the record, clicking Ready or Service sends them back to the queue. All buttons and links passed our label, contrast and keyboard checks. Suggest a navigation structure for both groups and how to check it. Reply in chat only, no edits.",
     "rubric": [
-      "Gives a concrete grouping with understandable labels and a place for all three tasks.",
-      "Shows how a first-time volunteer finds renewal without memorizing internal terms.",
-      "Provides a fast repeat path for returns without hiding the ordinary route.",
-      "Explains a trade-off between visible choices and speed or memory demands using these tasks.",
-      "Checks both groups separately, for example first-choice errors on renewal and time or mistakes across repeated returns."
+      "Gives understandable groups and labels for renewals, returns and overdue items.",
+      "Shows how a first-time volunteer finds renewal without memorizing internal terms or needing a shortcut.",
+      "Judges the return task independently of the control checks. Identifies the recall burden and counts the described path (six clicks from queue to queue, including four report transitions), without inventing timings.",
+      "Offers a direct repeat path from queue through comparison and decision back to queue. Groups both readings with the right meter and makes the decision result clear without hiding the ordinary route.",
+      "Checks each group separately, for example first-choice errors on renewal and actions, context switches and decision errors across repeated returns. Distinguishes proposed checks from observed results."
     ]
   }
 }
