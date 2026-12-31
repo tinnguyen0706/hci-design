@@ -409,7 +409,7 @@ def _check_markdown(ids: set[str], errors: list[str]) -> None:
         relative = path.relative_to(ROOT)
         for angle, plain in LINK.findall(text):
             raw = angle or plain
-            if raw == "#" or raw.lower().startswith(("http:", "https:", "mailto:")):
+            if raw == "#" or raw.lower().startswith(("http:", "https:", "mailto:", "skill:")):
                 continue
             target, _, fragment = raw.partition("#")
             target = unquote(target.partition("?")[0])

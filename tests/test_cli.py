@@ -37,6 +37,10 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result[0]["id"], "wcag-3.1.3")
         self.assertGreater(len(result), 1)
 
+    def test_search_affordance_finds_interaction_guidance(self):
+        records = self.records(self.search("affordance", "--json"))
+        self.assertIn("interaction-affordances-and-signifiers", {record["id"] for record in records})
+
     def test_search_folds_diacritics(self):
         records = self.records(self.search("pragnanz", "--json"))
         self.assertEqual(records[0]["id"], "law-of-prägnanz")
@@ -297,7 +301,7 @@ class CliTests(unittest.TestCase):
             with self.subTest(example=example):
                 package = self.copy_package()
                 with (package / "rules/routing.md").open("a", encoding="utf-8") as routing:
-                    routing.write(f"\n\n{example}\n")
+                    routing.write(f"\n\n{example}\n\n[skill](skill://hci-design)\n")
                 report = self.records(self.validate_package(package))
                 self.assertEqual(report, {"ok": True, "errors": []})
 
@@ -308,6 +312,7 @@ class CliTests(unittest.TestCase):
                 report = json.loads(result.stdout)
                 self.assertFalse(report["ok"])
                 self.assertTrue(any("missing-outside-code.md" in error for error in report["errors"]), report)
+                self.assertFalse(any("skill://" in error for error in report["errors"]), report)
 
     def test_validate_handles_schema_type_arrays_without_traceback(self):
         package = self.copy_package()

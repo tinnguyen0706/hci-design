@@ -303,6 +303,7 @@ def score(record, query):
     scope_words = _topical(terms(fields["scope"]) - stopwords)
     body_words = _topical(terms(fields["body"]) - stopwords)
     title_words = id_words | name_words
+    literal_title_words = title_words | _topical(terms(fields["id"].replace("-", " ")) - stopwords)
     score_value = 0
     if qtext == fields["id"] or qtext == fields["name"]:
         score_value += 120
@@ -314,7 +315,7 @@ def score(record, query):
         if _contains(fields["category"], phrase):
             score_value += 12
     score_value += (
-        9 * len(query_terms & title_words)
+        9 * len(query_terms & literal_title_words)
         + 7 * len(query_terms & category_words)
         + 5 * len(query_terms & scope_words)
         + 2 * len(query_terms & body_words)

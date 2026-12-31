@@ -20,7 +20,7 @@ After applicable criterion checks, step back and judge whether the user can acco
 
 **Evidence limits:** Label a proposal walkthrough as predicted behavior, not implementation or user evidence. In Audit, inspect only available evidence without creating or modifying artifacts, including reports. For a partial screenshot, limit observations to the visible state; mark unseen steps, behavior, recovery and completion unverified. Identify the next check rather than filling gaps.
 
-**Report the overall task judgment separately** from individual criterion results and any Antislop Delivery Gate report. State what supports or obstructs completion, the evidence and its limits, or why the outcome remains unknown. Passing controls do not cancel a breakdown between screens.
+**Report the overall task judgment separately** from individual criterion results and any companion plugin gate report, if applicable. State what supports or obstructs completion, the evidence and its limits, or why the outcome remains unknown. Passing controls do not cancel a breakdown between screens.
 
 ## Finding format
 
