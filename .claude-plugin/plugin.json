@@ -1,6 +1,6 @@
 {
   "name": "hci-design",
   "description": "Human-computer interaction design guidance for designing, changing, and reviewing web, mobile, desktop, and TUI interfaces.",
-  "version": "0.1.0-rc.1",
+  "version": "0.1.0-rc.2",
   "skills": "./skills/"
 }

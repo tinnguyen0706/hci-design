@@ -93,6 +93,6 @@ From the checkout, create and inspect the tarball without publishing it. The ben
 ```sh
 out=$(mktemp -d)
 npm pack --offline --ignore-scripts --pack-destination "$out"
-tar -xzf "$out/hci-design-0.1.0-rc.1.tgz" -C "$out"
+tar -xzf "$out/hci-design-0.1.0-rc.2.tgz" -C "$out"
 python3 benchmarks/benchmark.py --root "$out/package" --case checkout --json
 ```
