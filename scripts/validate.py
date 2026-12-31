@@ -20,11 +20,16 @@ KEYWORDS = {
 
 
 def _resolve(schema: dict, pointer: str) -> dict:
-    if not pointer.startswith("#/"):
+    if not isinstance(pointer, str) or not pointer.startswith("#/"):
         raise ValueError(f"unsupported schema reference {pointer!r}")
     node = schema
     for part in pointer[2:].split("/"):
-        node = node[part.replace("~1", "/").replace("~0", "~")]
+        part = part.replace("~1", "/").replace("~0", "~")
+        if not isinstance(node, dict) or part not in node:
+            raise ValueError(f"unresolved schema reference {pointer!r}")
+        node = node[part]
+    if not isinstance(node, dict):
+        raise ValueError(f"schema reference {pointer!r} does not point to an object")
     return node
 
 
@@ -42,7 +47,9 @@ TYPES = {
     "object": lambda v: isinstance(v, dict),
     "array": lambda v: isinstance(v, list),
     "string": lambda v: isinstance(v, str),
-    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "integer": lambda v: not isinstance(v, bool) and (
+        isinstance(v, int) or (isinstance(v, float) and v.is_integer())
+    ),
     "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
     "boolean": lambda v: isinstance(v, bool),
     "null": lambda v: v is None,
@@ -55,11 +62,24 @@ def _type_matches(value, expected) -> bool:
     return TYPES[expected](value)
 
 
-def _check_schema(spec, location: str, errors: list[str]) -> None:
+def _check_schema(spec, location: str, errors: list[str], root=None, seen=None) -> None:
     """Check each schema at its definition, not once per value or reference."""
     if not isinstance(spec, dict):
         errors.append(f"{location}: schema node must be an object")
         return
+    if root is None:
+        root = spec
+        seen = set()
+    if id(spec) in seen:
+        return
+    seen.add(id(spec))
+    if "$ref" in spec:
+        try:
+            target = _resolve(root, spec["$ref"])
+            target_location = location.split("#", 1)[0] + spec["$ref"]
+            _check_schema(target, target_location, errors, root, seen)
+        except (TypeError, ValueError) as exc:
+            errors.append(f"{location}: {exc}")
     unsupported = sorted(spec.keys() - KEYWORDS)
     if unsupported:
         errors.append(f"{location}: unsupported schema keyword(s) {', '.join(unsupported)}")
@@ -68,22 +88,81 @@ def _check_schema(spec, location: str, errors: list[str]) -> None:
         names = expected if isinstance(expected, list) else (expected,)
         if not names or any(not isinstance(name, str) or name not in TYPES for name in names):
             errors.append(f"{location}: unsupported schema type {expected!r}")
+        elif len(names) != len(set(names)):
+            errors.append(f"{location}/type: expected unique entries")
     if "pattern" in spec:
         try:
             re.compile(spec["pattern"])
         except (re.error, TypeError) as exc:
             errors.append(f"{location}: invalid schema pattern {spec['pattern']!r} ({exc})")
+    if "enum" in spec and (not isinstance(spec["enum"], list) or not spec["enum"]):
+        errors.append(f"{location}/enum: expected a nonempty array")
+    if "required" in spec and (
+        not isinstance(spec["required"], list)
+        or any(not isinstance(name, str) for name in spec["required"])
+    ):
+        errors.append(f"{location}/required: expected an array of strings")
+    elif "required" in spec and len(spec["required"]) != len(set(spec["required"])):
+        errors.append(f"{location}/required: expected unique entries")
+    for keyword in ("minLength", "maxLength", "minItems", "maxItems"):
+        if keyword in spec and (
+            not TYPES["integer"](spec[keyword]) or spec[keyword] < 0
+        ):
+            errors.append(f"{location}/{keyword}: expected a nonnegative integer")
+    for keyword in ("minimum", "maximum"):
+        if keyword in spec and not _is_number(spec[keyword]):
+            errors.append(f"{location}/{keyword}: expected a number")
+    if "uniqueItems" in spec and not isinstance(spec["uniqueItems"], bool):
+        errors.append(f"{location}/uniqueItems: expected a boolean")
+    if "format" in spec and spec["format"] != "uri":
+        errors.append(f"{location}/format: unsupported schema format {spec['format']!r}")
     for keyword in ("$defs", "properties"):
-        for name, child in spec.get(keyword, {}).items():
-            _check_schema(child, f"{location}/{keyword}/{name}", errors)
+        children = spec.get(keyword, {})
+        if not isinstance(children, dict):
+            errors.append(f"{location}/{keyword}: expected an object")
+            continue
+        for name, child in children.items():
+            _check_schema(child, f"{location}/{keyword}/{name}", errors, root, seen)
     for keyword in ("items", "if", "then", "else"):
         if keyword in spec:
-            _check_schema(spec[keyword], f"{location}/{keyword}", errors)
-    if isinstance(spec.get("additionalProperties"), dict):
-        _check_schema(spec["additionalProperties"], f"{location}/additionalProperties", errors)
+            _check_schema(spec[keyword], f"{location}/{keyword}", errors, root, seen)
+    if "additionalProperties" in spec:
+        additional = spec["additionalProperties"]
+        if isinstance(additional, dict):
+            _check_schema(additional, f"{location}/additionalProperties", errors, root, seen)
+        elif not isinstance(additional, bool):
+            errors.append(f"{location}/additionalProperties: expected a boolean or schema object")
+    for keyword in ("allOf", "anyOf", "oneOf"):
+        children = spec.get(keyword, [])
+        if not isinstance(children, list) or (keyword in spec and not children):
+            errors.append(f"{location}/{keyword}: expected a nonempty array")
+            continue
+        for index, child in enumerate(children):
+            _check_schema(child, f"{location}/{keyword}/{index}", errors, root, seen)
+
+
+def _check_cycles(spec, location, errors, root, active, checked):
+    identity = id(spec)
+    if identity in active:
+        errors.append(f"{location}: recursive schema reference is not supported")
+        return
+    if identity in checked:
+        return
+    active.add(identity)
+    if "$ref" in spec:
+        _check_cycles(_resolve(root, spec["$ref"]), f"{location}/$ref", errors, root, active, checked)
+    for keyword in ("$defs", "properties"):
+        for name, child in spec.get(keyword, {}).items():
+            _check_cycles(child, f"{location}/{keyword}/{name}", errors, root, active, checked)
+    for keyword in ("items", "if", "then", "else", "additionalProperties"):
+        child = spec.get(keyword)
+        if isinstance(child, dict):
+            _check_cycles(child, f"{location}/{keyword}", errors, root, active, checked)
     for keyword in ("allOf", "anyOf", "oneOf"):
         for index, child in enumerate(spec.get(keyword, [])):
-            _check_schema(child, f"{location}/{keyword}/{index}", errors)
+            _check_cycles(child, f"{location}/{keyword}/{index}", errors, root, active, checked)
+    active.remove(identity)
+    checked.add(identity)
 
 
 def _is_number(value) -> bool:
@@ -131,9 +210,9 @@ def _validate(value, spec: dict, schema: dict, location: str, errors: list[str])
         label = expected if isinstance(expected, str) else " or ".join(expected)
         errors.append(f"{location}: expected {label}")
         return
-    if "const" in spec and (type(value) is not type(spec["const"]) or value != spec["const"]):
+    if "const" in spec and _item_key(value) != _item_key(spec["const"]):
         errors.append(f"{location}: must equal {spec['const']!r}")
-    if "enum" in spec and value not in spec["enum"]:
+    if "enum" in spec and all(_item_key(value) != _item_key(choice) for choice in spec["enum"]):
         errors.append(f"{location}: must be one of {', '.join(map(str, spec['enum']))}")
     if isinstance(value, str):
         _validate_string(value, spec, location, errors)
@@ -144,9 +223,12 @@ def _validate(value, spec: dict, schema: dict, location: str, errors: list[str])
             if name not in value:
                 errors.append(f"{location}.{name}: required")
         properties = spec.get("properties", {})
-        if spec.get("additionalProperties") is False:
-            for name in value.keys() - properties.keys():
+        additional = spec.get("additionalProperties", True)
+        for name in value.keys() - properties.keys():
+            if additional is False:
                 errors.append(f"{location}.{name}: unknown property")
+            elif isinstance(additional, dict):
+                _validate(value[name], additional, schema, f"{location}.{name}", errors)
         for name, child in properties.items():
             if name in value:
                 _validate(value[name], child, schema, f"{location}.{name}", errors)
@@ -211,8 +293,15 @@ def validate() -> list[str]:
     _check_schema(sources_schema, "data/sources.schema.json#", errors)
     if errors:
         return list(dict.fromkeys(errors))
-    _validate(principles, principles_schema, principles_schema, "data/principles/*.json", errors)
-    _validate(source_data, sources_schema, sources_schema, "data/sources.json", errors)
+    _check_cycles(principles_schema, "data/principles.schema.json#", errors, principles_schema, set(), set())
+    _check_cycles(sources_schema, "data/sources.schema.json#", errors, sources_schema, set(), set())
+    if errors:
+        return list(dict.fromkeys(errors))
+    try:
+        _validate(principles, principles_schema, principles_schema, "data/principles/*.json", errors)
+        _validate(source_data, sources_schema, sources_schema, "data/sources.json", errors)
+    except ValueError as exc:
+        errors.append(str(exc))
     if errors:
         return errors
 
@@ -229,8 +318,11 @@ def validate() -> list[str]:
         if principle.get("strength") == "MUST" and principle.get("evidence_kind") != "normative_standard":
             errors.append(f"principle {pid}: MUST is reserved for normative_standard evidence")
         category = principle.get("category")
-        if isinstance(category, str) and any(character.isspace() for character in category):
-            errors.append(f"{location}: principle {pid}: category {category!r} must not contain whitespace")
+        if isinstance(category, str) and not (
+            re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", category)
+            or re.fullmatch(r"wcag-\d+(?:\.\d+)?-A{1,3}", category)
+        ):
+            errors.append(f"{location}: principle {pid}: invalid category {category!r}")
         for index, platform in enumerate(principle.get("platforms", [])):
             if not isinstance(platform, str):
                 continue
@@ -256,7 +348,7 @@ def validate() -> list[str]:
 
 LINK = re.compile(r"(?:\]\(\s*|^ {0,3}\[[^\]\n]+\]:[ \t]*)(?:<([^>\n]+)>|((?:[^()\s]|\([^()\s]*\))+))", re.M)
 HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+)$", re.M)
-TOKEN = re.compile(r"`([a-z0-9]+(?:-[a-z0-9.]+)+)`")
+TOKEN = re.compile(r"(?<!`)`([a-z0-9]+(?:-[a-z0-9.]+)+)`(?!`)")
 FILE_SUFFIXES = (".json", ".md", ".py", ".txt")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
@@ -267,8 +359,7 @@ def _slug(heading: str) -> str:
     return text.strip().replace(" ", "-")
 
 
-def _prose(text: str) -> str:
-    """Blank fenced blocks and inline code so sample markup is not read as a live link."""
+def _without_fences(text: str) -> str:
     kept = []
     fence = None
     for line in text.splitlines():
@@ -280,7 +371,12 @@ def _prose(text: str) -> str:
             fence = marker[1]
         else:
             kept.append(line)
-    return INLINE_CODE.sub("", "\n".join(kept))
+    return "\n".join(kept)
+
+
+def _prose(text: str) -> str:
+    """Blank fenced blocks and inline code so sample markup is not read as a live link."""
+    return INLINE_CODE.sub("", _without_fences(text))
 
 
 def _check_markdown(ids: set[str], errors: list[str]) -> None:
@@ -299,9 +395,10 @@ def _check_markdown(ids: set[str], errors: list[str]) -> None:
 
     families = {pid.partition("-")[0] for pid in ids}
     headings = {}
+    raw_documents = documents.copy()
     for path, text in documents.items():
         relative = path.relative_to(ROOT)
-        for token in TOKEN.findall(text):
+        for token in TOKEN.findall(_without_fences(text)):
             if token.endswith(FILE_SUFFIXES) or token.partition("-")[0] not in families:
                 continue
             if token not in ids:
@@ -322,14 +419,25 @@ def _check_markdown(ids: set[str], errors: list[str]) -> None:
                 errors.append(f"{location}: target does not exist")
             elif fragment:
                 if resolved not in headings:
-                    content = documents.get(resolved)
+                    content = raw_documents.get(resolved)
                     if content is None:
                         try:
-                            content = _prose(resolved.read_text(encoding="utf-8"))
+                            content = resolved.read_text(encoding="utf-8")
                         except (OSError, UnicodeDecodeError) as exc:
                             errors.append(f"{location}: {exc}")
                             continue
-                    headings[resolved] = {_slug(title) for title in HEADING.findall(content)}
+                    counts = {}
+                    anchors = set()
+                    for title in HEADING.findall(_without_fences(content)):
+                        slug = _slug(title)
+                        suffix = counts.get(slug, 0)
+                        anchor = f"{slug}-{suffix}" if suffix else slug
+                        while anchor in anchors:
+                            suffix += 1
+                            anchor = f"{slug}-{suffix}"
+                        counts[slug] = suffix + 1
+                        anchors.add(anchor)
+                    headings[resolved] = anchors
                 if unquote(fragment) not in headings[resolved]:
                     errors.append(f"{location}: fragment #{fragment} matches no heading")
 

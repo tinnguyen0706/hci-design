@@ -42,10 +42,64 @@ class CliTests(unittest.TestCase):
         self.assertEqual(records[0]["id"], "law-of-prägnanz")
 
     def test_search_keeps_words_in_phrases(self):
-        for phrase, minimum in (("empty state", 3), ("account access", 1), ("check out", 1), ("sign in", 1), ("log in", 1)):
+        for phrase, minimum in (("empty state", 3), ("account access", 1), ("check out", 1), ("log in", 1)):
             with self.subTest(phrase=phrase):
                 records = self.records(self.search(phrase, "--platform", "web", "--json"))
                 self.assertGreaterEqual(len(records), minimum)
+
+
+    def test_search_empty_state_finds_platform_collection_guidance(self):
+        for platform, expected in (("ios", "apple-hig-lists-and-tables"), ("android", "material-android-list-detail-continuity")):
+            for phrase in ("empty-state", "empty state"):
+                with self.subTest(platform=platform, phrase=phrase):
+                    records = self.records(self.search(phrase, "--platform", platform, "--json"))
+                    self.assertIn(expected, {record["id"] for record in records})
+
+    def test_search_authentication_aliases_without_bare_access(self):
+        for query in ("sign in", "sign-in", "credential"):
+            with self.subTest(query=query):
+                records = self.records(self.search(query, "--platform", "web", "--json"))
+                self.assertTrue({"wcag-3.3.8", "wcag-3.3.9"}.issubset(record["id"] for record in records))
+        records = self.records(self.search("access", "--json"))
+        self.assertTrue({"wcag-3.3.8", "wcag-3.3.9"}.isdisjoint(record["id"] for record in records))
+
+    def test_search_singular_preference_finds_switch(self):
+        records = self.records(self.search("preference", "--platform", "web", "--json"))
+        self.assertIn("apg-switch", {record["id"] for record in records})
+
+    def test_search_ranks_exact_hyphenated_name_first(self):
+        records = self.records(self.search("Re-authenticating", "--json"))
+        self.assertEqual(records[0]["id"], "wcag-2.2.5")
+
+    def test_search_rejects_unknown_wcag_id(self):
+        self.assertEqual(self.records(self.search("wcag-1.2.99", "--json")), [])
+        records = self.records(self.search("wcag-3.1.3", "--json"))
+        self.assertEqual(records[0]["id"], "wcag-3.1.3")
+
+    def test_search_scopes_compose_only_graphics_to_compose(self):
+        query = "material-android-accessible-graphics"
+        self.assertEqual(self.records(self.search(query, "--platform", "android", "--json")), [])
+        records = self.records(self.search(query, "--platform", "android", "--framework", "compose", "--json"))
+        self.assertEqual(records[0]["id"], query)
+
+    def test_recommend_authentication_phrases_without_alias_leak(self):
+        for task in ("sign in", "sign-in", "log in"):
+            with self.subTest(task=task):
+                result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "web", "--task", task, "--json")
+                ids = {record["id"] for record in self.records(result)}
+                self.assertTrue({"wcag-3.3.8", "wcag-3.3.9"}.issubset(ids))
+        result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "web", "--task", "access", "--json")
+        self.assertTrue({"wcag-3.3.8", "wcag-3.3.9"}.isdisjoint(record["id"] for record in self.records(result)))
+
+    def test_recommend_nonsense_tasks_are_empty(self):
+        for task in ("with", "qzxv in plugh"):
+            with self.subTest(task=task):
+                result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "web", "--task", task, "--json")
+                self.assertEqual(self.records(result), [])
+
+    def test_checkout_does_not_recommend_aesthetic_usability_effect(self):
+        result = self.run_cli(SCRIPTS / "recommend.py", "--platform", "web", "--task", "checkout", "--json", "--limit", "100")
+        self.assertNotIn("aesthetic-usability-effect", {record["id"] for record in self.records(result)})
 
     def test_keyboard_search_respects_watchos_and_physical_platforms(self):
         for platform in ("watchos", "physical"):
@@ -247,6 +301,14 @@ class CliTests(unittest.TestCase):
                 report = self.records(self.validate_package(package))
                 self.assertEqual(report, {"ok": True, "errors": []})
 
+                with (package / "rules/routing.md").open("a", encoding="utf-8") as routing:
+                    routing.write("\n[broken](missing-outside-code.md)\n")
+                result = self.validate_package(package)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                report = json.loads(result.stdout)
+                self.assertFalse(report["ok"])
+                self.assertTrue(any("missing-outside-code.md" in error for error in report["errors"]), report)
+
     def test_validate_handles_schema_type_arrays_without_traceback(self):
         package = self.copy_package()
         path = package / "data/principles.schema.json"
@@ -255,8 +317,133 @@ class CliTests(unittest.TestCase):
         path.write_text(json.dumps(schema), encoding="utf-8")
 
         result = self.validate_package(package)
-        self.assertIn(result.returncode, (0, 1), result.stdout + result.stderr)
-        self.assertEqual(json.loads(result.stdout)["ok"], result.returncode == 0)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(json.loads(result.stdout)["ok"])
+
+    def test_validate_accepts_integral_float_bounds_and_rejects_invalid_bounds(self):
+        package = self.copy_package()
+        path = package / "data/sources.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        for keyword, property_name in (("minItems", "sources"), ("minLength", "description")):
+            original = schema["properties"][property_name]
+            for value, valid in ((1.0, True), (-1, False), (True, False), (1.5, False)):
+                with self.subTest(keyword=keyword, value=value):
+                    schema["properties"][property_name] = {**original, keyword: value}
+                    path.write_text(json.dumps(schema), encoding="utf-8")
+                    result = self.validate_package(package)
+                    report = json.loads(result.stdout)
+                    if valid:
+                        self.assertEqual(result.returncode, 0, report)
+                        self.assertTrue(report["ok"], report)
+                    else:
+                        self.assertEqual(result.returncode, 1, report)
+                        self.assertFalse(report["ok"], report)
+                        self.assertIn(
+                            f"data/sources.schema.json#/properties/{property_name}/{keyword}: expected a nonnegative integer",
+                            report["errors"],
+                        )
+            schema["properties"][property_name] = original
+
+    def test_validate_checks_type_and_required_array_shapes(self):
+        package = self.copy_package()
+        path = package / "data/sources.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        for rule, diagnostic in (
+            ({"type": ["string", "string"]}, "/type: expected unique entries"),
+            ({"required": ["name", "name"]}, "/required: expected unique entries"),
+            ({"type": ["string", 1]}, ": unsupported schema type"),
+            ({"type": []}, ": unsupported schema type"),
+            ({"required": ["name", 1]}, "/required: expected an array of strings"),
+            ({"required": "name"}, "/required: expected an array of strings"),
+            ({"required": []}, None),
+        ):
+            with self.subTest(rule=rule):
+                schema["properties"]["version"] = rule
+                path.write_text(json.dumps(schema), encoding="utf-8")
+                result = self.validate_package(package)
+                report = json.loads(result.stdout)
+                if diagnostic is None:
+                    self.assertEqual(result.returncode, 0, report)
+                    self.assertTrue(report["ok"], report)
+                else:
+                    self.assertEqual(result.returncode, 1, report)
+                    self.assertFalse(report["ok"], report)
+                    self.assertTrue(any(
+                        f"data/sources.schema.json#/properties/version{diagnostic}" in error
+                        for error in report["errors"]
+                    ), report)
+
+    def test_validate_checks_object_valued_additional_properties(self):
+        package = self.copy_package()
+        schema_path = package / "data/sources.schema.json"
+        sources_path = package / "data/sources.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        sources = json.loads(sources_path.read_text(encoding="utf-8"))
+        schema["additionalProperties"] = {"type": "string"}
+        schema_path.write_text(json.dumps(schema), encoding="utf-8")
+        sources["unexpected"] = "allowed"
+        sources_path.write_text(json.dumps(sources), encoding="utf-8")
+        result = self.validate_package(package)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(json.loads(result.stdout)["ok"])
+
+        sources["unexpected"] = True
+        sources_path.write_text(json.dumps(sources), encoding="utf-8")
+        result = self.validate_package(package)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["errors"], ["data/sources.json.unexpected: expected string"])
+
+    def test_validate_enum_distinguishes_boolean_from_integer(self):
+        package = self.copy_package()
+        schema_path = package / "data/sources.schema.json"
+        sources_path = package / "data/sources.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        sources = json.loads(sources_path.read_text(encoding="utf-8"))
+        schema["properties"]["version"] = {"enum": [1]}
+        sources["version"] = True
+        schema_path.write_text(json.dumps(schema), encoding="utf-8")
+        sources_path.write_text(json.dumps(sources), encoding="utf-8")
+
+        result = self.validate_package(package)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("must be one of" in error for error in report["errors"]), report)
+
+    def test_validate_reports_malformed_nested_schema_as_json(self):
+        package = self.copy_package()
+        path = package / "data/sources.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        for rule, diagnostic in (
+            ({"enum": True}, "/enum: expected a nonempty array"),
+            ({"$ref": "#/$defs/missing"}, "unresolved schema reference"),
+            ({"$ref": "#/properties/version"}, "recursive schema reference"),
+        ):
+            with self.subTest(rule=rule):
+                schema["properties"]["version"] = rule
+                path.write_text(json.dumps(schema), encoding="utf-8")
+                result = self.validate_package(package)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                report = json.loads(result.stdout)
+                self.assertFalse(report["ok"])
+                self.assertTrue(any("data/sources.schema.json#/properties/version" in error and diagnostic in error
+                                    for error in report["errors"]), report)
+
+    def test_validate_ignores_wcag_ids_in_fenced_code(self):
+        package = self.copy_package()
+        with (package / "references/interaction.md").open("a", encoding="utf-8") as reference:
+            reference.write("\n\n```\n`wcag-9.9.9`\n```\n")
+        report = self.records(self.validate_package(package))
+        self.assertEqual(report, {"ok": True, "errors": []})
+
+    def test_validate_resolves_heading_with_inline_code_and_punctuation(self):
+        package = self.copy_package()
+        with (package / "references/research.md").open("a", encoding="utf-8") as reference:
+            reference.write("\n\n## Use `search.py` here!\n\n[heading](#use-searchpy-here)\n")
+        report = self.records(self.validate_package(package))
+        self.assertEqual(report, {"ok": True, "errors": []})
 
     def test_validate_source_free_fixture_is_valid_before_mutations(self):
         with tempfile.TemporaryDirectory() as temporary:

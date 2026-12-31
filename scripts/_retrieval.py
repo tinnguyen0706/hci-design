@@ -60,6 +60,14 @@ GENERIC_ALIAS_TARGETS = frozenset({
     "model", "task", "information", "design", "web", "interface", "user",
     "element", "button", "guidance", "instruction", "feedback",
 })
+# Function words carry no topical signal.
+FUNCTION_WORDS = frozenset("""
+    a an and are as at be been but by can did do does for from had has have how if in
+    into is it its may must no not of on onto or our should so than that the their them
+    then there these they this those to upon was were what when where which while who why
+    will with would you your also any each every only some such very via per both all most
+    more less other another one two use used using my me we us s t
+""".split())
 # A token present in more than 12% of the corpus is too diffuse to expand on.
 DIFFUSE_LIMIT = 0.12
 # A generic target only expands while it is still rare, so it needs a stricter bar than the
@@ -143,7 +151,12 @@ def applicable(record, args, *, unscoped_search=False):
     if category == "material-web" and args.framework != "material-web":
         return False
     if args.platform == "android" and args.framework != "compose":
-        if "compose" in normalize(" ".join(record["applies_when"])):
+        scope = " ".join(record["applies_when"])
+        recommendation = record["recommendation"].split(". ", 1)[0]
+        if re.search(r"\bcompose\b", normalize(scope + " " + recommendation)):
+            return False
+        details = " ".join((*record["verification"], *record["exceptions"]))
+        if re.search(r"\bonly (?:in |for )?(?:jetpack )?compose\b", normalize(details)):
             return False
     if args.level:
         match = re.fullmatch(r"wcag-\d+(?:\.\d+)?-(a{1,3})", category)
@@ -186,6 +199,10 @@ def terms(text):
     return raw | {stem(token) for token in raw}
 
 
+def _topical(tokens, *, digits=True):
+    return {token for token in tokens if token not in FUNCTION_WORDS and (digits or not token.isdigit())}
+
+
 PHRASES = {"sign in": "sign-in", "log in": "login", "check out": "checkout"}
 for _key, _values in ALIASES.items():
     for _alias in (_key, *_values):
@@ -204,10 +221,15 @@ def _alias_index():
     if _ALIAS_INDEX is None:
         index = {}
         for key, values in ALIASES.items():
-            synonyms = set().union(*(terms(value) for value in values))
+            synonyms = set()
+            for value in values:
+                token = "-".join(WORD.findall(normalize(value).replace("-", " ")))
+                synonyms.update((token, stem(token)))
+            synonyms = _topical(synonyms, digits=False)
             for form in (key, *values):
-                for token in terms(form):
-                    index.setdefault(token, set()).update(synonyms)
+                token = "-".join(WORD.findall(normalize(form).replace("-", " ")))
+                for variant in (token, stem(token)):
+                    index.setdefault(variant, set()).update(synonyms)
         _ALIAS_INDEX = index
     return _ALIAS_INDEX
 
@@ -244,8 +266,10 @@ def alias_terms(found):
     counts, total = _document_frequency()
     index = _alias_index()
     expanded = set()
-    for token in found:
+    for token in _topical(found, digits=False):
         for candidate in index.get(token, ()):
+            if candidate in FUNCTION_WORDS or candidate.isdigit():
+                continue
             limit = GENERIC_LIMIT if candidate in GENERIC_ALIAS_TARGETS else DIFFUSE_LIMIT
             if counts.get(candidate, 0) > limit * total:
                 continue
@@ -260,7 +284,7 @@ def _contains(haystack, phrase):
 
 def score(record, query):
     stopwords = _stopwords()
-    query_terms = terms(query) - stopwords
+    query_terms = _topical(terms(query) - stopwords, digits=False)
     if not query_terms:
         return 0
     alias = alias_terms(query_terms) - stopwords
@@ -273,21 +297,22 @@ def score(record, query):
         "scope": normalize(" ".join(record["applies_when"])),
         "body": normalize(" ".join((record["recommendation"], *record["exceptions"], *record["verification"]))),
     }
-    id_words = terms(fields["id"]) - stopwords
-    name_words = terms(fields["name"]) - stopwords
-    category_words = terms(fields["category"]) - stopwords
-    scope_words = terms(fields["scope"]) - stopwords
-    body_words = terms(fields["body"]) - stopwords
+    id_words = _topical(terms(fields["id"]) - stopwords)
+    name_words = _topical(terms(fields["name"]) - stopwords)
+    category_words = _topical(terms(fields["category"]) - stopwords)
+    scope_words = _topical(terms(fields["scope"]) - stopwords)
+    body_words = _topical(terms(fields["body"]) - stopwords)
     title_words = id_words | name_words
     score_value = 0
     if qtext == fields["id"] or qtext == fields["name"]:
         score_value += 120
-    if phrase and (_contains(fields["id"], phrase) or _contains(fields["name"], phrase)):
-        score_value += 45
-    if phrase and _contains(fields["scope"], phrase):
-        score_value += 26
-    if phrase and _contains(fields["category"], phrase):
-        score_value += 12
+    if len([word for word in WORD.findall(qtext) if word not in FUNCTION_WORDS and not word.isdigit()]) >= 2:
+        if _contains(fields["id"], phrase) or _contains(fields["name"], phrase):
+            score_value += 45
+        if _contains(fields["scope"], phrase):
+            score_value += 26
+        if _contains(fields["category"], phrase):
+            score_value += 12
     score_value += (
         9 * len(query_terms & title_words)
         + 7 * len(query_terms & category_words)
@@ -307,7 +332,13 @@ def select(query, args, *, mode="search"):
     unscoped_search = mode == "search" and not args.platform and not args.framework
     minimum = 3 if mode == "recommend" else 1
     ranked = []
-    for record in load_principles():
+    records = load_principles()
+    qtext = normalize(query).strip()
+    if re.fullmatch(r"wcag-(?:\d+\.\d+-)?\d+\.\d+\.\d+", qtext) and not any(
+        normalize(record["id"]) == qtext for record in records
+    ):
+        return []
+    for record in records:
         if not applicable(record, args, unscoped_search=unscoped_search):
             continue
         value = score(record, query)

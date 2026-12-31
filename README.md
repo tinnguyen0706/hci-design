@@ -45,7 +45,7 @@ Recommendations are advisory by default. **MUST** marks explicit requirements or
 
 ## Sources and provenance
 
-`sources/` is for local source material and is ignored by Git except for its safe `.keep` marker. Source material is not part of the plugin distribution. Do not place source files there if they must be committed or distributed. Every `local_path` in `data/sources.json` is a repository-relative study path under that excluded `sources/` tree, so it is provenance rather than a file the package ships.
+`sources/` is for local source material and is ignored by Git except for its safe `.keep` marker. Source material is not part of the plugin distribution. Do not place source files there if they must be committed or distributed. Every `local_path` in `data/sources.json` is a study path relative to that excluded `sources/` tree, so it is provenance rather than a file the package ships.
 
 When adding future rules or reference pages, keep them focused and record each claim's source and page/section (or stable URL anchor) alongside the claim. Distinguish sourced requirements from recommendations. Do not invent HCI facts, citations, or page provenance; omit unsupported material until a source is available. Follow the [evidence policy](rules/evidence.md) and validate registry and principle data against the schemas in `data/`.
 
